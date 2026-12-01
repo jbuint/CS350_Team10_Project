@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import ConstraintForm from '@/components/ConstraintForm'
+import TimetableCompare from '@/components/TimetableCompare'
 import WeekGrid from '@/components/WeekGrid'
 import { recommend, summarize } from '@/lib/timetable'
 import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from '@/lib/timetableForm'
@@ -55,7 +56,6 @@ export default function TimetablePage({
   sections,
   initialForm = DEFAULT_FORM,
   onBack,
-  onCompare,
   onPreview,
   onApply,
 }) {
@@ -65,6 +65,7 @@ export default function TimetablePage({
   const [applied, setApplied] = useState(() => toOptions(initialForm))
   const [result, setResult] = useState(() => recommend(sections, applied))
   const [pick, setPick] = useState(0)
+  const [comparing, setComparing] = useState(false)
 
   const current = result.timetables[pick]
 
@@ -73,6 +74,12 @@ export default function TimetablePage({
     setApplied(options)
     setResult(recommend(sections, options))
     setPick(0)
+    setComparing(false)
+  }
+
+  function choose(i) {
+    setPick(i)
+    setComparing(false)
   }
 
   return (
@@ -105,7 +112,11 @@ export default function TimetablePage({
         </div>
       )}
 
-      {current && (
+      {current && comparing && (
+        <TimetableCompare timetables={result.timetables} pick={pick} mandatory={applied.mandatory} onPick={choose} />
+      )}
+
+      {current && !comparing && (
         <div className="flex w-full items-start gap-4">
           <div className="flex w-65 shrink-0 flex-col gap-2.5">
             {result.timetables.map((t, i) => (
@@ -117,7 +128,7 @@ export default function TimetablePage({
                 onSelect={() => setPick(i)}
               />
             ))}
-            <Button variant="outline" size="lg" className="w-full bg-card" onClick={() => onCompare?.(result.timetables)}>
+            <Button variant="outline" size="lg" className="w-full bg-card" onClick={() => setComparing(true)}>
               나란히 비교
             </Button>
             {result.provisional.length > 0 && <ProvisionalCourses sections={result.provisional} />}
