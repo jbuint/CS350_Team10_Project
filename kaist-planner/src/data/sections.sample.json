@@ -1,0 +1,235 @@
+{
+  "description": "시간표 추천 화면 확인용 시연 데이터. 실제 개설 정보가 아님. 과목명·과목번호·구분만 data.json에서 가져왔고 분반·시간·학점은 임의로 넣음.",
+  "term": {
+    "year": 2027,
+    "semester": "봄"
+  },
+  "sections": [
+    {
+      "code": "CS.20006",
+      "name": "데이타구조",
+      "category": "전필",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 0,
+          "start": 600,
+          "end": 675
+        },
+        {
+          "day": 2,
+          "start": 600,
+          "end": 675
+        }
+      ]
+    },
+    {
+      "code": "CS.20006",
+      "name": "데이타구조",
+      "category": "전필",
+      "credits": 3,
+      "section": "B",
+      "times": [
+        {
+          "day": 1,
+          "start": 960,
+          "end": 1035
+        },
+        {
+          "day": 3,
+          "start": 960,
+          "end": 1035
+        }
+      ]
+    },
+    {
+      "code": "CS.30401",
+      "name": "전산망 개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 1,
+          "start": 780,
+          "end": 855
+        },
+        {
+          "day": 3,
+          "start": 780,
+          "end": 855
+        }
+      ]
+    },
+    {
+      "code": "CS.30401",
+      "name": "전산망 개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "B",
+      "times": [
+        {
+          "day": 0,
+          "start": 780,
+          "end": 855
+        },
+        {
+          "day": 2,
+          "start": 780,
+          "end": 855
+        }
+      ]
+    },
+    {
+      "code": "CS.30000",
+      "name": "알고리즘 개론",
+      "category": "전필",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 0,
+          "start": 870,
+          "end": 945
+        },
+        {
+          "day": 2,
+          "start": 870,
+          "end": 945
+        }
+      ]
+    },
+    {
+      "code": "CS.30000",
+      "name": "알고리즘 개론",
+      "category": "전필",
+      "credits": 3,
+      "section": "B",
+      "times": [
+        {
+          "day": 1,
+          "start": 630,
+          "end": 705
+        },
+        {
+          "day": 3,
+          "start": 630,
+          "end": 705
+        }
+      ]
+    },
+    {
+      "code": "CS.30600",
+      "name": "데이타베이스 개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 1,
+          "start": 870,
+          "end": 945
+        },
+        {
+          "day": 3,
+          "start": 870,
+          "end": 945
+        }
+      ]
+    },
+    {
+      "code": "CS.30703",
+      "name": "인공지능개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 0,
+          "start": 540,
+          "end": 615
+        },
+        {
+          "day": 2,
+          "start": 540,
+          "end": 615
+        }
+      ]
+    },
+    {
+      "code": "CS.30703",
+      "name": "인공지능개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "B",
+      "times": [
+        {
+          "day": 4,
+          "start": 780,
+          "end": 945
+        }
+      ]
+    },
+    {
+      "code": "HSS.30039",
+      "name": "인터넷 커뮤니케이션",
+      "category": "인선",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 1,
+          "start": 570,
+          "end": 645
+        },
+        {
+          "day": 3,
+          "start": 570,
+          "end": 645
+        }
+      ]
+    },
+    {
+      "code": "HSS.30039",
+      "name": "인터넷 커뮤니케이션",
+      "category": "인선",
+      "credits": 3,
+      "section": "B",
+      "times": [
+        {
+          "day": 0,
+          "start": 690,
+          "end": 765
+        },
+        {
+          "day": 2,
+          "start": 690,
+          "end": 765
+        }
+      ]
+    },
+    {
+      "code": "HSS.30099",
+      "name": "Creative English Writing",
+      "category": "자선",
+      "credits": 3,
+      "section": "A",
+      "times": [
+        {
+          "day": 4,
+          "start": 540,
+          "end": 645
+        }
+      ]
+    },
+    {
+      "code": "CS.30704",
+      "name": "인간-컴퓨터 상호작용 개론",
+      "category": "전선",
+      "credits": 3,
+      "section": "A",
+      "times": null
+    }
+  ]
+}
