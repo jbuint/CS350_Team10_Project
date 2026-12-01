@@ -1,7 +1,7 @@
 // 실행: node --test src/lib/timetable.test.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { overlaps, recommend, summarize } from './timetable.js'
+import { formatClock, overlaps, recommend, summarize } from './timetable.js'
 
 const t = (day, start, end) => ({ day, start, end })
 const sec = (code, section, credits, times, name = code) => ({ code, name, section, credits, times })
@@ -233,7 +233,10 @@ test('겹쳐서 학점을 못 채우면 실제로 담을 수 있는 최대 학�
 test('요약: 구분별 학점과 공강 요일', () => {
   const a = { ...ALGO_A, category: '전필' }
   const n = { ...NET_B, category: '전선' }
-  assert.deepEqual(summarize([a, n]), { credits: '전필 3 · 전선 3', note: '금요일 공강' })
+  const summary = summarize([a, n])
+  assert.equal(summary.credits, '전필 3 · 전선 3')
+  assert.deepEqual(summary.freeDays, ['금'])
+  assert.equal(summary.note, '금요일 공강')
 })
 
 test('요약: 공강이 없고 오전 수업도 없으면 "오전 수업 없음"', () => {
@@ -245,4 +248,18 @@ test('요약: 구분은 전필 · 전선 · 인선 · 자선 순서', () => {
   const pick = (code, category) => ({ ...sec(code, 'A', 3, [t(0, 540, 600)]), category })
   const { credits } = summarize([pick('H', '인선'), pick('E', '전선'), pick('R', '전필')])
   assert.equal(credits, '전필 3 · 전선 3 · 인선 3')
+})
+
+test('요약: 가장 이른 시작과 가장 늦은 끝', () => {
+  const { first, last } = summarize([
+    { ...sec('X', 'A', 3, [t(0, 570, 645), t(2, 900, 1020)]), category: '전선' },
+  ])
+  assert.equal(first, 570)
+  assert.equal(last, 1020)
+})
+
+test('시각 표시: 정각은 "시", 아니면 "시:분"', () => {
+  assert.equal(formatClock(540), '9시')
+  assert.equal(formatClock(570), '9:30')
+  assert.equal(formatClock(1005), '16:45')
 })

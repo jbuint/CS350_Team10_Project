@@ -149,8 +149,10 @@ export function recommend(sections, {
 const DAY_NAMES = ['월', '화', '수', '목', '금']
 const CATEGORY_ORDER = ['전필', '전선', '인선', '자선']
 
-// 시간표 카드에 쓰는 요약 (FR-10.6 졸업요건 기여, 선호 충족)
+// 시간표 카드·비교 화면에 쓰는 요약 (FR-10.6 졸업요건 기여, 선호 충족)
 // - credits: "전필 6 · 전선 9"
+// - freeDays: 수업 없는 요일 ['금']
+// - first, last: 가장 이른 시작, 가장 늦은 끝 (분)
 // - note: 공강 요일이 있으면 "금요일 공강", 없고 오전 수업이 없으면 "오전 수업 없음"
 export function summarize(sections) {
   const sums = new Map()
@@ -166,11 +168,20 @@ export function summarize(sections) {
 
   const times = sections.flatMap((s) => s.times)
   const busy = new Set(times.map((t) => t.day))
-  const free = DAY_NAMES.filter((_, day) => !busy.has(day))
+  const freeDays = DAY_NAMES.filter((_, day) => !busy.has(day))
+  const first = Math.min(...times.map((t) => t.start))
+  const last = Math.max(...times.map((t) => t.end))
 
   let note = ''
-  if (free.length > 0) note = `${free.join('·')}요일 공강`
-  else if (times.every((t) => t.start >= 720)) note = '오전 수업 없음'
+  if (freeDays.length > 0) note = `${freeDays.join('·')}요일 공강`
+  else if (first >= 720) note = '오전 수업 없음'
 
-  return { credits, note }
+  return { credits, freeDays, first, last, note }
+}
+
+// 분 → "9시", "9:30"
+export function formatClock(minutes) {
+  const h = Math.floor(minutes / 60)
+  const m = minutes % 60
+  return m === 0 ? `${h}시` : `${h}:${String(m).padStart(2, '0')}`
 }
