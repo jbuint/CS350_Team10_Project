@@ -11,22 +11,19 @@ function column(day, inset = 0) {
   }
 }
 
-function ClassBlock({ section, tag, required, style, compact }) {
+function ClassBlock({ section, tag, required, style }) {
   return (
     <div
       className={cn(
-        'absolute overflow-hidden rounded-md leading-[1.45] whitespace-nowrap',
-        compact ? 'px-1 pt-0.5 text-[10px]' : 'px-2 pt-1.5 text-xs',
+        'absolute overflow-hidden rounded-md px-2 pt-1.5 text-xs leading-[1.45] whitespace-nowrap',
         required ? 'bg-primary text-primary-foreground' : 'border border-(--brand-100) bg-accent',
       )}
       style={style}
     >
       <p className={cn('font-semibold', !required && 'text-primary')}>{section.name}</p>
-      {!compact && (
-        <p className={cn(!required && 'text-(--neutral-700)')}>
-          {section.code} {section.section} · {section.credits}학점{tag && ` · ${tag}`}
-        </p>
-      )}
+      <p className={cn(!required && 'text-(--neutral-700)')}>
+        {section.code} {section.section} · {section.credits}학점{tag && ` · ${tag}`}
+      </p>
     </div>
   )
 }
@@ -37,11 +34,10 @@ export default function WeekGrid({
   blocked = [],
   mandatory = [],
   locked = {},
-  compact = false,
   startHour = 9,
   endHour = 18,
 }) {
-  const rowHeight = compact ? 24 : 48
+  const rowHeight = 48
   const hours = Array.from({ length: endHour - startHour }, (_, i) => startHour + i)
   const blockedDays = new Set(blocked.map((b) => b.day))
 
@@ -77,7 +73,7 @@ export default function WeekGrid({
       <div className="relative" style={{ height: hours.length * rowHeight }}>
         {hours.map((h, i) => (
           <div key={h} className="absolute inset-x-0 h-px bg-muted" style={{ top: i * rowHeight }}>
-            {!compact && <span className="absolute top-1 left-3 text-xs leading-[1.45] text-muted-foreground">{h}</span>}
+            <span className="absolute top-1 left-3 text-xs leading-[1.45] text-muted-foreground">{h}</span>
           </div>
         ))}
         {DAYS.map((d, i) => (
@@ -99,7 +95,6 @@ export default function WeekGrid({
               section={s}
               tag={tagOf(s)}
               required={mandatory.includes(s.code)}
-              compact={compact}
               style={{ top: y(t.start) + 3, height: y(t.end) - y(t.start) - 6, ...column(t.day, 4) }}
             />
           )),
