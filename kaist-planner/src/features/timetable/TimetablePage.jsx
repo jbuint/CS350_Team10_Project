@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
+import ApplyDialog from './ApplyDialog.jsx'
 import ConstraintForm from './ConstraintForm.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
@@ -42,7 +43,7 @@ function ProvisionalCourses({ sections }) {
 }
 
 export default function TimetablePage({
-  planName, term, sections, initialForm = DEFAULT_FORM, onBack, onPreview, onApply,
+  planName, term, sections, initialForm = DEFAULT_FORM, courses = [], otherCourses = [], onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [form, setForm] = useState({ ...initialForm, term: termLabel })
@@ -51,6 +52,7 @@ export default function TimetablePage({
   const [result, setResult] = useState(() => recommend(sections, applied))
   const [pick, setPick] = useState(0)
   const [comparing, setComparing] = useState(false)
+  const [previewing, setPreviewing] = useState(false)
   const current = result.timetables[pick]
 
   function run() {
@@ -107,13 +109,20 @@ export default function TimetablePage({
           <div className="timetable-calendar">
             <WeekGrid sections={current.sections} blocked={applied.blocked} mandatory={applied.mandatory} locked={applied.locked} />
             <div className="calendar-actions">
-              <Button variant="outline" size="lg" onClick={() => onPreview?.(current)}>미리보기</Button>
-              <Button size="lg" onClick={() => onApply?.(current)}>{termLabel}에 적용</Button>
+              <Button variant="outline" size="lg" onClick={() => setPreviewing(true)}>미리보기</Button>
+              <Button size="lg" onClick={() => setPreviewing(true)}>{termLabel}에 적용</Button>
             </div>
           </div>
         </div>
       )}
 
+      {current && previewing && (
+        <ApplyDialog
+          open termLabel={termLabel} planName={planName} timetable={current}
+          courses={courses} otherCourses={otherCourses}
+          onApply={onApply && (() => onApply(current.sections))} onClose={() => setPreviewing(false)}
+        />
+      )}
     </main>
   )
 }
