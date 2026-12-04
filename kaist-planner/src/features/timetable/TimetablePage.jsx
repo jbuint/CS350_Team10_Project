@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { CircleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ApplyDialog from './ApplyDialog.jsx'
 import ConstraintForm from './ConstraintForm.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
 import { recommend, summarize } from './timetable.js'
-import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from './timetableForm.js'
+import { DEFAULT_FORM, courseOptions, relaxations, sectionOptions, toOptions } from './timetableForm.js'
 import './timetable.css'
 
 const STATUS_TEXT = {
@@ -55,8 +56,9 @@ export default function TimetablePage({
   const [previewing, setPreviewing] = useState(false)
   const current = result.timetables[pick]
 
-  function run() {
-    const options = toOptions(form)
+  function run(next = form) {
+    const options = toOptions(next)
+    setForm(next)
     setApplied(options)
     setResult(recommend(sections, options))
     setPick(0)
@@ -83,10 +85,25 @@ export default function TimetablePage({
 
       {result.status !== 'ok' && (
         <div className="timetable-notice" role="status">
-          <strong>{STATUS_TEXT[result.status].title}</strong>
-          <p>{STATUS_TEXT[result.status].hint}</p>
-          {result.reasons.length > 0 && <ul>{result.reasons.map((reason) => <li key={reason}>· {reason}</li>)}</ul>}
+          <CircleAlert className="size-4" aria-hidden="true" />
+          <div>
+            <strong>{STATUS_TEXT[result.status].title}</strong>
+            <p>{STATUS_TEXT[result.status].hint}</p>
+          </div>
+          <button type="button" onClick={() => run()}>다시 찾기</button>
         </div>
+      )}
+
+      {result.status === 'none' && (
+        <section className="timetable-blockers" aria-label="걸리는 조건">
+          <p>걸리는 조건</p>
+          <ul>{result.reasons.map((reason) => <li key={reason}>· {reason}</li>)}</ul>
+          <div>
+            {relaxations(form, sections).map((option) => (
+              <button type="button" key={option.label} onClick={() => run(option.form)}>{option.label}</button>
+            ))}
+          </div>
+        </section>
       )}
 
       {current && comparing && (
