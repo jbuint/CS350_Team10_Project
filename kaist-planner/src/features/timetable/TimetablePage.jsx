@@ -118,8 +118,8 @@ export default function TimetablePage({
 
       {current && previewing && (
         <ApplyDialog
-          open termLabel={termLabel} planName={planName} timetable={current}
-          courses={courses} otherCourses={otherCourses}
+          name={optionName(pick)} termLabel={termLabel} timetable={current} courses={courses}
+          otherCourses={otherCourses} locked={applied.locked}
           onApply={onApply && (() => onApply(current.sections))} onClose={() => setPreviewing(false)}
         />
       )}

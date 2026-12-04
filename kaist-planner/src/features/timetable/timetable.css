@@ -80,9 +80,9 @@
 .mini-block { position: absolute; overflow: hidden; padding: 2px 3px 0; border-radius: 3px; background: var(--brand-100); color: var(--primary); font-size: 8px; font-weight: 600; }
 .mini-block[data-required="true"] { background: var(--primary); color: white; }
 
-.apply-changes { display: grid; gap: 14px; }
-.apply-group > p { margin-bottom: 4px; color: var(--muted-foreground, #6b7689); font-size: 12px; font-weight: 600; }
-.apply-group ul { display: grid; gap: 6px; }
-.apply-group li { display: grid; gap: 1px; padding: 8px 10px; border: 1px solid #e3e8ef; border-radius: 6px; }
-.apply-group strong { font-weight: 600; }
-.apply-group small { color: #6b7689; font-size: 12px; }
+.apply-dialog[data-slot="dialog-content"] { gap: 14px; }
+.apply-group > p { margin-bottom: 4px; color: #6b7689; font-size: 12px; font-weight: 600; }
+.apply-group ul { display: grid; gap: 4px; }
+.apply-group li { display: flex; justify-content: space-between; gap: 12px; }
+.apply-group li span { font-weight: 500; }
+.apply-group li small { flex: none; color: #6b7689; font-size: 12px; }
