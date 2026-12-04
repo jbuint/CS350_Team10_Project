@@ -59,3 +59,21 @@ export function toOptions(form) {
     maxCredits,
   }
 }
+
+const WIDER_CREDITS = { '15-18': '12-18', '18-21': '15-18' }
+
+// FR-10.8: one-click ways to relax the conditions when nothing fits.
+export function relaxations(form, sections) {
+  const name = (code) => sections.find((section) => section.code === code)?.name ?? code
+  const label = (list, value) => list.find((item) => item.value === value)?.label
+  const options = []
+  if (form.lock !== NONE) options.push({ label: `${name(form.lock.split('|')[0])} 분반 고정 풀기`, form: { ...form, lock: NONE } })
+  if (form.blocked !== 'none') options.push({ label: `${label(BLOCKED_TIMES, form.blocked)} 허용`, form: { ...form, blocked: 'none' } })
+  if (WIDER_CREDITS[form.credit]) {
+    const credit = WIDER_CREDITS[form.credit]
+    options.push({ label: `학점 범위 ${label(CREDIT_RANGES, credit)}`, form: { ...form, credit } })
+  }
+  if (form.gap !== '0') options.push({ label: '수업 간격 없애기', form: { ...form, gap: '0' } })
+  if (form.must !== NONE) options.push({ label: `${name(form.must)} 필수 빼기`, form: { ...form, must: NONE } })
+  return options
+}

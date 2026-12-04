@@ -1,7 +1,7 @@
 // Run: node --test src/features/timetable/timetableForm.test.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from './timetableForm.js'
+import { DEFAULT_FORM, NONE, courseOptions, relaxations, sectionOptions, toOptions } from './timetableForm.js'
 
 const sections = [
   { code: 'ALGO', name: '알고리즘', section: 'A', times: [{ day: 0, start: 630, end: 720 }] },
@@ -30,4 +30,19 @@ test('one course option per course', () => {
 
 test('section options skip sections without times', () => {
   assert.deepEqual(sectionOptions(sections).map((s) => s.label), ['알고리즘 A', '알고리즘 B'])
+})
+
+test('relaxations undo one condition at a time', () => {
+  const form = { ...DEFAULT_FORM, lock: 'CS.30401|A', blocked: 'fri-pm', must: 'CS.20006' }
+  const sections = [{ code: 'CS.30401', name: '전산망 개론' }, { code: 'CS.20006', name: '데이타구조' }]
+  const options = relaxations(form, sections)
+  assert.deepEqual(options.map((option) => option.label), [
+    '전산망 개론 분반 고정 풀기', '금 오후 허용', '학점 범위 12 ~ 18', '데이타구조 필수 빼기',
+  ])
+  assert.equal(options[0].form.lock, NONE)
+  assert.equal(options[0].form.blocked, 'fri-pm')
+})
+
+test('no relaxations for the default form except a wider credit range', () => {
+  assert.deepEqual(relaxations(DEFAULT_FORM, []).map((option) => option.label), ['학점 범위 12 ~ 18'])
 })
