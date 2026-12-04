@@ -1,3 +1,5 @@
+.timetable-layout { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+
 .timetable-page {
   --muted: #edf0f4;
   --brand-100: #d6e2f1;
@@ -6,6 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
   min-height: 100svh;
   padding: 32px 32px 40px 28px;
   background: #f5f7fa;
@@ -94,3 +97,15 @@
 .apply-group li { display: flex; justify-content: space-between; gap: 12px; }
 .apply-group li span { font-weight: 500; }
 .apply-group li small { flex: none; color: #6b7689; font-size: 12px; }
+
+@media (max-width: 1400px) {
+  .timetable-conditions { flex-wrap: wrap; }
+}
+
+@media (max-width: 980px) {
+  .timetable-layout .planner-sidebar { grid-row: auto; }
+  .timetable-result { flex-direction: column; }
+  .timetable-options { width: 100%; }
+  .timetable-calendar { width: 100%; }
+  .timetable-compare { grid-template-columns: minmax(0, 1fr); }
+}
