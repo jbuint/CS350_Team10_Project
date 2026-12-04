@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { cn } from 'cn'
-import { BLOCKED_TIMES, CREDIT_RANGES, GAPS, NONE } from '@/lib/timetableForm'
+import { BLOCKED_TIMES, CREDIT_RANGES, GAPS, NONE } from './timetableForm.js'
 
 function Field({ label, value, options, onChange, fixed }) {
   return (

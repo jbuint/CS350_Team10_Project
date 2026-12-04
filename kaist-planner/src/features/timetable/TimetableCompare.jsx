@@ -1,6 +1,6 @@
 import { cn } from 'cn'
-import MiniWeekGrid from '@/components/MiniWeekGrid'
-import { formatClock, summarize } from '@/lib/timetable'
+import MiniWeekGrid from './MiniWeekGrid.jsx'
+import { formatClock, summarize } from './timetable.js'
 
 function Row({ label, value }) {
   return (

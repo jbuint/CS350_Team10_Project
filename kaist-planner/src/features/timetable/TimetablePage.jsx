@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
-import ConstraintForm from '@/components/ConstraintForm'
-import TimetableCompare from '@/components/TimetableCompare'
-import WeekGrid from '@/components/WeekGrid'
-import { recommend, summarize } from '@/lib/timetable'
-import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from '@/lib/timetableForm'
+import ConstraintForm from './ConstraintForm.jsx'
+import TimetableCompare from './TimetableCompare.jsx'
+import WeekGrid from './WeekGrid.jsx'
+import { recommend, summarize } from './timetable.js'
+import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from './timetableForm.js'
 
 const STATUS_TEXT = {
   none: { title: '조건에 맞는 시간표 못 찾음', hint: '조건 하나를 빼고 다시 찾기' },
