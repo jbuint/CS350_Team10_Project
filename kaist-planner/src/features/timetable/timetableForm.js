@@ -10,7 +10,6 @@ export const CREDIT_RANGES = [
 ]
 
 export const BLOCKED_TIMES = [
-  { value: 'none', label: '없음', times: [] },
   { value: 'mornings', label: '오전 전체', times: WEEKDAYS.map((day) => ({ day, ...MORNING })) },
   { value: 'fri-pm', label: '금 오후', times: [{ day: 4, ...AFTERNOON }] },
   { value: 'fri', label: '금요일 전체', times: [{ day: 4, start: MORNING.start, end: AFTERNOON.end }] },
@@ -22,14 +21,12 @@ export const GAPS = [
   { value: '30', label: '30분' },
 ]
 
-export const NONE = 'none'
-
 export const DEFAULT_FORM = {
   credit: '15-18',
-  must: NONE,
-  exclude: NONE,
-  lock: NONE,
-  blocked: 'none',
+  must: [],
+  exclude: [],
+  lock: [],
+  blocked: [],
   gap: '0',
 }
 
@@ -47,13 +44,12 @@ export function sectionOptions(sections) {
 
 export function toOptions(form) {
   const [minCredits, maxCredits] = form.credit.split('-').map(Number)
-  const [lockCode, lockSection] = form.lock === NONE ? [] : form.lock.split('|')
 
   return {
-    mandatory: form.must === NONE ? [] : [form.must],
-    excluded: form.exclude === NONE ? [] : [form.exclude],
-    locked: lockCode ? { [lockCode]: lockSection } : {},
-    blocked: BLOCKED_TIMES.find((b) => b.value === form.blocked).times,
+    mandatory: form.must,
+    excluded: form.exclude,
+    locked: Object.fromEntries(form.lock.map((value) => value.split('|'))),
+    blocked: BLOCKED_TIMES.filter((b) => form.blocked.includes(b.value)).flatMap((b) => b.times),
     gap: Number(form.gap),
     minCredits,
     maxCredits,
@@ -61,18 +57,25 @@ export function toOptions(form) {
 }
 
 const WIDER_CREDITS = { '15-18': '12-18', '18-21': '15-18' }
+const without = (list, value) => list.filter((item) => item !== value)
 
 export function relaxations(form, sections) {
   const name = (code) => sections.find((section) => section.code === code)?.name ?? code
   const label = (list, value) => list.find((item) => item.value === value)?.label
   const options = []
-  if (form.lock !== NONE) options.push({ label: `${name(form.lock.split('|')[0])} 분반 고정 풀기`, form: { ...form, lock: NONE } })
-  if (form.blocked !== 'none') options.push({ label: `${label(BLOCKED_TIMES, form.blocked)} 허용`, form: { ...form, blocked: 'none' } })
+  for (const lock of form.lock) {
+    options.push({ label: `${name(lock.split('|')[0])} 분반 고정 풀기`, form: { ...form, lock: without(form.lock, lock) } })
+  }
+  for (const blocked of form.blocked) {
+    options.push({ label: `${label(BLOCKED_TIMES, blocked)} 허용`, form: { ...form, blocked: without(form.blocked, blocked) } })
+  }
   if (WIDER_CREDITS[form.credit]) {
     const credit = WIDER_CREDITS[form.credit]
     options.push({ label: `학점 범위 ${label(CREDIT_RANGES, credit)}`, form: { ...form, credit } })
   }
   if (form.gap !== '0') options.push({ label: '수업 간격 없애기', form: { ...form, gap: '0' } })
-  if (form.must !== NONE) options.push({ label: `${name(form.must)} 필수 빼기`, form: { ...form, must: NONE } })
+  for (const code of form.must) {
+    options.push({ label: `${name(code)} 필수 빼기`, form: { ...form, must: without(form.must, code) } })
+  }
   return options
 }

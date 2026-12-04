@@ -25,6 +25,8 @@
 .timetable-conditions { display: flex; align-items: end; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: white; }
 .condition-field { display: grid; flex: 1 1 auto; justify-items: start; gap: 4px; min-width: 0; }
 .condition-field[data-fixed="true"] { flex: none; width: 156px; }
+.condition-field [data-slot="select-value"] { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.condition-options[data-slot="select-content"] { width: max-content; min-width: var(--anchor-width); }
 .condition-field > span { color: var(--muted-foreground); font-size: 12px; }
 .condition-field [data-slot="select-trigger"] { min-width: 120px; max-width: 100%; }
 
