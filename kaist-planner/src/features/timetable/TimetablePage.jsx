@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import ConstraintForm from './ConstraintForm.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
@@ -13,38 +12,29 @@ const STATUS_TEXT = {
   limit: { title: '10초 안에 시간표를 다 확인하지 못함', hint: '가능한 시간표가 없다는 뜻은 아님 · 조건을 좁히거나 다시 찾기' },
 }
 
-// FR-10.6: 총 학점, 졸업요건 기여(구분별 학점), 선호 충족
+const optionName = (index) => `시간표 ${String.fromCharCode(65 + index)}`
+
+// FR-10.6: total credits, credits by category and one preference note.
 function TimetableOption({ name, timetable, selected, onSelect }) {
   const { credits, note } = summarize(timetable.sections)
   return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onSelect}
-      className={cn(
-        'flex w-full flex-col gap-1 rounded-lg border p-3.5 text-left leading-[1.45]',
-        selected ? 'border-primary bg-accent' : 'bg-card',
-      )}
-    >
-      <span className="flex w-full justify-between text-sm font-semibold">
-        {name}
-        <span>{timetable.credits}학점</span>
-      </span>
-      <span className="text-xs text-(--neutral-700)">{credits}</span>
-      {note && <span className="text-xs text-muted-foreground">{note}</span>}
+    <button type="button" className="timetable-option" aria-pressed={selected} onClick={onSelect}>
+      <span className="option-title"><span>{name}</span><span>{timetable.credits}학점</span></span>
+      <span className="option-fill">{credits}</span>
+      {note && <span className="option-note">{note}</span>}
     </button>
   )
 }
 
-// FR-10.5: 시간이 안 나온 과목은 시간표에 넣지 않고 따로 보여줌
+// FR-10.5: courses without published times are listed apart and never scheduled.
 function ProvisionalCourses({ sections }) {
   return (
-    <div className="flex w-full flex-col gap-1.5 rounded-lg border border-dashed px-3.5 py-3 leading-[1.45]">
-      <p className="text-xs font-semibold text-muted-foreground">시간 미정 {sections.length}과목</p>
-      {sections.map((s) => (
-        <div key={s.code + s.section}>
-          <p className="text-sm font-medium">{s.name}</p>
-          <p className="text-xs text-muted-foreground">{s.code} · 시간표 공개 후 다시 생성</p>
+    <div className="provisional-courses">
+      <p>시간 미정 {sections.length}과목</p>
+      {sections.map((section) => (
+        <div key={section.code + section.section}>
+          <strong>{section.name}</strong>
+          <small>{section.code} · 시간표 공개 후 다시 생성</small>
         </div>
       ))}
     </div>
@@ -52,22 +42,15 @@ function ProvisionalCourses({ sections }) {
 }
 
 export default function TimetablePage({
-  planName,
-  term,
-  sections,
-  initialForm = DEFAULT_FORM,
-  onBack,
-  onPreview,
-  onApply,
+  planName, term, sections, initialForm = DEFAULT_FORM, onBack, onPreview, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [form, setForm] = useState({ ...initialForm, term: termLabel })
-  // 결과는 [다시 만들기]를 눌렀을 때의 조건 기준. 폼만 바꾸고 안 누르면 그대로
+  // Results follow the conditions of the last [다시 만들기], not every form change.
   const [applied, setApplied] = useState(() => toOptions(initialForm))
   const [result, setResult] = useState(() => recommend(sections, applied))
   const [pick, setPick] = useState(0)
   const [comparing, setComparing] = useState(false)
-
   const current = result.timetables[pick]
 
   function run() {
@@ -78,38 +61,29 @@ export default function TimetablePage({
     setComparing(false)
   }
 
-  function choose(i) {
-    setPick(i)
+  function choose(index) {
+    setPick(index)
     setComparing(false)
   }
 
   return (
-    <main className="timetable-page flex flex-col gap-5 pt-8 pr-8 pb-10 pl-7 text-left">
-      <div className="flex flex-col items-start gap-1">
-        <button type="button" onClick={onBack} className="text-xs leading-[1.45] font-semibold text-primary">
-          ← 플래너로 돌아가기
-        </button>
-        <h1 className="text-[28px] leading-[1.3] font-bold tracking-[-0.01em]">시간표 추천</h1>
-        {/* 3.6.2: 시연용 데이터를 쓰면 화면에 표시 */}
-        <p className="text-base text-muted-foreground">{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
-      </div>
+    <main className="timetable-page">
+      <header className="timetable-header">
+        <button type="button" className="timetable-back" onClick={onBack}>← 플래너로 돌아가기</button>
+        <h1>시간표 추천</h1>
+        <p>{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
+      </header>
 
       <ConstraintForm
-        form={form}
-        onChange={setForm}
-        terms={[{ value: termLabel, label: termLabel }]}
-        courses={courseOptions(sections)}
-        sections={sectionOptions(sections)}
-        onSubmit={run}
+        form={form} onChange={setForm} terms={[{ value: termLabel, label: termLabel }]}
+        courses={courseOptions(sections)} sections={sectionOptions(sections)} onSubmit={run}
       />
 
       {result.status !== 'ok' && (
-        <div className="w-full rounded-lg bg-destructive/10 px-4 py-3 text-sm">
-          <p className="font-semibold text-destructive">{STATUS_TEXT[result.status].title}</p>
-          <p className="text-destructive">{STATUS_TEXT[result.status].hint}</p>
-          {result.reasons.map((r) => (
-            <p key={r} className="mt-1">· {r}</p>
-          ))}
+        <div className="timetable-notice" role="status">
+          <strong>{STATUS_TEXT[result.status].title}</strong>
+          <p>{STATUS_TEXT[result.status].hint}</p>
+          {result.reasons.length > 0 && <ul>{result.reasons.map((reason) => <li key={reason}>· {reason}</li>)}</ul>}
         </div>
       )}
 
@@ -118,37 +92,28 @@ export default function TimetablePage({
       )}
 
       {current && !comparing && (
-        <div className="flex w-full items-start gap-4">
-          <div className="flex w-65 shrink-0 flex-col gap-2.5">
-            {result.timetables.map((t, i) => (
+        <div className="timetable-result">
+          <div className="timetable-options">
+            {result.timetables.map((timetable, index) => (
               <TimetableOption
-                key={i}
-                name={`시간표 ${String.fromCharCode(65 + i)}`}
-                timetable={t}
-                selected={i === pick}
-                onSelect={() => setPick(i)}
+                key={index} name={optionName(index)} timetable={timetable}
+                selected={index === pick} onSelect={() => setPick(index)}
               />
             ))}
-            <Button variant="outline" size="lg" className="w-full bg-card" onClick={() => setComparing(true)}>
-              나란히 비교
-            </Button>
+            <Button variant="outline" size="lg" className="compare-button" onClick={() => setComparing(true)}>나란히 비교</Button>
             {result.provisional.length > 0 && <ProvisionalCourses sections={result.provisional} />}
           </div>
 
-          <div className="min-w-0 flex-1 overflow-hidden rounded-lg border bg-card">
-            <WeekGrid
-              sections={current.sections}
-              blocked={applied.blocked}
-              mandatory={applied.mandatory}
-              locked={applied.locked}
-            />
-            <div className="flex justify-end gap-2 border-t px-4 py-3">
-              <Button variant="outline" size="lg" className="bg-card" onClick={() => onPreview?.(current)}>미리보기</Button>
+          <div className="timetable-calendar">
+            <WeekGrid sections={current.sections} blocked={applied.blocked} mandatory={applied.mandatory} locked={applied.locked} />
+            <div className="calendar-actions">
+              <Button variant="outline" size="lg" onClick={() => onPreview?.(current)}>미리보기</Button>
               <Button size="lg" onClick={() => onApply?.(current)}>{termLabel}에 적용</Button>
             </div>
           </div>
         </div>
       )}
+
     </main>
   )
 }

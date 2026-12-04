@@ -1,104 +1,55 @@
-import { cn } from 'cn'
+import { dayColumn } from './gridLayout.js'
 
 const DAYS = ['월', '화', '수', '목', '금']
 const LABEL_WIDTH = 44
+const ROW_HEIGHT = 48
 
-// 요일 칸의 왼쪽 위치와 너비. 시간 라벨 칸을 뺀 나머지를 5등분
-function column(day, inset = 0) {
-  return {
-    left: `calc(${LABEL_WIDTH}px + (100% - ${LABEL_WIDTH}px) * ${day} / 5 + ${inset}px)`,
-    width: `calc((100% - ${LABEL_WIDTH}px) / 5 - ${inset * 2}px)`,
-  }
+function sectionTag(section, mandatory, locked) {
+  if (mandatory.includes(section.code)) return '필수'
+  if (locked[section.code] === section.section) return '분반 고정'
+  return ''
 }
 
-function ClassBlock({ section, tag, required, style }) {
-  return (
-    <div
-      className={cn(
-        'absolute overflow-hidden rounded-md px-2 pt-1.5 text-xs leading-[1.45] whitespace-nowrap',
-        required ? 'bg-primary text-primary-foreground' : 'border border-(--brand-100) bg-accent',
-      )}
-      style={style}
-    >
-      <p className={cn('font-semibold', !required && 'text-primary')}>{section.name}</p>
-      <p className={cn(!required && 'text-(--neutral-700)')}>
-        {section.code} {section.section} · {section.credits}학점{tag && ` · ${tag}`}
-      </p>
-    </div>
-  )
-}
-
-// FR-10.4 · FR-10.6: 불가능 시간은 회색, 필수 과목은 진한 남색, 고정 분반은 표시
-export default function WeekGrid({
-  sections = [],
-  blocked = [],
-  mandatory = [],
-  locked = {},
-  startHour = 9,
-  endHour = 18,
-}) {
-  const rowHeight = 48
-  const hours = Array.from({ length: endHour - startHour }, (_, i) => startHour + i)
-  const blockedDays = new Set(blocked.map((b) => b.day))
-
-  // 분 → 그리드 안 y 좌표. 표시 범위를 벗어나면 잘라냄
-  const y = (minutes) => {
+export default function WeekGrid({ sections, blocked = [], mandatory = [], locked = {}, startHour = 9, endHour = 18 }) {
+  const hours = Array.from({ length: endHour - startHour }, (_, index) => startHour + index)
+  const blockedDays = new Set(blocked.map((range) => range.day))
+  const top = (minutes) => {
     const clamped = Math.min(Math.max(minutes, startHour * 60), endHour * 60)
-    return ((clamped - startHour * 60) / 60) * rowHeight
-  }
-
-  const tagOf = (s) => {
-    if (mandatory.includes(s.code)) return '필수'
-    if (locked[s.code] === s.section) return '분반 고정'
-    return ''
+    return ((clamped - startHour * 60) / 60) * ROW_HEIGHT
   }
 
   return (
-    <div>
-      <div className="flex">
-        <div className="shrink-0" style={{ width: LABEL_WIDTH }} />
-        {DAYS.map((d, i) => (
-          <div
-            key={d}
-            className={cn(
-              'flex h-9 flex-1 items-center justify-center border-b border-l text-sm leading-[1.45] font-semibold',
-              blockedDays.has(i) && 'text-muted-foreground',
-            )}
-          >
-            {d}
-          </div>
-        ))}
+    <div className="week-grid">
+      <div className="week-head">
+        <span />
+        {DAYS.map((day, index) => <span key={day} data-blocked={blockedDays.has(index)}>{day}</span>)}
       </div>
-
-      <div className="relative" style={{ height: hours.length * rowHeight }}>
-        {hours.map((h, i) => (
-          <div key={h} className="absolute inset-x-0 h-px bg-muted" style={{ top: i * rowHeight }}>
-            <span className="absolute top-1 left-3 text-xs leading-[1.45] text-muted-foreground">{h}</span>
-          </div>
+      <div className="week-body" style={{ height: hours.length * ROW_HEIGHT }}>
+        {hours.map((hour, index) => (
+          <div key={hour} className="week-hour" style={{ top: index * ROW_HEIGHT }}><span>{hour}</span></div>
         ))}
-        {DAYS.map((d, i) => (
-          <div key={d} className="absolute inset-y-0 w-px bg-border" style={{ left: column(i).left }} />
+        {DAYS.map((day, index) => (
+          <div key={day} className="week-column" style={{ left: dayColumn(index, LABEL_WIDTH).left }} />
         ))}
-
-        {blocked.map((b, i) => (
+        {blocked.map((range, index) => (
           <div
-            key={`blocked-${i}`}
-            className="absolute bg-(--blocked)"
-            style={{ top: y(b.start), height: y(b.end) - y(b.start), ...column(b.day, 0.5) }}
+            key={`blocked-${index}`} className="week-blocked"
+            style={{ top: top(range.start), height: top(range.end) - top(range.start), ...dayColumn(range.day, LABEL_WIDTH, 0.5) }}
           />
         ))}
-
-        {sections.flatMap((s) =>
-          s.times.map((t, i) => (
-            <ClassBlock
-              key={`${s.code}-${s.section}-${i}`}
-              section={s}
-              tag={tagOf(s)}
-              required={mandatory.includes(s.code)}
-              style={{ top: y(t.start) + 3, height: y(t.end) - y(t.start) - 6, ...column(t.day, 4) }}
-            />
-          )),
-        )}
+        {sections.flatMap((section) => section.times.map((time, index) => {
+          const tag = sectionTag(section, mandatory, locked)
+          return (
+            <div
+              key={`${section.code}-${section.section}-${index}`} className="class-block"
+              data-required={mandatory.includes(section.code)}
+              style={{ top: top(time.start) + 3, height: top(time.end) - top(time.start) - 6, ...dayColumn(time.day, LABEL_WIDTH, 4) }}
+            >
+              <strong>{section.name}</strong>
+              <small>{section.code} {section.section} · {section.credits}학점{tag && ` · ${tag}`}</small>
+            </div>
+          )
+        }))}
       </div>
     </div>
   )
