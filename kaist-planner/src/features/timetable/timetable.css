@@ -1,0 +1,12 @@
+/* 시간표 추천 화면에서만 쓰는 피그마 값. 공용 index.css에 없는 것만 여기서 정함 */
+.timetable-page {
+  --muted: #edf0f4;
+  --brand-100: #d6e2f1;
+  --neutral-700: #4a5568;
+  --blocked: rgba(140, 153, 173, 0.12);
+  min-height: 100svh;
+  background: #f5f7fa;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.45;
+}

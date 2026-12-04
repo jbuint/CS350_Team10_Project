@@ -6,6 +6,7 @@ import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
 import { recommend, summarize } from './timetable.js'
 import { DEFAULT_FORM, courseOptions, sectionOptions, toOptions } from './timetableForm.js'
+import './timetable.css'
 
 const STATUS_TEXT = {
   none: { title: '조건에 맞는 시간표 못 찾음', hint: '조건 하나를 빼고 다시 찾기' },
@@ -83,14 +84,14 @@ export default function TimetablePage({
   }
 
   return (
-    <main className="flex min-h-screen flex-col gap-5 pt-8 pr-8 pb-10 pl-7 text-left">
+    <main className="timetable-page flex flex-col gap-5 pt-8 pr-8 pb-10 pl-7 text-left">
       <div className="flex flex-col items-start gap-1">
         <button type="button" onClick={onBack} className="text-xs leading-[1.45] font-semibold text-primary">
           ← 플래너로 돌아가기
         </button>
-        <h1>시간표 추천</h1>
+        <h1 className="text-[28px] leading-[1.3] font-bold tracking-[-0.01em]">시간표 추천</h1>
         {/* 3.6.2: 시연용 데이터를 쓰면 화면에 표시 */}
-        <p className="text-base text-muted-foreground">{planName} · {termLabel} · 시연용 데이터</p>
+        <p className="text-base text-muted-foreground">{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
       </div>
 
       <ConstraintForm

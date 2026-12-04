@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import './styles/planner-theme.css'
 import TimetablePage from './features/timetable/TimetablePage.jsx'
 import { DEFAULT_FORM } from './features/timetable/timetableForm.js'
 import sample from './features/timetable/sections.sample.json'
