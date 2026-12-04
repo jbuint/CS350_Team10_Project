@@ -1,17 +1,14 @@
-// 수업 시간 하나: { day: 0(월)~4(금), start: 분, end: 분 }
-// 예) 월 10:30~12:00 → { day: 0, start: 630, end: 720 }
+// A meeting is { day: 0 (Mon) to 4 (Fri), start, end } in minutes from midnight.
 
 export function overlaps(a, b, gap = 0) {
   if (a.day !== b.day) return false
   return a.start < b.end + gap && b.start < a.end + gap
 }
 
-// 분반 두 개 중 수업 하나라도 겹치면 충돌
 export function sectionsConflict(s1, s2, gap = 0) {
   return s1.times.some((t1) => s2.times.some((t2) => overlaps(t1, t2, gap)))
 }
 
-// 사용자가 막아둔 시간(blocked)에 걸리는지
 export function hitsBlockedTime(section, blocked) {
   return section.times.some((t) => blocked.some((b) => overlaps(t, b)))
 }
@@ -25,7 +22,7 @@ function groupByCourse(sections) {
   return groups
 }
 
-// 결과가 없을 때 왜 없는지 찾아서 알려줌 (SRS FR-10.8)
+// FR-10.8: say why nothing fits.
 function explainNone(courses, { minCredits, maxCredits, gap, bestCredits }) {
   const reasons = []
   const must = courses.filter((c) => c.isMandatory)
@@ -51,14 +48,9 @@ function explainNone(courses, { minCredits, maxCredits, gap, bestCredits }) {
   return reasons
 }
 
-/**
- * 조건에 맞는 시간표를 최대 limit개 찾는다.
- *
- * status
- * - 'ok': 하나 이상 찾음
- * - 'none': 끝까지 다 봤는데 조건을 다 만족하는 조합이 없음
- * - 'limit': 탐색 횟수(maxSteps)나 시간(timeLimitMs)에 걸려서 못 찾음. "없다"가 아니라 "한도 안에서 못 찾았다"
- */
+// Finds up to `limit` valid timetables.
+// 'none' means the whole search ran and nothing fits; 'limit' means the step or time budget
+// ran out first, which is not proof that nothing fits (FR-10.7).
 export function recommend(sections, {
   mandatory = [],
   excluded = [],
@@ -73,7 +65,7 @@ export function recommend(sections, {
 } = {}) {
   const reasons = []
 
-  // 시간을 모르는 분반은 확정 시간표에 못 넣음 → 잠정 후보로 따로
+  // Sections without published times are shown separately, never scheduled (FR-10.5).
   const provisional = sections.filter((s) => !s.times && !excluded.includes(s.code))
   const known = sections.filter((s) => s.times && !excluded.includes(s.code))
 
@@ -99,7 +91,7 @@ export function recommend(sections, {
   }
   if (reasons.length > 0) return { status: 'none', timetables: [], provisional, reasons }
 
-  // 꼭 들을 과목부터 정해야 가지치기가 빨라짐
+  // Placing mandatory courses first prunes the search early.
   courses.sort((a, b) => b.isMandatory - a.isMandatory)
 
   const timetables = []
@@ -134,7 +126,6 @@ export function recommend(sections, {
       if (hitLimit || timetables.length >= limit) return
     }
 
-    // 꼭 들을 과목이 아니면 안 듣는 경우도 본다
     if (!course.isMandatory) search(i + 1, credits)
   }
 
@@ -149,11 +140,7 @@ export function recommend(sections, {
 const DAY_NAMES = ['월', '화', '수', '목', '금']
 const CATEGORY_ORDER = ['전필', '전선', '인선', '자선']
 
-// 시간표 카드·비교 화면에 쓰는 요약 (FR-10.6 졸업요건 기여, 선호 충족)
-// - credits: "전필 6 · 전선 9"
-// - freeDays: 수업 없는 요일 ['금']
-// - first, last: 가장 이른 시작, 가장 늦은 끝 (분)
-// - note: 공강 요일이 있으면 "금요일 공강", 없고 오전 수업이 없으면 "오전 수업 없음"
+// Card summary (FR-10.6): credits by category, free days, first and last class, and one note.
 export function summarize(sections) {
   const sums = new Map()
   for (const s of sections) sums.set(s.category, (sums.get(s.category) ?? 0) + s.credits)
@@ -179,7 +166,6 @@ export function summarize(sections) {
   return { credits, freeDays, first, last, note }
 }
 
-// 분 → "9시", "9:30"
 export function formatClock(minutes) {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60

@@ -1,5 +1,3 @@
-// 조건 입력 폼의 선택지와, 폼 값을 recommend 옵션으로 바꾸는 함수
-
 const MORNING = { start: 540, end: 720 }
 const AFTERNOON = { start: 780, end: 1080 }
 const WEEKDAYS = [0, 1, 2, 3, 4]
@@ -35,7 +33,6 @@ export const DEFAULT_FORM = {
   gap: '0',
 }
 
-// 분반 목록에서 과목 선택지(과목 하나에 한 줄)와 분반 선택지를 뽑음
 export function courseOptions(sections) {
   const seen = new Map()
   for (const s of sections) if (!seen.has(s.code)) seen.set(s.code, s.name)

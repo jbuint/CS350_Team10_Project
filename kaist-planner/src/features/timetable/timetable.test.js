@@ -1,4 +1,4 @@
-// 실행: node --test src/lib/timetable.test.js
+// Run: node --test src/features/timetable/timetable.test.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { formatClock, overlaps, recommend, summarize } from './timetable.js'
@@ -27,25 +27,25 @@ function noConflicts(timetable) {
   return true
 }
 
-// 겹침 판단 (FR-10.4)
-test('붙어 있는 수업은 안 겹침', () => {
+// Overlap (FR-10.4)
+test('back-to-back classes do not overlap', () => {
   assert.equal(overlaps(t(0, 540, 630), t(0, 630, 720)), false)
 })
 
-test('최소 간격을 두면 붙어 있는 수업도 겹침', () => {
+test('a minimum gap makes back-to-back classes clash', () => {
   assert.equal(overlaps(t(0, 540, 630), t(0, 630, 720), 15), true)
 })
 
-test('요일이 다르면 안 겹침', () => {
+test('different days never overlap', () => {
   assert.equal(overlaps(t(0, 630, 720), t(1, 630, 720)), false)
 })
 
-test('한쪽이 다른 쪽 안에 들어가면 겹침', () => {
+test('a class inside another overlaps', () => {
   assert.equal(overlaps(t(4, 780, 960), t(4, 840, 900)), true)
 })
 
-// 결과 시간표가 조건을 다 지키는지 (FR-10.3)
-test('결과는 최대 3개이고 서로 다름', () => {
+// Results satisfy every condition (FR-10.3)
+test('returns at most three distinct timetables', () => {
   const r = recommend(ALL, { minCredits: 6, maxCredits: 16 })
   assert.equal(r.status, 'ok')
   assert.ok(r.timetables.length <= 3)
@@ -53,12 +53,12 @@ test('결과는 최대 3개이고 서로 다름', () => {
   assert.equal(new Set(keys).size, keys.length)
 })
 
-test('모든 결과가 시간 충돌 없음', () => {
+test('no result has a time conflict', () => {
   const r = recommend(ALL, { minCredits: 6, maxCredits: 16 })
   for (const x of r.timetables) assert.ok(noConflicts(x), codes(x).join())
 })
 
-test('꼭 들을 과목은 모든 결과에 들어감', () => {
+test('mandatory courses are in every result', () => {
   const r = recommend(ALL, { mandatory: ['ALGO', 'ARCH'], minCredits: 6, maxCredits: 16 })
   for (const x of r.timetables) {
     const set = new Set(x.sections.map((s) => s.code))
@@ -66,22 +66,22 @@ test('꼭 들을 과목은 모든 결과에 들어감', () => {
   }
 })
 
-test('학점 범위를 지킴', () => {
+test('results stay within the credit range', () => {
   const r = recommend(ALL, { minCredits: 9, maxCredits: 10 })
   for (const x of r.timetables) assert.ok(x.credits >= 9 && x.credits <= 10, String(x.credits))
 })
 
-test('고정 분반은 그 분반만 씀', () => {
+test('a locked course uses only the locked section', () => {
   const r = recommend(ALL, { mandatory: ['ALGO'], locked: { ALGO: 'B' }, minCredits: 3 })
   for (const x of r.timetables) assert.ok(codes(x).includes('ALGOB') && !codes(x).includes('ALGOA'))
 })
 
-test('제외한 과목은 안 나옴', () => {
+test('excluded courses never appear', () => {
   const r = recommend(ALL, { excluded: ['OS'], minCredits: 3 })
   for (const x of r.timetables) assert.ok(!x.sections.some((s) => s.code === 'OS'))
 })
 
-test('불가능 시간에 걸리는 수업은 안 나옴', () => {
+test('classes in blocked time never appear', () => {
   const blocked = [t(4, 540, 1080)]
   const r = recommend(ALL, { blocked, minCredits: 3 })
   for (const x of r.timetables) {
@@ -89,7 +89,7 @@ test('불가능 시간에 걸리는 수업은 안 나옴', () => {
   }
 })
 
-test('최소 간격 조건에서 결과도 간격을 지킴', () => {
+test('results keep the minimum gap', () => {
   const r = recommend(ALL, { mandatory: ['ALGO', 'ARCH'], gap: 15, minCredits: 6 })
   for (const x of r.timetables) {
     const a = x.sections.find((s) => s.code === 'ALGO')
@@ -97,56 +97,56 @@ test('최소 간격 조건에서 결과도 간격을 지킴', () => {
   }
 })
 
-// 시간 모르는 과목 (FR-10.5)
-test('시간 모르는 과목은 확정 결과에 안 들어가고 잠정 후보로 나옴', () => {
+// Sections without times (FR-10.5)
+test('sections without times are provisional, not scheduled', () => {
   const r = recommend(ALL, { minCredits: 3 })
   for (const x of r.timetables) assert.ok(!x.sections.some((s) => s.code === 'DB'))
   assert.deepEqual(r.provisional.map((s) => s.code), ['DB'])
 })
 
-test('시간 모르는 과목을 꼭 들을 과목으로 하면 이유와 함께 실패', () => {
+test('a mandatory course without times fails with a reason', () => {
   const r = recommend(ALL, { mandatory: ['DB'] })
   assert.equal(r.status, 'none')
   assert.match(r.reasons[0], /시간 정보 없음/)
 })
 
-// 실패와 한도 구분 (FR-10.7, 10.8)
-test('꼭 들을 두 과목이 항상 겹치면 그 둘을 이유로 알려줌', () => {
+// Failure versus search limit (FR-10.7, FR-10.8)
+test('two mandatory courses that always clash are named', () => {
   const r = recommend(ALL, { mandatory: ['ALGO', 'NET'], locked: { ALGO: 'A', NET: 'A' } })
   assert.equal(r.status, 'none')
   assert.ok(r.reasons.some((x) => x.includes('ALGO') && x.includes('NET')))
 })
 
-test('학점을 못 채우면 학점을 이유로 알려줌', () => {
+test('too few credits is given as the reason', () => {
   const r = recommend(ALL, { minCredits: 40 })
   assert.equal(r.status, 'none')
   assert.ok(r.reasons.some((x) => x.includes('40학점')))
 })
 
-test('꼭 들을 과목만으로 최대 학점을 넘으면 알려줌', () => {
+test('mandatory courses over the credit maximum are reported', () => {
   const r = recommend(ALL, { mandatory: ['ALGO', 'ARCH', 'OS'], maxCredits: 6 })
   assert.equal(r.status, 'none')
   assert.ok(r.reasons.some((x) => x.includes('최대 6학점')))
 })
 
-test('탐색 한도에 걸리면 none이 아니라 limit', () => {
+test('running out of steps gives limit, not none', () => {
   const r = recommend(ALL, { minCredits: 9, maxSteps: 3 })
   assert.equal(r.status, 'limit')
 })
 
-test('없는 과목을 꼭 들을 과목으로 넣으면 개설 분반 없음', () => {
+test('an unknown mandatory course has no sections', () => {
   const r = recommend(ALL, { mandatory: ['NOPE'] })
   assert.equal(r.status, 'none')
   assert.match(r.reasons[0], /개설 분반 없음/)
 })
 
-test('분반이 없어도 에러 없이 끝남', () => {
+test('no sections at all is not an error', () => {
   const r = recommend([], {})
   assert.equal(r.status, 'none')
 })
 
-// 분반 200개에서 10초 안 (PERF-5)
-test('분반 200개도 10초 안에 끝남', () => {
+// 200 sections within 10 seconds (PERF-5)
+test('200 sections finish within 10 seconds', () => {
   const many = []
   for (let c = 0; c < 50; c++) {
     for (let s = 0; s < 4; s++) {
@@ -161,8 +161,7 @@ test('분반 200개도 10초 안에 끝남', () => {
   assert.ok(['ok', 'limit', 'none'].includes(r.status))
 })
 
-// 무작위 데이터로 "다 해보기" 결과와 비교
-// recommend가 'none'이라고 하면 정말로 가능한 조합이 하나도 없어야 함
+// Compare with brute force on random data: 'none' must mean no valid timetable exists.
 function bruteForceHasAnswer(sections, { mandatory, minCredits, maxCredits }) {
   const groups = Object.values(Object.groupBy(sections, (s) => s.code))
   function go(i, picked, credits) {
@@ -178,7 +177,7 @@ function bruteForceHasAnswer(sections, { mandatory, minCredits, maxCredits }) {
   return go(0, [], 0)
 }
 
-test('무작위 200번: none이면 정말 답이 없고, ok면 결과가 조건을 지킴', () => {
+test('200 random cases: none is always true and ok results are valid', () => {
   let seed = 1
   const rand = (n) => {
     seed = (seed * 1103515245 + 12345) % 2147483648
@@ -214,12 +213,12 @@ test('무작위 200번: none이면 정말 답이 없고, ok면 결과가 조건�
   }
 })
 
-test('시간 한도에 걸려도 none이 아니라 limit', () => {
+test('running out of time gives limit, not none', () => {
   const r = recommend(ALL, { minCredits: 9, timeLimitMs: -1 })
   assert.equal(r.status, 'limit')
 })
 
-test('겹쳐서 학점을 못 채우면 실제로 담을 수 있는 최대 학점을 알려줌', () => {
+test('reports the most credits that fit when clashes leave too few', () => {
   const clash = [
     sec('X', 'A', 3, [t(0, 540, 630)]),
     sec('Y', 'A', 3, [t(0, 540, 630)]),
@@ -230,7 +229,7 @@ test('겹쳐서 학점을 못 채우면 실제로 담을 수 있는 최대 학�
   assert.match(r.reasons[0], /최대 6학점/)
 })
 
-test('요약: 구분별 학점과 공강 요일', () => {
+test('summary: credits by category and free days', () => {
   const a = { ...ALGO_A, category: '전필' }
   const n = { ...NET_B, category: '전선' }
   const summary = summarize([a, n])
@@ -239,18 +238,18 @@ test('요약: 구분별 학점과 공강 요일', () => {
   assert.equal(summary.note, '금요일 공강')
 })
 
-test('요약: 공강이 없고 오전 수업도 없으면 "오전 수업 없음"', () => {
+test('summary: no morning classes when there is no free day', () => {
   const late = [0, 1, 2, 3, 4].map((day) => sec(`L${day}`, 'A', 3, [t(day, 780, 870)]))
   assert.equal(summarize(late.map((s) => ({ ...s, category: '전선' }))).note, '오전 수업 없음')
 })
 
-test('요약: 구분은 전필 · 전선 · 인선 · 자선 순서', () => {
+test('summary: categories in a fixed order', () => {
   const pick = (code, category) => ({ ...sec(code, 'A', 3, [t(0, 540, 600)]), category })
   const { credits } = summarize([pick('H', '인선'), pick('E', '전선'), pick('R', '전필')])
   assert.equal(credits, '전필 3 · 전선 3 · 인선 3')
 })
 
-test('요약: 가장 이른 시작과 가장 늦은 끝', () => {
+test('summary: first and last class', () => {
   const { first, last } = summarize([
     { ...sec('X', 'A', 3, [t(0, 570, 645), t(2, 900, 1020)]), category: '전선' },
   ])
@@ -258,7 +257,7 @@ test('요약: 가장 이른 시작과 가장 늦은 끝', () => {
   assert.equal(last, 1020)
 })
 
-test('시각 표시: 정각은 "시", 아니면 "시:분"', () => {
+test('clock format: hour only on the hour', () => {
   assert.equal(formatClock(540), '9시')
   assert.equal(formatClock(570), '9:30')
   assert.equal(formatClock(1005), '16:45')
