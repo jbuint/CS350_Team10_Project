@@ -5,7 +5,6 @@ const LABEL_WIDTH = 22
 const HEADER_HEIGHT = 18
 const ROW_HEIGHT = 20
 
-// Small week view for the comparison screen. Days without classes are shaded.
 export default function MiniWeekGrid({ sections, mandatory = [], startHour = 9, endHour = 18 }) {
   const hours = Array.from({ length: endHour - startHour }, (_, index) => startHour + index)
   const busyDays = new Set(sections.flatMap((section) => section.times.map((time) => time.day)))

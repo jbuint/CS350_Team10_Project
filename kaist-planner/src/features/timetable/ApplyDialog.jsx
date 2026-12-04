@@ -18,7 +18,6 @@ function ChangeGroup({ title, rows }) {
   )
 }
 
-// FR-10.9: show what changes, apply only after confirmation and only to this term.
 export default function ApplyDialog({ name, termLabel, timetable, courses, otherCourses, locked, onApply, onClose }) {
   const [failed, setFailed] = useState(false)
   const changes = planChanges(courses, timetable.sections, otherCourses)

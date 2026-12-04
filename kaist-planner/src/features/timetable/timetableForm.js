@@ -62,7 +62,6 @@ export function toOptions(form) {
 
 const WIDER_CREDITS = { '15-18': '12-18', '18-21': '15-18' }
 
-// FR-10.8: one-click ways to relax the conditions when nothing fits.
 export function relaxations(form, sections) {
   const name = (code) => sections.find((section) => section.code === code)?.name ?? code
   const label = (list, value) => list.find((item) => item.value === value)?.label

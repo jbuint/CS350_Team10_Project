@@ -1,5 +1,3 @@
-// A meeting is { day: 0 (Mon) to 4 (Fri), start, end } in minutes from midnight.
-
 export function overlaps(a, b, gap = 0) {
   if (a.day !== b.day) return false
   return a.start < b.end + gap && b.start < a.end + gap
@@ -22,7 +20,6 @@ function groupByCourse(sections) {
   return groups
 }
 
-// FR-10.8: say why nothing fits.
 function explainNone(courses, { minCredits, maxCredits, gap, bestCredits }) {
   const reasons = []
   const must = courses.filter((c) => c.isMandatory)
@@ -48,9 +45,6 @@ function explainNone(courses, { minCredits, maxCredits, gap, bestCredits }) {
   return reasons
 }
 
-// Finds up to `limit` valid timetables.
-// 'none' means the whole search ran and nothing fits; 'limit' means the step or time budget
-// ran out first, which is not proof that nothing fits (FR-10.7).
 export function recommend(sections, {
   mandatory = [],
   excluded = [],
@@ -65,7 +59,6 @@ export function recommend(sections, {
 } = {}) {
   const reasons = []
 
-  // Sections without published times are shown separately, never scheduled (FR-10.5).
   const provisional = sections.filter((s) => !s.times && !excluded.includes(s.code))
   const known = sections.filter((s) => s.times && !excluded.includes(s.code))
 
@@ -91,7 +84,6 @@ export function recommend(sections, {
   }
   if (reasons.length > 0) return { status: 'none', timetables: [], provisional, reasons }
 
-  // Placing mandatory courses first prunes the search early.
   courses.sort((a, b) => b.isMandatory - a.isMandatory)
 
   const timetables = []
@@ -140,7 +132,6 @@ export function recommend(sections, {
 const DAY_NAMES = ['월', '화', '수', '목', '금']
 const CATEGORY_ORDER = ['전필', '전선', '인선', '자선']
 
-// Card summary (FR-10.6): credits by category, free days, first and last class, and one note.
 export function summarize(sections) {
   const sums = new Map()
   for (const s of sections) sums.set(s.category, (sums.get(s.category) ?? 0) + s.credits)

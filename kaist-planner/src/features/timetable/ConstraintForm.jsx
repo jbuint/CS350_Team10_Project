@@ -16,7 +16,6 @@ function ConditionSelect({ label, value, options, onChange, fixed = false }) {
   )
 }
 
-// FR-10.1, UI-8: target term, credit range, mandatory, excluded, locked section, unavailable time, optional gap.
 export default function ConstraintForm({ form, onChange, terms, courses, sections, onSubmit }) {
   const withNone = (options) => [{ value: NONE, label: '없음' }, ...options]
   const set = (key) => (value) => onChange({ ...form, [key]: value })

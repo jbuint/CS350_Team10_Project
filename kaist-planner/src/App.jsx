@@ -8,7 +8,6 @@ import sample from '@/features/timetable/sections.sample.json'
 
 export default function App() {
   const demo = new URLSearchParams(window.location.search).get('demo') === '1'
-  // { planId, year, term } of the semester the planner opened the timetable for.
   const [timetable, setTimetable] = useState(null)
 
   if (timetable) {

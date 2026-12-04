@@ -16,7 +16,6 @@ const STATUS_TEXT = {
 
 const optionName = (index) => `시간표 ${String.fromCharCode(65 + index)}`
 
-// FR-10.6: total credits, credits by category and one preference note.
 function TimetableOption({ name, timetable, selected, onSelect }) {
   const { credits, note } = summarize(timetable.sections)
   return (
@@ -28,7 +27,6 @@ function TimetableOption({ name, timetable, selected, onSelect }) {
   )
 }
 
-// FR-10.5: courses without published times are listed apart and never scheduled.
 function ProvisionalCourses({ sections }) {
   return (
     <div className="provisional-courses">
@@ -48,7 +46,6 @@ export default function TimetablePage({
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [form, setForm] = useState({ ...initialForm, term: termLabel })
-  // Results follow the conditions of the last [다시 만들기], not every form change.
   const [applied, setApplied] = useState(() => toOptions(initialForm))
   const [result, setResult] = useState(() => recommend(sections, applied))
   const [pick, setPick] = useState(0)

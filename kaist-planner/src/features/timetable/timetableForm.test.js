@@ -1,4 +1,3 @@
-// Run: node --test src/features/timetable/timetableForm.test.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DEFAULT_FORM, NONE, courseOptions, relaxations, sectionOptions, toOptions } from './timetableForm.js'

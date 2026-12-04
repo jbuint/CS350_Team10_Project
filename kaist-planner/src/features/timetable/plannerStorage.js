@@ -1,7 +1,6 @@
 import { compareTerms, initialPlanner, makeTerm, newId } from '@/features/planner/plannerData.js'
 import { applySections, withoutCourses } from './applyPlan.js'
 
-// Reads and writes the same storage as PlannerPage until the planner exposes an update API.
 const storageKey = (demo) => demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1'
 const isTarget = ({ year, term }) => (semester) => semester.year === year && semester.term === term
 

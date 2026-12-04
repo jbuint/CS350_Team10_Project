@@ -1,4 +1,3 @@
-// Run: node --test src/features/timetable/timetable.test.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { formatClock, overlaps, recommend, summarize } from './timetable.js'
@@ -27,7 +26,6 @@ function noConflicts(timetable) {
   return true
 }
 
-// Overlap (FR-10.4)
 test('back-to-back classes do not overlap', () => {
   assert.equal(overlaps(t(0, 540, 630), t(0, 630, 720)), false)
 })
@@ -44,7 +42,6 @@ test('a class inside another overlaps', () => {
   assert.equal(overlaps(t(4, 780, 960), t(4, 840, 900)), true)
 })
 
-// Results satisfy every condition (FR-10.3)
 test('returns at most three distinct timetables', () => {
   const r = recommend(ALL, { minCredits: 6, maxCredits: 16 })
   assert.equal(r.status, 'ok')
@@ -97,7 +94,6 @@ test('results keep the minimum gap', () => {
   }
 })
 
-// Sections without times (FR-10.5)
 test('sections without times are provisional, not scheduled', () => {
   const r = recommend(ALL, { minCredits: 3 })
   for (const x of r.timetables) assert.ok(!x.sections.some((s) => s.code === 'DB'))
@@ -110,7 +106,6 @@ test('a mandatory course without times fails with a reason', () => {
   assert.match(r.reasons[0], /시간 정보 없음/)
 })
 
-// Failure versus search limit (FR-10.7, FR-10.8)
 test('two mandatory courses that always clash are named', () => {
   const r = recommend(ALL, { mandatory: ['ALGO', 'NET'], locked: { ALGO: 'A', NET: 'A' } })
   assert.equal(r.status, 'none')
@@ -145,7 +140,6 @@ test('no sections at all is not an error', () => {
   assert.equal(r.status, 'none')
 })
 
-// 200 sections within 10 seconds (PERF-5)
 test('200 sections finish within 10 seconds', () => {
   const many = []
   for (let c = 0; c < 50; c++) {
@@ -161,7 +155,6 @@ test('200 sections finish within 10 seconds', () => {
   assert.ok(['ok', 'limit', 'none'].includes(r.status))
 })
 
-// Compare with brute force on random data: 'none' must mean no valid timetable exists.
 function bruteForceHasAnswer(sections, { mandatory, minCredits, maxCredits }) {
   const groups = Object.values(Object.groupBy(sections, (s) => s.code))
   function go(i, picked, credits) {

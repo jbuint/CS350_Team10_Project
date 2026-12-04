@@ -1,7 +1,6 @@
 import MiniWeekGrid from './MiniWeekGrid.jsx'
 import { formatClock, summarize } from './timetable.js'
 
-// UI-8: compare the alternatives side by side and pick one.
 export default function TimetableCompare({ timetables, pick, mandatory, onPick }) {
   return (
     <div className="timetable-compare">
