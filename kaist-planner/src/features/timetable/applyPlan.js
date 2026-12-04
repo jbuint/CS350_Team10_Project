@@ -6,14 +6,28 @@ const CATEGORY_NAMES = {
 const key = (code = '') => String(code).trim().toUpperCase().replace(/[\s.-]/g, '')
 
 // FR-10.9: what changes in a term when a timetable is applied to it.
+// A placeholder slot counts as replaced when a new course of the same category fills it.
 export function planChanges(courses, sections, otherCourses = []) {
   const next = new Set(sections.map((section) => key(section.code)))
   const before = new Set(courses.filter((course) => !course.placeholder).map((course) => key(course.code)))
   const elsewhere = new Set(otherCourses.map((course) => key(course.code)))
+  const newSections = sections.filter((section) => !before.has(key(section.code)))
+  const replaced = []
+  const removed = []
+  for (const course of courses) {
+    if (!course.placeholder) {
+      if (!next.has(key(course.code))) removed.push(course)
+      continue
+    }
+    const index = newSections.findIndex((section) => (CATEGORY_NAMES[section.category] ?? section.category) === course.category)
+    if (index < 0) removed.push(course)
+    else replaced.push({ from: course, to: newSections.splice(index, 1)[0] })
+  }
   return {
-    added: sections.filter((section) => !before.has(key(section.code))),
+    added: newSections,
+    replaced,
     kept: sections.filter((section) => before.has(key(section.code))),
-    removed: courses.filter((course) => course.placeholder || !next.has(key(course.code))),
+    removed,
     moved: sections.filter((section) => elsewhere.has(key(section.code))),
   }
 }

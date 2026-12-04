@@ -20,6 +20,14 @@ test('changes: added, kept, removed and moved courses', () => {
   assert.deepEqual(changes.moved.map((s) => s.code), ['CS.30401'])
 })
 
+test('a placeholder is replaced by a new course of the same category', () => {
+  const hss = { code: 'HSS.30039', name: '인터넷 커뮤니케이션', category: '인선', credits: 3, section: 'A', times: [t(1, 570, 645)] }
+  const changes = planChanges(planned, [ds, hss])
+  assert.deepEqual(changes.replaced.map(({ from, to }) => [from.id, to.code]), [['p3', 'HSS.30039']])
+  assert.deepEqual(changes.added, [])
+  assert.deepEqual(changes.removed.map((c) => c.id), ['p2'])
+})
+
 test('applying keeps the id and expected grade of planned courses', () => {
   const ids = ['n1']
   const courses = applySections(planned, [ds, net], () => ids.shift())
