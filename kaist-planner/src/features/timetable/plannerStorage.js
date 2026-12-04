@@ -46,3 +46,11 @@ export function saveTimetable(demo, target, sections) {
     return false
   }
 }
+
+export function selectPlan(demo, planId) {
+  try {
+    localStorage.setItem(storageKey(demo), JSON.stringify({ ...readPlanner(demo), activePlanId: planId }))
+  } catch {
+    // The planner still opens; it just keeps its previous plan.
+  }
+}
