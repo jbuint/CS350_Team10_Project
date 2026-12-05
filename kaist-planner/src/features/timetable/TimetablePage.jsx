@@ -59,6 +59,9 @@ export default function TimetablePage({
   const unsure = unschedulable(offering)
   const courses = candidates(offering).filter((course) => !unsure.some((item) => item.code === course.code))
   const plannedHere = new Set(plan.courses.map((course) => course.code))
+  const notOffered = plan.courses
+    .filter((course) => !course.placeholder && !sections.some((section) => section.code === course.code))
+    .map((course) => ({ code: course.code, name: course.title, reason: '이 학기 개설 정보 없음 · 적용하면 이 학기에서 빠짐' }))
   const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [course.code, course.term]))
   const badges = Object.fromEntries(courses.map((course) => [
     course.code, plannedHere.has(course.code) ? '이 학기 플랜' : plannedElsewhere[course.code] && `${plannedElsewhere[course.code]} 플랜`,
@@ -106,7 +109,7 @@ export default function TimetablePage({
 
       <div className="timetable-workspace">
         <CourseList
-          courses={courses} provisional={unsure} form={form} badges={badges} onChange={setForm}
+          courses={courses} provisional={[...notOffered, ...unsure]} form={form} badges={badges} onChange={setForm}
           onState={(code, state) => setForm(setCourseState(form, code, state))}
           onLock={(code, section) => setForm(setLock(form, code, section))}
         />
