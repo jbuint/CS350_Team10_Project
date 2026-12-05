@@ -3,9 +3,9 @@ const CATEGORY_ORDER = ['전필', '전선', '기필', '기선', '인선', '자�
 const BACK_TO_BACK = 30
 
 export const componentOf = (section) => section.component ?? '강의'
-export const sectionKey = (section) => `${section.code}|${componentOf(section)}|${section.section}`
+const sectionKey = (section) => `${section.code}|${componentOf(section)}|${section.section}`
 
-export function datesOverlap(a, b) {
+function datesOverlap(a, b) {
   if (!a.dates || !b.dates) return true
   return a.dates.start <= b.dates.end && b.dates.start <= a.dates.end
 }
@@ -15,11 +15,11 @@ export function overlaps(a, b, gap = 0) {
   return a.start < b.end + gap && b.start < a.end + gap
 }
 
-export function sectionsConflict(first, second, gap = 0) {
+function sectionsConflict(first, second, gap = 0) {
   return first.times.some((a) => second.times.some((b) => overlaps(a, b, gap)))
 }
 
-export function hitsBlockedTime(section, blocked) {
+function hitsBlockedTime(section, blocked) {
   return section.times.some((time) => blocked.some((range) => overlaps(time, range)))
 }
 
