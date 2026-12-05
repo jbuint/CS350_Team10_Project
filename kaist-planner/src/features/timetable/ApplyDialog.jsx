@@ -12,7 +12,7 @@ const RESULT_TEXT = {
 
 const courseMeta = (course, locked) => [
   course.code,
-  `${course.sectionLabel}${locked[course.code] ? ' 고정' : ''}`,
+  locked[course.code] ? course.sectionLabel.replace(`${locked[course.code]}분반`, `${locked[course.code]}분반 고정`) : course.sectionLabel,
   `${course.credits}학점`,
   course.seats && `잔여 ${course.seats.left}/${course.seats.total}석`,
 ].filter(Boolean).join(' · ')
