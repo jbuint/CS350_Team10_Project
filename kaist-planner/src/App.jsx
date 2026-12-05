@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { PlannerSidebar } from '@/features/planner/PlannerPanels.jsx'
 import PlannerPage from '@/features/planner/PlannerPage.jsx'
-import { DEMO_PROFILE, TERM_NAMES } from '@/features/planner/plannerData.js'
+import { DEMO_PROFILE, DEMO_REQUIREMENTS, TERM_NAMES } from '@/features/planner/plannerData.js'
 import TimetablePage from '@/features/timetable/TimetablePage.jsx'
-import { plannedCourses, readPlanner, saveTimetable, selectPlan } from '@/features/timetable/plannerStorage.js'
+import {
+  applyTimetable, plannedCourses, readPlanner, readTimetableForm, saveTimetableForm, selectPlan,
+} from '@/features/timetable/plannerStorage.js'
 import sample from '@/features/timetable/sections.sample.json'
 
 export default function App() {
@@ -12,7 +14,6 @@ export default function App() {
 
   if (timetable) {
     const planner = readPlanner(demo)
-    const { planName, courses, otherCourses } = plannedCourses(planner, timetable)
     const backToPlanner = () => setTimetable(null)
     return (
       <div className="planner-layout timetable-layout">
@@ -25,13 +26,20 @@ export default function App() {
           onCreate={backToPlanner} onUpload={backToPlanner}
         />
         <TimetablePage
-          planName={planName} term={{ year: timetable.year, semester: TERM_NAMES[timetable.term] }}
-          sections={sample.sections} courses={courses} otherCourses={otherCourses}
+          key={`${timetable.planId}-${timetable.year}-${timetable.term}`}
+          planName={plannedCourses(planner, timetable).planName}
+          term={{ year: timetable.year, semester: TERM_NAMES[timetable.term] }}
+          sections={sample.sections}
+          loadPlan={() => plannedCourses(readPlanner(demo), timetable)}
+          requirements={DEMO_REQUIREMENTS}
+          creditLimit={DEMO_REQUIREMENTS.termLimit?.[timetable.term]}
+          initialForm={readTimetableForm(demo, timetable)}
+          onSaveForm={(form) => saveTimetableForm(demo, timetable, form)}
           onBack={backToPlanner}
-          onApply={(sections) => {
-            const saved = saveTimetable(demo, timetable, sections)
-            if (saved) backToPlanner()
-            return saved
+          onApply={(sections, check) => {
+            const outcome = applyTimetable(demo, timetable, sections, check)
+            if (outcome === 'saved') backToPlanner()
+            return outcome
           }}
         />
       </div>

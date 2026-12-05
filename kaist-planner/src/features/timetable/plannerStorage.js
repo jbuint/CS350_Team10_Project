@@ -1,8 +1,11 @@
-import { compareTerms, initialPlanner, makeTerm, newId } from '@/features/planner/plannerData.js'
-import { applySections, withoutCourses } from './applyPlan.js'
+import { compareTerms, initialPlanner, makeTerm, newId, termLabel } from '@/features/planner/plannerData.js'
+import { applySections } from './applyPlan.js'
+import { validate } from './timetable.js'
 
 const storageKey = (demo) => demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1'
+const formKey = (demo) => demo ? 'kaist-planner:demo:timetable:v1' : 'kaist-planner:main:timetable:v1'
 const isTarget = ({ year, term }) => (semester) => semester.year === year && semester.term === term
+const targetId = ({ planId, year, term }) => `${planId}:${year}-${term}`
 
 export function readPlanner(demo) {
   try {
@@ -17,15 +20,23 @@ export function readPlanner(demo) {
 export function plannedCourses(planner, target) {
   const plan = planner.plans.find((item) => item.id === target.planId)
   const semesters = plan?.semesters ?? []
+  const others = semesters.filter((semester) => !isTarget(target)(semester))
   return {
     planName: plan?.name ?? '',
     courses: semesters.find(isTarget(target))?.courses ?? [],
-    otherCourses: semesters.filter((semester) => !isTarget(target)(semester)).flatMap((semester) => semester.courses),
+    otherCourses: others.flatMap((semester) => semester.courses.map((course) => ({ ...course, term: termLabel(semester) }))),
+    otherSemesters: others,
+    history: planner.history ?? [],
   }
 }
 
-export function saveTimetable(demo, target, sections) {
+const signature = (courses) => JSON.stringify(courses.map(({ code, section, credits, placeholder, category }) => [code, section, credits, placeholder, category]))
+
+export function applyTimetable(demo, target, sections, { previewed, offering, options }) {
   const planner = readPlanner(demo)
+  if (signature(plannedCourses(planner, target).courses) !== signature(previewed)) return 'stale'
+  if (validate(sections, offering, options).length > 0) return 'invalid'
+
   const plans = planner.plans.map((plan) => {
     if (plan.id !== target.planId) return plan
     const semesters = plan.semesters.some(isTarget(target))
@@ -35,14 +46,14 @@ export function saveTimetable(demo, target, sections) {
       ...plan,
       semesters: semesters.map((semester) => isTarget(target)(semester)
         ? { ...semester, courses: applySections(semester.courses, sections, newId) }
-        : { ...semester, courses: withoutCourses(semester.courses, sections) }),
+        : semester),
     }
   })
   try {
     localStorage.setItem(storageKey(demo), JSON.stringify({ ...planner, plans }))
-    return true
+    return 'saved'
   } catch {
-    return false
+    return 'failed'
   }
 }
 
@@ -51,5 +62,23 @@ export function selectPlan(demo, planId) {
     localStorage.setItem(storageKey(demo), JSON.stringify({ ...readPlanner(demo), activePlanId: planId }))
   } catch {
     // The planner still opens; it just keeps its previous plan.
+  }
+}
+
+function readForms(demo) {
+  try {
+    return JSON.parse(localStorage.getItem(formKey(demo))) ?? {}
+  } catch {
+    return {}
+  }
+}
+
+export const readTimetableForm = (demo, target) => readForms(demo)[targetId(target)]
+
+export function saveTimetableForm(demo, target, form) {
+  try {
+    localStorage.setItem(formKey(demo), JSON.stringify({ ...readForms(demo), [targetId(target)]: form }))
+  } catch {
+    // Conditions then reset the next time the page opens.
   }
 }

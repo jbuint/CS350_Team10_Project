@@ -1,11 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_FORM, courseOptions, relaxations, sectionOptions, toOptions } from './timetableForm.js'
+import {
+  DEFAULT_FORM, blockedRanges, cellKey, candidates, relaxations, setCourseState, setLock, toOptions, toggleCells,
+} from './timetableForm.js'
+
+const cellsOf = (days, hours) => days.flatMap((day) => hours.map((hour) => cellKey(day, hour)))
 
 const sections = [
-  { code: 'ALGO', name: '알고리즘', section: 'A', times: [{ day: 0, start: 630, end: 720 }] },
-  { code: 'ALGO', name: '알고리즘', section: 'B', times: [{ day: 1, start: 630, end: 720 }] },
-  { code: 'DB', name: '데이터베이스', section: 'A', times: null },
+  { code: 'ALGO', name: '알고리즘', category: '전필', credits: 3, section: 'A', times: [{ day: 0, start: 630, end: 720 }] },
+  { code: 'ALGO', name: '알고리즘', category: '전필', credits: 3, section: 'B', times: [{ day: 1, start: 630, end: 720 }] },
+  { code: 'ALGO', name: '알고리즘', category: '전필', credits: 0, section: 'L1', component: '실습', times: [{ day: 4, start: 540, end: 600 }] },
+  { code: 'DB', name: '데이터베이스', category: '전선', credits: 3, section: 'A', times: null },
 ]
 
 test('the default form only sets the credit range', () => {
@@ -14,46 +19,58 @@ test('the default form only sets the credit range', () => {
   })
 })
 
-test('selected values become search options', () => {
-  const o = toOptions({ ...DEFAULT_FORM, must: ['ALGO'], exclude: ['DB'], lock: ['ALGO|B'], blocked: ['fri-pm'], gap: '15' })
+test('course states, locks, blocked hours and back-to-back become search options', () => {
+  let form = setCourseState(DEFAULT_FORM, 'ALGO', 'must')
+  form = setCourseState(form, 'DB', 'exclude')
+  form = setLock(form, 'ALGO', 'B')
+  form = { ...form, blocked: ['4-13', '4-14', '0-9'], avoidBackToBack: true }
+  const o = toOptions(form)
   assert.deepEqual(o.mandatory, ['ALGO'])
   assert.deepEqual(o.excluded, ['DB'])
   assert.deepEqual(o.locked, { ALGO: 'B' })
-  assert.deepEqual(o.blocked, [{ day: 4, start: 780, end: 1080 }])
-  assert.equal(o.gap, 15)
+  assert.deepEqual(o.blocked, [{ day: 0, start: 540, end: 600 }, { day: 4, start: 780, end: 900 }])
+  assert.equal(o.gap, 30)
 })
 
-test('one course option per course', () => {
-  assert.deepEqual(courseOptions(sections).map((c) => c.value), ['ALGO', 'DB'])
+test('the school credit limit caps the range only when it is lower', () => {
+  assert.equal(toOptions({ ...DEFAULT_FORM, credit: '18-21' }, 20).maxCredits, 20)
+  assert.equal(toOptions({ ...DEFAULT_FORM, credit: '18-21' }, 24).maxCredits, 21)
+  assert.equal(toOptions({ ...DEFAULT_FORM, credit: '18-21' }).maxCredits, 21)
 })
 
-test('section options skip sections without times', () => {
-  assert.deepEqual(sectionOptions(sections).map((s) => s.label), ['알고리즘 A', '알고리즘 B'])
+test('excluding a course drops its lock', () => {
+  const form = setCourseState(setLock(DEFAULT_FORM, 'ALGO', 'A'), 'ALGO', 'exclude')
+  assert.deepEqual(form.locks, {})
+})
+
+test('a preset toggles all of its hours', () => {
+  const on = toggleCells([], ['4-9', '4-10'])
+  assert.deepEqual(on, ['4-9', '4-10'])
+  assert.deepEqual(toggleCells(on, ['4-9', '4-10']), [])
+  assert.deepEqual(blockedRanges(['2-11', '2-9']), [{ day: 2, start: 540, end: 600 }, { day: 2, start: 660, end: 720 }])
+})
+
+test('one candidate per course, with lecture sections and credits counted once per part', () => {
+  const [algo, db] = candidates(sections)
+  assert.deepEqual([algo.code, algo.credits, algo.sections, algo.components], ['ALGO', 3, ['A', 'B'], ['강의', '실습']])
+  assert.deepEqual(db.sections, [])
 })
 
 test('relaxations undo one condition at a time', () => {
-  const form = { ...DEFAULT_FORM, lock: ['CS.30401|A'], blocked: ['fri-pm'], must: ['CS.20006'] }
-  const sections = [{ code: 'CS.30401', name: '전산망 개론' }, { code: 'CS.20006', name: '데이타구조' }]
+  let form = setLock(setCourseState(DEFAULT_FORM, 'ALGO', 'must'), 'ALGO', 'A')
+  form = { ...form, blocked: ['4-13'], avoidBackToBack: true }
   const options = relaxations(form, sections)
   assert.deepEqual(options.map((option) => option.label), [
-    '전산망 개론 분반 고정 풀기', '금 오후 허용', '학점 범위 12 ~ 18', '데이타구조 필수 빼기',
+    '알고리즘 분반 고정 풀기', '금요일 불가능 시간 풀기', '학점 범위 12 ~ 18', '연강 허용', '알고리즘 필수 빼기',
   ])
-  assert.deepEqual(options[0].form.lock, [])
-  assert.deepEqual(options[0].form.blocked, ['fri-pm'])
+  assert.deepEqual(options[0].form.locks, {})
+  assert.deepEqual(options[0].form.blocked, ['4-13'])
+  assert.equal(options[4].form.courses.ALGO, 'maybe')
 })
 
-test('no relaxations for the default form except a wider credit range', () => {
-  assert.deepEqual(relaxations(DEFAULT_FORM, []).map((option) => option.label), ['학점 범위 12 ~ 18'])
-})
-
-test('several courses, sections and times can be chosen at once', () => {
-  const o = toOptions({ ...DEFAULT_FORM, must: ['ALGO', 'DB'], lock: ['ALGO|B', 'DB|A'], blocked: ['mornings', 'fri-pm'] })
-  assert.deepEqual(o.mandatory, ['ALGO', 'DB'])
-  assert.deepEqual(o.locked, { ALGO: 'B', DB: 'A' })
-  assert.equal(o.blocked.length, 6)
-})
-
-test('each mandatory course can be dropped on its own', () => {
-  const options = relaxations({ ...DEFAULT_FORM, credit: '12-15', must: ['ALGO', 'DB'] }, sections)
-  assert.deepEqual(options.map((option) => option.form.must), [['DB'], ['ALGO']])
+test('a whole preset is relaxed as one option', () => {
+  const form = { ...DEFAULT_FORM, credit: '12-15', blocked: [...cellsOf([0, 1, 2, 3, 4], [9, 10, 11]), '2-15'] }
+  const options = relaxations(form, sections)
+  assert.deepEqual(options.map((option) => option.label), ['오전 전체 허용', '수요일 불가능 시간 풀기'])
+  assert.deepEqual(options[0].form.blocked, ['2-15'])
 })

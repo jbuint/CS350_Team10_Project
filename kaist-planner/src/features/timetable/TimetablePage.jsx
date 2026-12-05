@@ -2,69 +2,96 @@ import { useState } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ApplyDialog from './ApplyDialog.jsx'
-import ConstraintForm from './ConstraintForm.jsx'
+import ConstraintBar from './ConstraintBar.jsx'
+import CourseList from './CourseList.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
-import { recommend, summarize } from './timetable.js'
-import { DEFAULT_FORM, courseOptions, relaxations, sectionOptions, toOptions } from './timetableForm.js'
+import { contribution } from './contribution.js'
+import { recommend, summarize, unschedulable } from './timetable.js'
+import { DEFAULT_FORM, candidates, relaxations, setCourseState, setLock, toOptions, toggleCells } from './timetableForm.js'
 import './timetable.css'
 
 const STATUS_TEXT = {
-  none: { title: '조건에 맞는 시간표 못 찾음', hint: '조건 하나를 빼고 다시 찾기' },
+  none: { title: '조건에 맞는 시간표 못 찾음', hint: '아래 조건 중 하나를 풀고 다시 찾기' },
   limit: { title: '10초 안에 시간표를 다 확인하지 못함', hint: '가능한 시간표가 없다는 뜻은 아님 · 조건을 좁히거나 다시 찾기' },
 }
 
 const optionName = (index) => `시간표 ${String.fromCharCode(65 + index)}`
 
-function TimetableOption({ name, timetable, selected, onSelect }) {
+function TimetableOption({ name, timetable, filled, selected, onSelect }) {
   const { credits, note } = summarize(timetable.sections)
   return (
     <button type="button" className="timetable-option" aria-pressed={selected} onClick={onSelect}>
       <span className="option-title"><span>{name}</span><span>{timetable.credits}학점</span></span>
       <span className="option-fill">{credits}</span>
-      {note && <span className="option-note">{note}</span>}
+      {filled && <span className="option-fill">졸업요건 +{filled.total}학점</span>}
+      <span className="option-note">{note}</span>
     </button>
   )
 }
 
-function ProvisionalCourses({ sections }) {
+function Contribution({ filled }) {
+  if (!filled) return null
+  const items = [
+    ...filled.categories.map((category) => `${category.name} +${category.filled} (${category.left}${category.unit ?? '학점'} 남음)`),
+    ...filled.requiredCourses.map((code) => `필수과목 ${code} 충족`),
+  ]
   return (
-    <div className="provisional-courses">
-      <p>시간 미정 {sections.length}과목</p>
-      {sections.map((section) => (
-        <div key={section.code + section.section}>
-          <strong>{section.name}</strong>
-          <small>{section.code} · 시간표 공개 후 다시 생성</small>
-        </div>
-      ))}
-    </div>
+    <p className="calendar-contribution">
+      <span>졸업요건 기여</span>
+      {items.length ? items.join(' · ') : '남은 요건을 채우지 않음'}
+    </p>
   )
 }
 
+function defaultForm(courses, plannedElsewhere) {
+  const states = Object.fromEntries(courses.filter((course) => plannedElsewhere[course.code]).map((course) => [course.code, 'exclude']))
+  return { ...DEFAULT_FORM, courses: states }
+}
+
 export default function TimetablePage({
-  planName, term, sections, initialForm = DEFAULT_FORM, courses = [], otherCourses = [], onBack, onApply,
+  planName, term, sections, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
-  const [form, setForm] = useState({ ...initialForm, term: termLabel })
-  const [applied, setApplied] = useState(() => toOptions(initialForm))
-  const [result, setResult] = useState(() => recommend(sections, applied))
+  const [plan, setPlan] = useState(loadPlan)
+  const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => course.code)))
+  const offering = sections.filter((section) => !completed.has(section.code))
+  const unsure = unschedulable(offering)
+  const courses = candidates(offering).filter((course) => !unsure.some((item) => item.code === course.code))
+  const plannedHere = new Set(plan.courses.map((course) => course.code))
+  const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [course.code, course.term]))
+  const badges = Object.fromEntries(courses.map((course) => [
+    course.code, plannedHere.has(course.code) ? '이 학기 플랜' : plannedElsewhere[course.code] && `${plannedElsewhere[course.code]} 플랜`,
+  ]))
+
+  const [form, setForm] = useState(() => initialForm ?? defaultForm(courses, plannedElsewhere))
+  const [appliedForm, setAppliedForm] = useState(form)
+  const applied = toOptions(appliedForm, creditLimit)
+  const [result, setResult] = useState(() => recommend(offering, applied))
   const [pick, setPick] = useState(0)
   const [comparing, setComparing] = useState(false)
   const [previewing, setPreviewing] = useState(false)
   const current = result.timetables[pick]
+  const changed = JSON.stringify(form) !== JSON.stringify(appliedForm)
+  const filledBy = (timetable) => contribution(timetable.sections, { history: plan.history, semesters: plan.otherSemesters, requirements })
 
   function run(next = form) {
-    const options = toOptions(next)
     setForm(next)
-    setApplied(options)
-    setResult(recommend(sections, options))
+    setAppliedForm(next)
+    setResult(recommend(offering, toOptions(next, creditLimit)))
     setPick(0)
     setComparing(false)
+    onSaveForm?.(next)
   }
 
   function choose(index) {
     setPick(index)
     setComparing(false)
+  }
+
+  function openPreview() {
+    setPlan(loadPlan())
+    setPreviewing(true)
   }
 
   return (
@@ -75,66 +102,82 @@ export default function TimetablePage({
         <p>{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
       </header>
 
-      <ConstraintForm
-        form={form} onChange={setForm} terms={[{ value: termLabel, label: termLabel }]}
-        courses={courseOptions(sections)} sections={sectionOptions(sections)} onSubmit={run}
-      />
+      <ConstraintBar termLabel={termLabel} form={form} creditLimit={creditLimit} changed={changed} onChange={setForm} onSubmit={() => run()} />
 
-      {result.status !== 'ok' && (
-        <div className="timetable-notice" role="status">
-          <CircleAlert className="size-4" aria-hidden="true" />
-          <div>
-            <strong>{STATUS_TEXT[result.status].title}</strong>
-            <p>{STATUS_TEXT[result.status].hint}</p>
-          </div>
-          <button type="button" onClick={() => run()}>다시 찾기</button>
-        </div>
-      )}
+      <div className="timetable-workspace">
+        <CourseList
+          courses={courses} provisional={unsure} form={form} badges={badges} onChange={setForm}
+          onState={(code, state) => setForm(setCourseState(form, code, state))}
+          onLock={(code, section) => setForm(setLock(form, code, section))}
+        />
 
-      {result.status === 'none' && (
-        <section className="timetable-blockers" aria-label="걸리는 조건">
-          <p>걸리는 조건</p>
-          <ul>{result.reasons.map((reason) => <li key={reason}>· {reason}</li>)}</ul>
-          <div>
-            {relaxations(form, sections).map((option) => (
-              <button type="button" key={option.label} onClick={() => run(option.form)}>{option.label}</button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {current && comparing && (
-        <TimetableCompare timetables={result.timetables} pick={pick} mandatory={applied.mandatory} onPick={choose} />
-      )}
-
-      {current && !comparing && (
-        <div className="timetable-result">
-          <div className="timetable-options">
-            {result.timetables.map((timetable, index) => (
-              <TimetableOption
-                key={index} name={optionName(index)} timetable={timetable}
-                selected={index === pick} onSelect={() => setPick(index)}
-              />
-            ))}
-            <Button variant="outline" size="lg" className="compare-button" onClick={() => setComparing(true)}>나란히 비교</Button>
-            {result.provisional.length > 0 && <ProvisionalCourses sections={result.provisional} />}
-          </div>
-
-          <div className="timetable-calendar">
-            <WeekGrid sections={current.sections} blocked={applied.blocked} mandatory={applied.mandatory} locked={applied.locked} />
-            <div className="calendar-actions">
-              <Button variant="outline" size="lg" onClick={() => setPreviewing(true)}>미리보기</Button>
-              <Button size="lg" onClick={() => setPreviewing(true)}>{termLabel}에 적용</Button>
+        <div className="timetable-results">
+          {result.status !== 'ok' && (
+            <div className="timetable-notice" role="status">
+              <CircleAlert className="size-4" aria-hidden="true" />
+              <div>
+                <strong>{STATUS_TEXT[result.status].title}</strong>
+                <p>{STATUS_TEXT[result.status].hint}</p>
+              </div>
+              <button type="button" onClick={() => run()}>다시 찾기</button>
             </div>
-          </div>
+          )}
+
+          {result.status === 'none' && (
+            <section className="timetable-blockers" aria-label="걸리는 조건">
+              <p>걸리는 조건</p>
+              <ul>{result.reasons.map((reason) => <li key={reason}>· {reason}</li>)}</ul>
+              <div>
+                {relaxations(appliedForm, offering).map((option) => (
+                  <button type="button" key={option.label} onClick={() => run(option.form)}>{option.label}</button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {current && (
+            <div className="timetable-options" data-comparing={comparing}>
+              {!comparing && result.timetables.map((timetable, index) => (
+                <TimetableOption
+                  key={index} name={optionName(index)} timetable={timetable} filled={filledBy(timetable)}
+                  selected={index === pick} onSelect={() => choose(index)}
+                />
+              ))}
+              <Button variant="outline" size="lg" className="compare-button" aria-pressed={comparing} onClick={() => setComparing(!comparing)}>
+                {comparing ? '하나씩 보기' : '나란히 비교'}
+              </Button>
+            </div>
+          )}
+          {current && !result.complete && <p className="form-hint">모든 조합을 다 보진 못함 · 보이는 시간표는 조건을 모두 만족</p>}
+
+          {current && comparing ? (
+            <TimetableCompare timetables={result.timetables} pick={pick} mandatory={applied.mandatory} onPick={choose} />
+          ) : (
+            <div className="timetable-calendar">
+              <WeekGrid
+                sections={current?.sections} blocked={form.blocked} mandatory={applied.mandatory} locked={applied.locked}
+                onToggleCell={(cell) => setForm({ ...form, blocked: toggleCells(form.blocked, [cell]) })}
+              />
+              {current && (
+                <div className="calendar-footer">
+                  <Contribution filled={filledBy(current)} />
+                  <div className="calendar-actions">
+                    <Button variant="outline" size="lg" onClick={openPreview}>미리보기</Button>
+                    <Button size="lg" onClick={openPreview}>{termLabel}에 적용</Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </div>
 
       {current && previewing && (
         <ApplyDialog
-          name={optionName(pick)} termLabel={termLabel} timetable={current} courses={courses}
-          otherCourses={otherCourses} locked={applied.locked}
-          onApply={onApply && (() => onApply(current.sections))} onClose={() => setPreviewing(false)}
+          name={optionName(pick)} termLabel={termLabel} timetable={current} courses={plan.courses}
+          otherCourses={plan.otherCourses} locked={applied.locked}
+          onApply={onApply && (() => onApply(current.sections, { previewed: plan.courses, offering: sections, options: applied }))}
+          onRefresh={() => setPlan(loadPlan())} onClose={() => setPreviewing(false)}
         />
       )}
     </main>
