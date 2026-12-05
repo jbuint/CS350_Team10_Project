@@ -50,15 +50,16 @@ function defaultForm(courses, plannedElsewhere) {
 }
 
 export default function TimetablePage({
-  planName, term, sections, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
+  planName, term, sections, recommendedCodes, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
   const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => course.code)))
   const offering = sections.filter((section) => !completed.has(section.code))
   const unsure = unschedulable(offering)
-  const courses = candidates(offering).filter((course) => !unsure.some((item) => item.code === course.code))
   const plannedHere = new Set(plan.courses.map((course) => course.code))
+  const suggested = (course) => !recommendedCodes || recommendedCodes.includes(course.code) || plannedHere.has(course.code)
+  const courses = candidates(offering).filter((course) => suggested(course) && !unsure.some((item) => item.code === course.code))
   const notOffered = plan.courses
     .filter((course) => !course.placeholder && !sections.some((section) => section.code === course.code))
     .map((course) => ({ code: course.code, name: course.title, reason: '이 학기 개설 정보 없음 · 적용하면 이 학기에서 빠짐' }))
