@@ -3,14 +3,23 @@ import { Plus, TriangleAlert, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { termLabel } from '../planner/plannerData.js'
+import CourseSearch from './CourseSearch.jsx'
+import DirectAddDialog from './DirectAddDialog.jsx'
+import { normalizeCode, termLabel } from '../planner/plannerData.js'
+import { flattenCourses as flattenPlanCourses } from '../planner/plannerMath.js'
 import data from './recommendCourses.json'
 import { flattenCourses, recommend } from './recommend.js'
 import {
-  addCourseToPlan, afterAddingText, buildContext, findPlan, futureSemesters, isRequiredMissing, loadSnapshot,
+  addCourseToPlan, addPlaceholderToPlan, afterAddingText, buildContext, findPlan, futureSemesters, isRequiredMissing, loadSnapshot,
 } from './recommendStore.js'
 
 const ALL_COURSES = flattenCourses(data)
+const SLOT_CATEGORIES = ['전공선택', '전공필수', '인문사회', '자유선택', '기초필수']
+const SAVE_ERRORS = {
+  duplicate: '이미 이 플랜에 담은 과목이에요.',
+  'no-semester': '담을 학기를 찾지 못했어요.',
+  storage: '이 브라우저에 저장하지 못했어요.',
+}
 const DEPARTMENTS = Object.keys(data).filter((name) => name !== '요약')
 const SHORT_REQUIREMENT = { 기초필수: '기필', 전공필수: '전필', 전공선택: '전선', 인문사회: '인선' }
 
@@ -112,14 +121,17 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
   const snapshot = useMemo(() => loadSnapshot(demo), [demo, run])
   const plan = findPlan(snapshot, context?.planId)
   const semesters = futureSemesters(plan, demo)
-  const firstTarget = semesters.find((item) => item.year === context?.year && item.term === context?.term)?.id
+  const firstTarget = semesters.find((item) => item.id === context?.slot?.semesterId)?.id
+    ?? semesters.find((item) => item.year === context?.year && item.term === context?.term)?.id
     ?? semesters[0]?.id ?? ''
 
   const [draft, setDraft] = useState({
     target: firstTarget, seasonal: 'exclude', credits: '9-15', interest: 'none', retake: 'exclude', include: [], exclude: [],
   })
   const [applied, setApplied] = useState(draft)
+  const [slot, setSlot] = useState(context?.slot ?? null)
   const [editing, setEditing] = useState(false)
+  const [directOpen, setDirectOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [outcome, setOutcome] = useState(null)
   const set = (key) => (value) => setDraft((previous) => ({ ...previous, [key]: value }))
@@ -131,7 +143,7 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
     }
     if (!run.silent) setLoading(true)
     const timer = setTimeout(() => {
-      const ctx = buildContext(snapshot, plan.id, applied.target, DEPARTMENTS)
+      const ctx = buildContext(snapshot, plan.id, applied.target, DEPARTMENTS, undefined, slot)
       const range = CREDIT_OPTIONS.find((option) => option.value === applied.credits) ?? {}
       const result = recommend({
         data,
@@ -141,7 +153,7 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
         include: applied.include,
         exclude: applied.exclude,
         credits: { min: range.min, max: range.max },
-        plannedCredits: ctx.plannedCredits,
+        plannedCredits: Math.max(0, ctx.plannedCredits - (slot?.credits ?? 0)),
       })
       setOutcome({ ctx, result })
       setLoading(false)
@@ -155,22 +167,36 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
     setRun((previous) => ({ n: previous.n + 1, silent: false }))
   }
 
-  function add(item) {
-    const saved = addCourseToPlan({ demo, planId: plan.id, semesterId: applied.target, course: item })
+  function commit(course, semesterId, closeDirect = false) {
+    const saved = addCourseToPlan({ demo, planId: plan.id, semesterId, course, slotId: slot?.id })
     if (!saved.ok) {
-      const reasons = {
-        duplicate: '이미 이 플랜에 담은 과목이에요.',
-        'no-semester': '담을 학기를 찾지 못했어요.',
-        storage: '이 브라우저에 저장하지 못했어요.',
-      }
-      toast(reasons[saved.reason])
+      toast(SAVE_ERRORS[saved.reason])
       return
     }
-    toast(`${item.title}을(를) ${termLabel(semesters.find((s) => s.id === applied.target))}에 담았어요.`)
-    onAdded?.(item)
+    toast(`${course.title}을(를) ${termLabel(semesters.find((item) => item.id === semesterId))}에 담았어요.`)
+    if (closeDirect) setDirectOpen(false)
+    if (slot) setSlot(null)
+    onAdded?.(course)
     setRun((previous) => ({ n: previous.n + 1, silent: true }))
   }
 
+  const add = (item) => commit(item, applied.target)
+
+  function addSlot(category) {
+    const saved = addPlaceholderToPlan({ demo, planId: plan.id, semesterId: applied.target, category })
+    if (!saved.ok) {
+      toast(SAVE_ERRORS[saved.reason])
+      return
+    }
+    toast(`${category} 자리를 ${termLabel(semesters.find((item) => item.id === applied.target))}에 만들었어요.`)
+    onAdded?.()
+    setRun((previous) => ({ n: previous.n + 1, silent: true }))
+  }
+
+  const usedCodes = useMemo(
+    () => flattenPlanCourses(plan.semesters).filter((course) => course.code).map((course) => normalizeCode(course.code)),
+    [plan],
+  )
   const targetSemester = semesters.find((item) => item.id === applied.target)
   const summary = [
     targetSemester ? termLabel(targetSemester) : '학기 없음',
@@ -184,13 +210,13 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
   return (
     <section
       aria-label="과목 추천"
-      onKeyDown={(event) => { if (event.key === 'Escape') onClose() }}
+      onKeyDown={(event) => { if (event.key === 'Escape' && !directOpen) onClose() }}
       className="fixed top-0 right-0 z-40 flex h-dvh w-[460px] max-w-full flex-col border-l border-border bg-card text-foreground shadow-[0_8px_24px_rgba(13,26,51,0.12)] [word-break:keep-all]"
     >
       <header className="flex shrink-0 items-center justify-between px-6 pt-6 pb-3">
         <div className="flex flex-col">
-          <h2 className="text-[20px] leading-[1.4] font-bold">{targetSemester ? `${termLabel(targetSemester)}에 담을 과목` : '과목 추천'}</h2>
-          <p className="text-[12px] leading-[1.45] text-muted-foreground">{plan.name} · 남은 요건에 맞는 순서예요</p>
+          <h2 className="text-[20px] leading-[1.4] font-bold">{targetSemester ? `${termLabel(targetSemester)}에 ${slot ? '과목 고르기' : '담을 과목'}` : '과목 추천'}</h2>
+          <p className="text-[12px] leading-[1.45] text-muted-foreground">{plan.name} · {slot ? `${slot.category} ${slot.credits}학점 자리에 맞는 순서예요` : '남은 요건에 맞는 순서예요'}</p>
         </div>
         <button type="button" onClick={onClose} aria-label="과목 추천 닫기" className="flex size-6 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <X className="size-5" aria-hidden="true" />
@@ -274,12 +300,44 @@ export default function RecommendPanel({ context, demo = false, onClose, onAdded
           </ul>
         )}
 
+        {semesters.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-[12px] leading-[1.45] font-semibold text-muted-foreground">검색</h3>
+            <CourseSearch usedCodes={usedCodes} onAdd={(course) => commit(course, applied.target)} />
+          </div>
+        )}
+
+        {semesters.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-[12px] leading-[1.45] font-semibold text-muted-foreground">과목 미정으로 자리만 만들기</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {SLOT_CATEGORIES.map((category) => (
+                <Button key={category} type="button" variant="outline" size="sm" onClick={() => addSlot(category)}>
+                  + {category} 3
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {semesters.length > 0 && (
+          <button type="button" onClick={() => setDirectOpen(true)} className="self-start text-[14px] font-bold text-primary underline">직접 추가하기</button>
+        )}
+
         {!loading && result && result.notes.length > 0 && (
           <ul className="flex flex-col gap-1">
             {result.notes.map((note) => <li key={note} className="text-[12px] leading-[1.45] text-muted-foreground">{note}</li>)}
           </ul>
         )}
       </div>
+      {directOpen && (
+        <DirectAddDialog
+          semesters={semesters}
+          defaultSemesterId={applied.target}
+          onSubmit={({ course, semesterId }) => commit(course, semesterId, true)}
+          onClose={() => setDirectOpen(false)}
+        />
+      )}
     </section>
   )
 }
