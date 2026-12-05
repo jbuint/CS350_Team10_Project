@@ -8,7 +8,9 @@ import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
 import { contribution } from './contribution.js'
 import { recommend, summarize, unschedulable } from './timetable.js'
-import { DEFAULT_FORM, candidates, relaxations, setCourseState, setLock, toOptions, toggleCells } from './timetableForm.js'
+import {
+  DEFAULT_FORM, addCourse, candidateCodes, candidates, relaxations, removeCourse, setCourseState, setLock, toOptions, toggleCells,
+} from './timetableForm.js'
 import './timetable.css'
 
 const STATUS_TEXT = {
@@ -44,34 +46,37 @@ function Contribution({ filled }) {
   )
 }
 
-function defaultForm(courses, plannedElsewhere) {
-  const states = Object.fromEntries(courses.filter((course) => plannedElsewhere[course.code]).map((course) => [course.code, 'exclude']))
-  return { ...DEFAULT_FORM, courses: states }
-}
-
 export default function TimetablePage({
-  planName, term, sections, recommendedCodes, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
+  planName, term, sections, recommendedCodes = [], loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
+  const [form, setForm] = useState(() => initialForm ?? DEFAULT_FORM)
   const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => course.code)))
   const offering = sections.filter((section) => !completed.has(section.code))
+  const offered = candidates(offering)
   const unsure = unschedulable(offering)
-  const plannedHere = new Set(plan.courses.map((course) => course.code))
-  const suggested = (course) => !recommendedCodes || recommendedCodes.includes(course.code) || plannedHere.has(course.code)
-  const courses = candidates(offering).filter((course) => suggested(course) && !unsure.some((item) => item.code === course.code))
-  const notOffered = plan.courses
-    .filter((course) => !course.placeholder && !sections.some((section) => section.code === course.code))
-    .map((course) => ({ code: course.code, name: course.title, reason: '이 학기 개설 정보 없음 · 적용하면 이 학기에서 빠짐' }))
+  const plannedHere = plan.courses.filter((course) => !course.placeholder).map((course) => course.code)
   const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [course.code, course.term]))
-  const badges = Object.fromEntries(courses.map((course) => [
-    course.code, plannedHere.has(course.code) ? '이 학기 플랜' : plannedElsewhere[course.code] && `${plannedElsewhere[course.code]} 플랜`,
-  ]))
+  const recommended = recommendedCodes.filter((code) => !plannedElsewhere[code] && !completed.has(code))
+  const pool = (next) => candidateCodes(next, [...plannedHere, ...recommended])
+  const poolSections = (next) => offering.filter((section) => pool(next).includes(section.code))
+  const codes = pool(form)
+  const courses = offered.filter((course) => codes.includes(course.code) && !unsure.some((item) => item.code === course.code))
+  const notOffered = plan.courses
+    .filter((course) => !course.placeholder && codes.includes(course.code) && !sections.some((section) => section.code === course.code))
+    .map((course) => ({ code: course.code, name: course.title, reason: '이 학기 개설 정보 없음 · 적용하면 이 학기에서 빠짐' }))
+  const provisional = [...notOffered, ...unsure.filter((item) => codes.includes(item.code))]
+  const source = (code) => {
+    if (plannedHere.includes(code)) return '이 학기 플랜'
+    if (plannedElsewhere[code]) return `${plannedElsewhere[code]} 플랜`
+    return form.added.includes(code) ? '직접 추가' : '추천'
+  }
+  const badges = Object.fromEntries(courses.map((course) => [course.code, source(course.code)]))
 
-  const [form, setForm] = useState(() => initialForm ?? defaultForm(courses, plannedElsewhere))
   const [appliedForm, setAppliedForm] = useState(form)
   const applied = toOptions(appliedForm, creditLimit)
-  const [result, setResult] = useState(() => recommend(offering, applied))
+  const [result, setResult] = useState(() => recommend(poolSections(appliedForm), applied))
   const [pick, setPick] = useState(0)
   const [comparing, setComparing] = useState(false)
   const [previewing, setPreviewing] = useState(false)
@@ -82,7 +87,7 @@ export default function TimetablePage({
   function run(next = form) {
     setForm(next)
     setAppliedForm(next)
-    setResult(recommend(offering, toOptions(next, creditLimit)))
+    setResult(recommend(poolSections(next), toOptions(next, creditLimit)))
     setPick(0)
     setComparing(false)
     onSaveForm?.(next)
@@ -110,9 +115,13 @@ export default function TimetablePage({
 
       <div className="timetable-workspace">
         <CourseList
-          courses={courses} provisional={[...notOffered, ...unsure]} form={form} badges={badges} onChange={setForm}
+          courses={courses} searchable={offered.filter((course) => !codes.includes(course.code))}
+          removed={offered.filter((course) => form.removed.includes(course.code))}
+          provisional={provisional} form={form} badges={badges} onChange={setForm}
           onState={(code, state) => setForm(setCourseState(form, code, state))}
           onLock={(code, section) => setForm(setLock(form, code, section))}
+          onAdd={(code) => setForm(addCourse(form, code))}
+          onRemove={(code) => setForm(removeCourse(form, code))}
         />
 
         <div className="timetable-results">

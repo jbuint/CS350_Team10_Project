@@ -30,6 +30,7 @@ export default function App() {
           planName={plannedCourses(planner, timetable).planName}
           term={{ year: timetable.year, semester: TERM_NAMES[timetable.term] }}
           sections={sample.sections}
+          recommendedCodes={sample.recommended}
           loadPlan={() => plannedCourses(readPlanner(demo), timetable)}
           requirements={DEMO_REQUIREMENTS}
           creditLimit={DEMO_REQUIREMENTS.termLimit?.[timetable.term]}

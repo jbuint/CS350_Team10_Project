@@ -3,7 +3,7 @@ import { applySections } from './applyPlan.js'
 import { validate } from './timetable.js'
 
 const storageKey = (demo) => demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1'
-const formKey = (demo) => demo ? 'kaist-planner:demo:timetable:v1' : 'kaist-planner:main:timetable:v1'
+const formKey = (demo) => demo ? 'kaist-planner:demo:timetable:v2' : 'kaist-planner:main:timetable:v2'
 const isTarget = ({ year, term }) => (semester) => semester.year === year && semester.term === term
 const targetId = ({ planId, year, term }) => `${planId}:${year}-${term}`
 

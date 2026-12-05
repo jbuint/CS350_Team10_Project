@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  DEFAULT_FORM, blockedRanges, cellKey, candidates, relaxations, setCourseState, setLock, toOptions, toggleCells,
+  DEFAULT_FORM, addCourse, blockedRanges, candidateCodes, candidates, cellKey, relaxations, removeCourse, searchCourses,
+  setCourseState, setLock, toOptions, toggleCells,
 } from './timetableForm.js'
 
 const cellsOf = (days, hours) => days.flatMap((day) => hours.map((hour) => cellKey(day, hour)))
@@ -21,7 +22,7 @@ test('the default form only sets the credit range', () => {
 
 test('course states, locks, blocked hours and back-to-back become search options', () => {
   let form = setCourseState(DEFAULT_FORM, 'ALGO', 'must')
-  form = setCourseState(form, 'DB', 'exclude')
+  form = removeCourse(form, 'DB')
   form = setLock(form, 'ALGO', 'B')
   form = { ...form, blocked: ['4-13', '4-14', '0-9'], avoidBackToBack: true }
   const o = toOptions(form)
@@ -38,9 +39,23 @@ test('the school credit limit caps the range only when it is lower', () => {
   assert.equal(toOptions({ ...DEFAULT_FORM, credit: '18-21' }).maxCredits, 21)
 })
 
-test('excluding a course drops its lock', () => {
-  const form = setCourseState(setLock(DEFAULT_FORM, 'ALGO', 'A'), 'ALGO', 'exclude')
-  assert.deepEqual(form.locks, {})
+test('removing a course drops its lock and state, adding it back restores it', () => {
+  const removed = removeCourse(setCourseState(setLock(DEFAULT_FORM, 'ALGO', 'A'), 'ALGO', 'must'), 'ALGO')
+  assert.deepEqual([removed.locks, removed.courses, removed.removed], [{}, {}, ['ALGO']])
+  assert.deepEqual(addCourse(removed, 'ALGO').removed, [])
+})
+
+test('candidates are the plan and recommended courses plus added ones, minus removed', () => {
+  let form = addCourse(DEFAULT_FORM, 'NET')
+  form = removeCourse(form, 'DB')
+  assert.deepEqual(candidateCodes(form, ['ALGO', 'DB', 'ALGO']), ['ALGO', 'NET'])
+})
+
+test('search matches name or code and skips empty queries', () => {
+  const courses = [{ code: 'CS.30000', name: '알고리즘 개론', category: '전필' }, { code: 'CS.30600', name: '데이타베이스 개론', category: '전선' }]
+  assert.deepEqual(searchCourses(courses, '알고리즘').map((c) => c.code), ['CS.30000'])
+  assert.deepEqual(searchCourses(courses, 'cs.306').map((c) => c.code), ['CS.30600'])
+  assert.deepEqual(searchCourses(courses, '  '), [])
 })
 
 test('a preset toggles all of its hours', () => {
@@ -73,4 +88,10 @@ test('a whole preset is relaxed as one option', () => {
   const options = relaxations(form, sections)
   assert.deepEqual(options.map((option) => option.label), ['오전 전체 허용', '수요일 불가능 시간 풀기'])
   assert.deepEqual(options[0].form.blocked, ['2-15'])
+})
+
+test('a removed course can be put back from the relaxations', () => {
+  const options = relaxations(removeCourse({ ...DEFAULT_FORM, credit: '12-15' }, 'ALGO'), sections)
+  assert.deepEqual(options.map((option) => option.label), ['알고리즘 다시 넣기'])
+  assert.deepEqual(options[0].form.removed, [])
 })
