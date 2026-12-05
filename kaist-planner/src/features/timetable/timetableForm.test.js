@@ -95,3 +95,9 @@ test('a removed course can be put back from the relaxations', () => {
   assert.deepEqual(options.map((option) => option.label), ['알고리즘 다시 넣기'])
   assert.deepEqual(options[0].form.removed, [])
 })
+
+test('putting a removed course back keeps where it came from', () => {
+  const added = addCourse(DEFAULT_FORM, 'NET')
+  assert.deepEqual(addCourse(removeCourse(added, 'NET'), 'NET').added, ['NET'])
+  assert.deepEqual(addCourse(removeCourse(DEFAULT_FORM, 'ALGO'), 'ALGO').added, [])
+})

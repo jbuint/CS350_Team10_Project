@@ -99,13 +99,13 @@ export function setLock(form, code, section) {
 }
 
 export function addCourse(form, code) {
-  return { ...form, added: [...without(form.added, code), code], removed: without(form.removed, code) }
+  if (form.removed.includes(code)) return { ...form, removed: without(form.removed, code) }
+  return { ...form, added: [...without(form.added, code), code] }
 }
 
 export function removeCourse(form, code) {
   return {
     ...form,
-    added: without(form.added, code),
     removed: [...without(form.removed, code), code],
     courses: omit(form.courses, code),
     locks: omit(form.locks, code),
