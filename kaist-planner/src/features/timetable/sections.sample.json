@@ -1,5 +1,5 @@
 {
-  "description": "시간표 추천 화면 확인용 시연 데이터. 실제 개설 정보가 아님. 과목명·과목번호·구분만 data.json에서 가져왔고 분반·시간·학점은 임의로 넣음.",
+  "description": "시간표 추천 화면 확인용 시연 데이터. 실제 개설 정보가 아님. 과목명·과목번호·구분만 data.json에서 가져왔고 분반·시간·학점·실습·잔여석은 임의로 넣음.",
   "term": {
     "year": 2027,
     "semester": "봄"
@@ -22,7 +22,11 @@
           "start": 600,
           "end": 675
         }
-      ]
+      ],
+      "seats": {
+        "left": 12,
+        "total": 80
+      }
     },
     {
       "code": "CS.20006",
@@ -44,6 +48,36 @@
       ]
     },
     {
+      "code": "CS.20006",
+      "name": "데이타구조",
+      "category": "전필",
+      "credits": 0,
+      "component": "실습",
+      "section": "L1",
+      "times": [
+        {
+          "day": 4,
+          "start": 900,
+          "end": 1010
+        }
+      ]
+    },
+    {
+      "code": "CS.20006",
+      "name": "데이타구조",
+      "category": "전필",
+      "credits": 0,
+      "component": "실습",
+      "section": "L2",
+      "times": [
+        {
+          "day": 2,
+          "start": 960,
+          "end": 1070
+        }
+      ]
+    },
+    {
       "code": "CS.30401",
       "name": "전산망 개론",
       "category": "전선",
@@ -117,7 +151,11 @@
           "start": 630,
           "end": 705
         }
-      ]
+      ],
+      "seats": {
+        "left": 3,
+        "total": 60
+      }
     },
     {
       "code": "CS.30600",
@@ -221,7 +259,8 @@
           "start": 540,
           "end": 645
         }
-      ]
+      ],
+      "eligibility": "unverified"
     },
     {
       "code": "CS.30704",

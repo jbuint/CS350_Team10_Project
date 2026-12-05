@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { formatClock, overlaps, recommend, summarize } from './timetable.js'
+import { formatClock, overlaps, pickDistinct, recommend, summarize, unschedulable, validate } from './timetable.js'
 
 const t = (day, start, end) => ({ day, start, end })
 const sec = (code, section, credits, times, name = code) => ({ code, name, section, credits, times })
@@ -228,12 +228,12 @@ test('summary: credits by category and free days', () => {
   const summary = summarize([a, n])
   assert.equal(summary.credits, '전필 3 · 전선 3')
   assert.deepEqual(summary.freeDays, ['금'])
-  assert.equal(summary.note, '금요일 공강')
+  assert.equal(summary.note, '금요일 공강 · 연강 없음')
 })
 
 test('summary: no morning classes when there is no free day', () => {
   const late = [0, 1, 2, 3, 4].map((day) => sec(`L${day}`, 'A', 3, [t(day, 780, 870)]))
-  assert.equal(summarize(late.map((s) => ({ ...s, category: '전선' }))).note, '오전 수업 없음')
+  assert.equal(summarize(late.map((s) => ({ ...s, category: '전선' }))).note, '오전 수업 없음 · 연강 없음')
 })
 
 test('summary: categories in a fixed order', () => {
@@ -254,4 +254,70 @@ test('clock format: hour only on the hour', () => {
   assert.equal(formatClock(540), '9시')
   assert.equal(formatClock(570), '9:30')
   assert.equal(formatClock(1005), '16:45')
+})
+
+const lab = (code, section, times) => ({ ...sec(code, section, 0, times), component: '실습' })
+
+test('a course with a lab gets one lecture and one lab section', () => {
+  const sections = [ALGO_A, ALGO_B, lab('ALGO', 'L1', [t(4, 540, 650)]), lab('ALGO', 'L2', [t(0, 660, 770)])]
+  const r = recommend(sections, { mandatory: ['ALGO'], minCredits: 3 })
+  assert.equal(r.status, 'ok')
+  for (const x of r.timetables) {
+    assert.equal(x.sections.filter((s) => s.component === '실습').length, 1)
+    assert.equal(x.sections.filter((s) => !s.component).length, 1)
+    assert.equal(x.credits, 3)
+    assert.ok(noConflicts(x))
+  }
+})
+
+test('a lab that always clashes with the lecture is named', () => {
+  const r = recommend([ALGO_A, lab('ALGO', 'L1', [t(0, 630, 720)])], { mandatory: ['ALGO'] })
+  assert.equal(r.status, 'none')
+  assert.match(r.reasons[0], /강의와 실습/)
+})
+
+test('a lab with no known times makes the whole course provisional', () => {
+  const sections = [ALGO_A, lab('ALGO', 'L1', null)]
+  assert.deepEqual(unschedulable(sections).map((c) => c.code), ['ALGO'])
+  assert.equal(recommend(sections, {}).timetables.length, 0)
+})
+
+test('sections with unverified eligibility are provisional', () => {
+  const r = recommend([ALGO_A, { ...ARCH, eligibility: 'unverified' }], { minCredits: 3 })
+  assert.deepEqual(r.provisional.map((c) => [c.code, c.reason]), [['ARCH', '수강 자격 확인 안 됨']])
+  for (const x of r.timetables) assert.ok(!x.sections.some((s) => s.code === 'ARCH'))
+})
+
+test('meetings in different date ranges do not clash, unknown dates do', () => {
+  const july = { start: '2027-07-01', end: '2027-07-15' }
+  const august = { start: '2027-07-20', end: '2027-08-05' }
+  assert.equal(overlaps({ ...t(0, 540, 630), dates: july }, { ...t(0, 540, 630), dates: august }), false)
+  assert.equal(overlaps({ ...t(0, 540, 630), dates: july }, t(0, 540, 630)), true)
+})
+
+test('alternatives differ as much as possible', () => {
+  const same = { sections: [ALGO_A, ARCH], credits: 6 }
+  const nearly = { sections: [ALGO_B, ARCH], credits: 6 }
+  const other = { sections: [NET_B, OS], credits: 7 }
+  assert.deepEqual(pickDistinct([same, nearly, other], 2), [other, same])
+})
+
+test('every alternative differs in at least one section', () => {
+  const r = recommend(ALL, { minCredits: 6, maxCredits: 16 })
+  const keys = r.timetables.map((x) => codes(x).join())
+  assert.equal(new Set(keys).size, keys.length)
+})
+
+test('results pass validation, and validation catches a broken timetable', () => {
+  const options = { mandatory: ['ALGO'], minCredits: 6, maxCredits: 16 }
+  const r = recommend(ALL, options)
+  for (const x of r.timetables) assert.deepEqual(validate(x.sections, ALL, options), [])
+  assert.ok(validate([ALGO_A, NET_A], ALL, {}).some((p) => p.includes('겹침')))
+  assert.ok(validate([ARCH], ALL, options).some((p) => p.includes('필수')))
+  assert.ok(validate([{ ...ALGO_A, times: [t(4, 540, 600)] }], ALL, {}).some((p) => p.includes('바뀜')))
+})
+
+test('summary: counts back-to-back classes', () => {
+  const pair = [sec('X', 'A', 3, [t(0, 540, 615)]), sec('Y', 'A', 3, [t(0, 630, 705)])].map((s) => ({ ...s, category: '전선' }))
+  assert.equal(summarize(pair).backToBack, 1)
 })
