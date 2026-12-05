@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CircleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import ApplyDialog from './ApplyDialog.jsx'
+import { courseKey } from './catalogCodes.js'
 import ConstraintBar from './ConstraintBar.jsx'
 import CourseList from './CourseList.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
@@ -52,24 +53,26 @@ export default function TimetablePage({
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
   const [form, setForm] = useState(() => initialForm ?? DEFAULT_FORM)
-  const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => course.code)))
-  const offering = sections.filter((section) => !completed.has(section.code))
+  const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => courseKey(course.code))))
+  const offering = sections.filter((section) => !completed.has(courseKey(section.code)))
   const offered = candidates(offering)
+  const offeredCode = new Map(offered.map((course) => [courseKey(course.code), course.code]))
   const unsure = unschedulable(offering)
-  const plannedHere = plan.courses.filter((course) => !course.placeholder).map((course) => course.code)
-  const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [course.code, course.term]))
-  const recommended = recommendedCodes.filter((code) => !plannedElsewhere[code] && !completed.has(code))
+  const plannedHere = plan.courses.filter((course) => !course.placeholder)
+    .map((course) => offeredCode.get(courseKey(course.code)) ?? course.code)
+  const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [courseKey(course.code), course.term]))
+  const recommended = recommendedCodes.filter((code) => !plannedElsewhere[courseKey(code)] && !completed.has(courseKey(code)))
   const pool = (next) => candidateCodes(next, [...plannedHere, ...recommended])
   const poolSections = (next) => offering.filter((section) => pool(next).includes(section.code))
   const codes = pool(form)
   const courses = offered.filter((course) => codes.includes(course.code) && !unsure.some((item) => item.code === course.code))
   const notOffered = plan.courses
-    .filter((course) => !course.placeholder && codes.includes(course.code) && !sections.some((section) => section.code === course.code))
+    .filter((course) => !course.placeholder && codes.includes(course.code) && !offeredCode.has(courseKey(course.code)))
     .map((course) => ({ code: course.code, name: course.title, reason: '이 학기 개설 정보 없음 · 적용하면 이 학기에서 빠짐' }))
   const provisional = [...notOffered, ...unsure.filter((item) => codes.includes(item.code))]
   const source = (code) => {
     if (plannedHere.includes(code)) return '이 학기 플랜'
-    if (plannedElsewhere[code]) return `${plannedElsewhere[code]} 플랜`
+    if (plannedElsewhere[courseKey(code)]) return `${plannedElsewhere[courseKey(code)]} 플랜`
     return form.added.includes(code) ? '직접 추가' : '추천'
   }
   const badges = Object.fromEntries(courses.map((course) => [course.code, source(course.code)]))

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { planChanges } from './applyPlan.js'
+import { courseKey } from './catalogCodes.js'
 import { summarize } from './timetable.js'
 
 const RESULT_TEXT = {
@@ -30,9 +31,9 @@ function ChangeGroup({ title, rows }) {
 export default function ApplyDialog({ name, termLabel, timetable, courses, otherCourses, locked, onApply, onRefresh, onClose }) {
   const [result, setResult] = useState('')
   const [applying, setApplying] = useState(false)
-  const changes = planChanges(courses, timetable.sections, otherCourses)
+  const changes = planChanges(courses, timetable.sections, otherCourses, courseKey)
   const row = (prefix) => (course) => ({ id: course.code, label: `${prefix}${course.name}`, meta: courseMeta(course, locked) })
-  const termsOf = (code) => [...new Set(otherCourses.filter((course) => course.code === code).map((course) => course.term))].join(', ')
+  const termsOf = (code) => [...new Set(otherCourses.filter((course) => courseKey(course.code) === courseKey(code)).map((course) => course.term))].join(', ')
 
   function apply() {
     setApplying(true)

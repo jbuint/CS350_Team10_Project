@@ -1,5 +1,6 @@
 import { compareTerms, initialPlanner, makeTerm, newId, termLabel } from '@/features/planner/plannerData.js'
 import { applySections } from './applyPlan.js'
+import { courseKey } from './catalogCodes.js'
 import { validate } from './timetable.js'
 
 const storageKey = (demo) => demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1'
@@ -45,7 +46,7 @@ export function applyTimetable(demo, target, sections, { previewed, offering, op
     return {
       ...plan,
       semesters: semesters.map((semester) => isTarget(target)(semester)
-        ? { ...semester, courses: applySections(semester.courses, sections, newId) }
+        ? { ...semester, courses: applySections(semester.courses, sections, newId, courseKey) }
         : semester),
     }
   })

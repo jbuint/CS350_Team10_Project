@@ -1,10 +1,10 @@
+import { compactCode } from './courseCodes.js'
 import { componentOf } from './timetable.js'
 
 const CATEGORY_NAMES = {
   전필: '전공필수', 전선: '전공선택', 기필: '기초필수', 기선: '기초선택', 인선: '인문사회', 자선: '자유선택',
 }
 
-const key = (code = '') => String(code).trim().toUpperCase().replace(/[\s.-]/g, '')
 
 export function timetableCourses(sections) {
   const courses = new Map()
@@ -21,7 +21,7 @@ export function timetableCourses(sections) {
   })
 }
 
-export function planChanges(courses, sections, otherCourses = []) {
+export function planChanges(courses, sections, otherCourses = [], key = compactCode) {
   const next = timetableCourses(sections)
   const nextCodes = new Set(next.map((course) => key(course.code)))
   const before = new Map(courses.filter((course) => !course.placeholder).map((course) => [key(course.code), course]))
@@ -50,7 +50,7 @@ export function planChanges(courses, sections, otherCourses = []) {
   }
 }
 
-export function applySections(courses, sections, makeId) {
+export function applySections(courses, sections, makeId, key = compactCode) {
   const before = new Map(courses.filter((course) => !course.placeholder).map((course) => [key(course.code), course]))
   return timetableCourses(sections).map((course) => {
     const previous = before.get(key(course.code))
