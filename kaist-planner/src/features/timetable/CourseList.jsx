@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Search, X } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { BLOCK_PRESETS, COURSE_STATES, searchCourses, toggleCells } from './timetableForm.js'
 
@@ -15,7 +17,7 @@ function CourseRow({ course, state, lock, badge, onState, onLock, onRemove }) {
           <strong>{course.name}</strong>
           <small>{courseMeta(course)}</small>
         </span>
-        {badge && <span className="course-badge">{badge}</span>}
+        {badge && <Badge variant="secondary" className="course-badge">{badge}</Badge>}
         <button type="button" className="course-remove" aria-label={`${course.name} 후보에서 빼기`} onClick={onRemove}>
           <X className="size-4" aria-hidden="true" />
         </button>
@@ -49,10 +51,13 @@ function CourseSearch({ courses, onAdd }) {
   const matches = searchCourses(courses, query)
   return (
     <div className="course-search">
-      <label>
+      <span className="course-search-input">
         <Search className="size-4" aria-hidden="true" />
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="과목명, 과목번호로 후보 추가" />
-      </label>
+        <Input
+          value={query} onChange={(event) => setQuery(event.target.value)}
+          placeholder="과목명, 과목번호로 후보 추가" aria-label="후보 과목 검색"
+        />
+      </span>
       {query.trim() && (
         <ul aria-label="검색 결과">
           {matches.map((course) => (

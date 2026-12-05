@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CircleAlert } from 'lucide-react'
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import ApplyDialog from './ApplyDialog.jsx'
 import { courseKey } from './catalogCodes.js'
@@ -129,14 +130,14 @@ export default function TimetablePage({
 
         <div className="timetable-results">
           {result.status !== 'ok' && (
-            <div className="timetable-notice" role="status">
-              <CircleAlert className="size-4" aria-hidden="true" />
-              <div>
-                <strong>{STATUS_TEXT[result.status].title}</strong>
-                <p>{STATUS_TEXT[result.status].hint}</p>
-              </div>
-              <button type="button" onClick={() => run()}>다시 찾기</button>
-            </div>
+            <Alert variant="destructive" className="timetable-notice">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{STATUS_TEXT[result.status].title}</AlertTitle>
+              <AlertDescription>{STATUS_TEXT[result.status].hint}</AlertDescription>
+              <AlertAction>
+                <Button variant="ghost" size="sm" onClick={() => run()}>다시 찾기</Button>
+              </AlertAction>
+            </Alert>
           )}
 
           {result.status === 'none' && (
