@@ -26,8 +26,8 @@ function TrackSettings({ item, track, onChange }) {
   ))
 }
 
-export function GraduationForm({ value, tracks, submit, cancel, saving = false, error = '' }) {
-  const [year, setYear] = useState(String(value?.admissionYear ?? 2023))
+export function GraduationForm({ value, tracks, submit, cancel, saving = false, error = '', suggestedYear }) {
+  const [year, setYear] = useState(String(value?.admissionYear ?? suggestedYear ?? 2023))
   const [chosen, setChosen] = useState(value?.tracks ?? [])
   const [kind, setKind] = useState('double-major')
   const [adding, setAdding] = useState('')

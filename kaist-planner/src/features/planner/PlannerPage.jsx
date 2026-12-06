@@ -540,7 +540,7 @@ export default function PlannerPage({
         progress={progress} gpa={gpa} onClose={() => setQnaOpen(false)}
       />
       {(initialSetup || editingProfile) && (
-        <AcademicProfileDialog profile={academicProfile} initialSetup={initialSetup} onClose={() => setEditingProfile(false)}
+        <AcademicProfileDialog profile={academicProfile} history={data.history} initialSetup={initialSetup} onClose={() => setEditingProfile(false)}
           onSave={saveAcademicProfile} onSignOut={onSignOut ? signOut : undefined} />
       )}
       {dialog?.kind === 'manual-grade' && (

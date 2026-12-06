@@ -6,7 +6,13 @@ import { GraduationForm } from '../requirements/GraduationForm.jsx'
 import { fromAcademicProfile, toAcademicProfile } from '../requirements/requirements.js'
 import ruleData from '../requirements/rules.json'
 
-export default function AcademicProfileDialog({ profile, initialSetup, onClose, onSave, onSignOut }) {
+// The first term on the uploaded transcript is usually the admission year; the student confirms it.
+function suggestedAdmissionYear(history = []) {
+  const years = history.map((semester) => semester.year).filter((year) => year >= 2016 && year <= 2026)
+  return years.length ? Math.min(...years) : undefined
+}
+
+export default function AcademicProfileDialog({ profile, history, initialSetup, onClose, onSave, onSignOut }) {
   const graduation = fromAcademicProfile(profile, ruleData.tracks)
   const supported = graduation && typeof graduation.admissionYear === 'number'
     && graduation.admissionYear >= 2016 && graduation.admissionYear <= 2026
@@ -40,6 +46,7 @@ export default function AcademicProfileDialog({ profile, initialSetup, onClose, 
         <DialogTitle>학사 프로필</DialogTitle>
         <DialogDescription>입학년도와 전공을 기준으로 졸업요건을 계산합니다.</DialogDescription>
         <GraduationForm
+          suggestedYear={suggestedAdmissionYear(history)}
           value={supported ? graduation : null} tracks={ruleData.tracks}
           submit={submit} cancel={cancel} saving={saving} error={error}
         />
