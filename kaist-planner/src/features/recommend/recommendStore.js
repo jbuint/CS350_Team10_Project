@@ -1,34 +1,23 @@
 import {
-  compareTerms, DEMO_PROFILE, DEMO_REQUIREMENTS, getCurrentTerm, initialPlanner, newId, normalizeCode,
+  compareTerms, DEMO_PROFILE, DEMO_REQUIREMENTS, getCurrentTerm, newId, normalizeCode,
 } from '../planner/plannerData.js'
 import { flattenCourses, graduationProgress } from '../planner/plannerMath.js'
+import { recommend } from './recommend.js'
+import catalog from './recommendCourses.json'
+
+export const CREDIT_OPTIONS = [
+  { value: '9-15', label: '9 ~ 15', min: 9, max: 15 },
+  { value: '12-18', label: '12 ~ 18', min: 12, max: 18 },
+  { value: '15-21', label: '15 ~ 21', min: 15, max: 21 },
+  { value: 'none', label: '제한 없음' },
+]
+export const RECOMMEND_DEPARTMENTS = Object.keys(catalog).filter((name) => name !== '요약')
 
 const RECOMMENDED_CATEGORIES = ['기초필수', '전공필수', '전공선택', '인문사회']
 
-const storageKey = (demo) => (demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1')
-
-export function loadSnapshot(demo) {
-  try {
-    const value = JSON.parse(localStorage.getItem(storageKey(demo)))
-    if (value?.version === 1 && Array.isArray(value.history)
-        && value.plans?.some((plan) => plan.id === value.activePlanId)
-        && value.plans.every((plan) => Array.isArray(plan.semesters))) {
-      return value
-    }
-  } catch {
-    return initialPlanner(demo)
-  }
-  return initialPlanner(demo)
-}
-
-export function findPlan(data, planId) {
-  return data.plans.find((plan) => plan.id === planId)
-    ?? data.plans.find((plan) => plan.id === data.activePlanId)
-}
-
 export function futureSemesters(plan, demo) {
   const current = getCurrentTerm(demo)
-  return plan.semesters.filter((semester) => compareTerms(semester, current) > 0)
+  return plan.semesters.filter((semester) => compareTerms(semester, current) >= 0)
 }
 
 function secondaryDepartment(requirements) {
@@ -82,7 +71,7 @@ export function slotNeeds(progress, departments, slot, requirements = DEMO_REQUI
 }
 
 export function buildContext(data, planId, targetId, departments, requirements = DEMO_REQUIREMENTS, slot = null) {
-  const plan = findPlan(data, planId)
+  const plan = data.plans.find((item) => item.id === planId)
   const progress = graduationProgress(data.history, plan.semesters, requirements)
   const target = plan.semesters.find((semester) => semester.id === targetId)
   const inPlan = flattenCourses(plan.semesters).filter((course) => course.code)
@@ -96,6 +85,17 @@ export function buildContext(data, planId, targetId, departments, requirements =
   }
 }
 
+export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot) {
+  const context = buildContext(snapshot, planId, target.id, RECOMMEND_DEPARTMENTS, requirements, slot)
+  const range = CREDIT_OPTIONS.find((option) => option.value === (preferences.credits ?? '9-15')) ?? {}
+  return { context, result: recommend({
+    data: catalog, completed: context.completed, planned: context.planned, needs: context.needs,
+    include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing, credits: { min: range.min, max: range.max },
+    plannedCredits: Math.max(0, context.plannedCredits - (slot?.credits ?? 0)),
+    targetTerm: target.term, interest: preferences.interest, retake: preferences.retake === 'include',
+  }) }
+}
+
 export function afterAddingText(progress, course) {
   const category = progress.categories.find((item) => item.name === course.requirement)
   if (!category) return null
@@ -107,56 +107,24 @@ export function isRequiredMissing(progress, course) {
   return progress.requiredMissing.some((code) => normalizeCode(code) === normalizeCode(course.code))
 }
 
-function appendToSemester(demo, planId, semesterId, course, isDuplicate, slotId = null) {
-  const data = loadSnapshot(demo)
-  const plan = findPlan(data, planId)
-  if (!plan.semesters.some((semester) => semester.id === semesterId)) return { ok: false, reason: 'no-semester' }
-  if (isDuplicate && flattenCourses(plan.semesters).some((item) => item.code && normalizeCode(item.code) === normalizeCode(course.code))) {
-    return { ok: false, reason: 'duplicate' }
+export function insertRecommendation(data, { planId, semesterId, course, slotId, placeholder }) {
+  const plan = data.plans.find((item) => item.id === planId)
+  const target = plan?.semesters.find((semester) => semester.id === semesterId)
+  if (!target) return { status: 'no-semester' }
+  if (slotId && !target.courses.some((item) => item.id === slotId && item.placeholder)) return { status: 'stale' }
+  if (!placeholder && flattenCourses(plan.semesters).some((item) => item.code && normalizeCode(item.code) === normalizeCode(course.code))) {
+    return { status: 'duplicate' }
   }
-  const next = {
-    ...data,
-    plans: data.plans.map((item) => (item.id === plan.id
-      ? {
-        ...item,
-        semesters: item.semesters.map((semester) => {
-          if (semester.id !== semesterId) return semester
-          const hasSlot = slotId && semester.courses.some((existing) => existing.id === slotId && existing.placeholder)
-          return {
-            ...semester,
-            courses: hasSlot
-              ? semester.courses.map((existing) => (existing.id === slotId ? course : existing))
-              : [...semester.courses, course],
-          }
-        }),
-      }
-      : item)),
-  }
-  try {
-    localStorage.setItem(storageKey(demo), JSON.stringify(next))
-  } catch {
-    return { ok: false, reason: 'storage' }
-  }
-  return { ok: true }
-}
 
-export function addCourseToPlan({ demo, planId, semesterId, course, slotId = null }) {
-  const added = {
-    id: newId(),
-    code: course.code,
-    previousCode: course.previousCode ?? undefined,
-    title: course.title,
-    category: course.category,
-    department: course.department,
-    credits: course.credits,
-    au: course.au ?? 0,
-    passFail: course.passFail ?? false,
-    grade: '',
+  const added = placeholder
+    ? { id: newId(), title: `${course.category} (과목 미정)`, category: course.category, credits: course.credits, placeholder: true }
+    : { ...course, id: newId(), courseProcess: course.courseProcess ?? '학사', grade: '', au: course.au ?? 0 }
+  const courses = slotId ? target.courses.map((item) => (item.id === slotId ? added : item)) : [...target.courses, added]
+  return {
+    status: 'saved',
+    data: { ...data, plans: data.plans.map((item) => item.id !== planId ? item : {
+      ...item,
+      semesters: item.semesters.map((semester) => semester.id !== semesterId ? semester : { ...semester, courses }),
+    }) },
   }
-  return appendToSemester(demo, planId, semesterId, added, true, slotId)
-}
-
-export function addPlaceholderToPlan({ demo, planId, semesterId, category, credits = 3 }) {
-  const slot = { id: newId(), title: `${category} (과목 미정)`, category, credits, placeholder: true }
-  return appendToSemester(demo, planId, semesterId, slot, false)
 }

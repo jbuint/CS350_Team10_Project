@@ -7,7 +7,7 @@ import { findQnaItem } from './qnaMatch.js'
 
 const NOT_FOUND_ANSWER = '비슷한 질문을 찾지 못했어요. 아래 자주 묻는 질문에서 골라 주세요.'
 
-export default function QnaPanel({ planName, onClose }) {
+export default function QnaPanel({ planName, term, progress, gpa, open = true, onClose }) {
   const [messages, setMessages] = useState([])
   const [text, setText] = useState('')
   const inputRef = useRef(null)
@@ -15,12 +15,24 @@ export default function QnaPanel({ planName, onClose }) {
   const nextId = useRef(0)
 
   useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
+    if (open) inputRef.current?.focus()
+  }, [open])
 
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: 'end' })
   }, [messages])
+
+  function answerFor(item) {
+    if (item?.id === 'remaining' && progress) {
+      return `예시 졸업 기준까지 남은 이수 학점은 ${progress.unearned}학점입니다. 부족 항목은 졸업요건 탭에서 확인할 수 있습니다.`
+    }
+    if (item?.id === 'gpa-expected' && gpa) {
+      const current = gpa.current == null ? '이수 성적 없음' : gpa.current.toFixed(2)
+      const projected = gpa.projected == null ? '계산할 성적 없음' : gpa.projected.toFixed(2)
+      return `현재 평점 ${current} · 예상 평점 ${projected}. ${item.answer}`
+    }
+    return item?.answer ?? NOT_FOUND_ANSWER
+  }
 
   function ask(question, picked) {
     const item = picked ?? findQnaItem(question, qnaItems)
@@ -28,7 +40,7 @@ export default function QnaPanel({ planName, onClose }) {
     setMessages((previous) => [...previous, {
       id: nextId.current,
       question,
-      answer: item ? item.answer : NOT_FOUND_ANSWER,
+      answer: answerFor(item),
       source: item ? item.source : null,
     }])
   }
@@ -41,6 +53,8 @@ export default function QnaPanel({ planName, onClose }) {
     setText('')
   }
 
+  if (!open) return null
+
   return (
     <section
       aria-label="학사 Q&A"
@@ -50,7 +64,7 @@ export default function QnaPanel({ planName, onClose }) {
       <header className="flex shrink-0 items-center justify-between bg-primary px-[18px] py-[14px] text-primary-foreground">
         <div className="flex flex-col">
           <h2 className="text-[16px] leading-[1.5] font-bold">학사 Q&amp;A</h2>
-          <p className="text-[12px] leading-[1.45] opacity-80">{planName ? `${planName} 기준` : '현재 플랜 기준'}</p>
+          <p className="text-[12px] leading-[1.45] opacity-80">{[planName || '현재 플랜', term].filter(Boolean).join(' · ')}</p>
         </div>
         <button
           type="button"

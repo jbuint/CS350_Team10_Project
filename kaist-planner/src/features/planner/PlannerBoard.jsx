@@ -63,13 +63,16 @@ function HistoryCard({ history, source }) {
           ))}
         </dl>
       )}
-      <button
-        className="planner-text-button history-toggle" type="button" aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}
-      >
-        {expanded ? '접기' : '학기별로 보기'} <ChevronDown className="size-3" aria-hidden="true" />
-      </button>
+      {history.length > 0 && (
+        <button
+          className="planner-text-button history-toggle" type="button" aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? '접기' : '학기별로 보기'} <ChevronDown className="size-3" aria-hidden="true" />
+        </button>
+      )}
       {source === 'example' && <span className="history-example">예시 이수 기록</span>}
+      {history.length === 0 && <span className="history-example">이수 기록 없음</span>}
     </section>
   )
 }
@@ -84,7 +87,7 @@ function GradeMenu({ course, onChange }) {
         data-graded={Boolean(course.grade)}
         aria-label={`${course.title} 예상 성적${course.grade ? ` ${course.grade}` : ''}`}
       >
-        {course.grade || '예상'} <ChevronDown className="size-3" aria-hidden="true" />
+        {course.grade ? `예상 ${course.grade}` : '예상'} <ChevronDown className="size-3" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="planner-menu grade-menu">
         {Object.keys(GRADE_POINTS).map((grade) => (

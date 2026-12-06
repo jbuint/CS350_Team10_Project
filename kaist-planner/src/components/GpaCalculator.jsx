@@ -4,7 +4,6 @@ import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { calculateGpa, calculateTarget, normalizeCourseCode, normalizeGrade, summarizeGrades } from '../lib/gpa'
 
-const SCALE_MAX = 4.3
 const GRADE_OPTIONS = ['', ...Object.keys({ 'A+': 1, 'A0': 1, 'A-': 1, 'B+': 1, 'B0': 1, 'B-': 1, 'C+': 1, 'C0': 1, 'C-': 1, 'D+': 1, 'D0': 1, 'D-': 1, 'F': 1 }), 'S', 'U', 'P', 'I']
 function isOfferedInSupportedYear(course, term) {
   const year = Number(String(term).match(/(?:19|20)\d{2}/)?.[0])
@@ -163,6 +162,7 @@ function Metric({ label, value, suffix = '/ 4.3' }) {
 function resultMessage(result) {
   const needed = formatGpa(result.neededAverage)
   if (result.status === 'invalid') return { title: '목표 평점을 확인해 주세요', detail: result.message, tone: 'error' }
+  if (result.status === 'retake-pending') return { title: '재수강 예상 성적을 입력해 주세요', detail: '재수강 성적에 따라 기존 평점 반영이 달라집니다.', tone: 'muted' }
   if (result.status === 'no-data') return { title: '계산할 성적이 없어요', detail: '성적 엑셀을 올리거나 GPA 대상 과목을 추가해 주세요.', tone: 'muted' }
   if (result.status === 'impossible') return { title: '현재 계획으로 목표 달성이 어려워요', detail: `현재 계획에서 가능한 최고 평점은 ${formatGpa(result.maxPossible)}입니다.`, tone: 'error' }
   if (result.status === 'already-met') return { title: '현재 예상 평점으로 목표를 달성했어요', detail: `현재 예상 평점 ${formatGpa(result.current)} / 목표 ${formatGpa(result.targetGpa)}`, tone: 'success' }

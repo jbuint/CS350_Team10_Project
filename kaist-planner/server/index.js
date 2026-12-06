@@ -24,6 +24,7 @@ app.use((_req, res, next) => {
   next()
 })
 app.use(express.static(dist))
+app.get('/planner', (_req, res) => res.sendFile('index.html', { root: dist }))
 app.listen(port, host, () => {
   console.log(`Planner listening on ${host}:${port}`)
 })

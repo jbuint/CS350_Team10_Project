@@ -32,15 +32,19 @@
 }
 
 .planner-brand {
+  position: relative;
   width: 80px;
   height: 23px;
-  display: grid;
-  place-items: center;
   margin: 0 0 24px 10px;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.7px;
+}
+
+.planner-brand img {
+  position: absolute;
+  top: -2px;
+  left: -8px;
+  width: 96px;
+  height: auto;
+  max-width: none;
 }
 
 .planner-profile {
@@ -52,7 +56,28 @@
   background: var(--planner-navy);
 }
 
+.planner-profile-text { min-width: 0; }
+
+.planner-profile-text p, .planner-profile-text small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .planner-profile p { font-weight: 600; }
+
+.planner-sign-out { margin-top: 8px; }
+.planner-sign-out:disabled { cursor: wait; opacity: 0.75; }
+.planner-session-error { margin: 4px 10px 0; color: #ffe0d9; }
+
+.planner-account-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+}
 .planner-profile small, .planner-nav-label { color: #c0d2e9; font-size: 12px; }
 .planner-plan-list { display: grid; gap: 2px; padding-top: 24px; }
 .planner-nav-label { margin: 0 10px 4px; }
@@ -263,7 +288,7 @@ button.grade-chip { cursor: pointer; }
 }
 .planner-required-alert strong { font-weight: 600; }
 .planner-required-alert button { flex: none; color: inherit; }
-.requirements-label, .requirements-example { color: var(--planner-muted); font-size: 12px; }
+.requirements-label { color: var(--planner-muted); font-size: 12px; }
 .requirements-list { display: grid; gap: 13px; }
 .requirement-row { position: relative; }
 .requirement-row dt { position: absolute; top: 0; left: 0; color: var(--planner-muted); }
@@ -280,7 +305,6 @@ button.grade-chip { cursor: pointer; }
 .requirement-legend span:last-child::before { background: var(--planner-pale-red); }
 .other-requirements div { padding-block: 8px; border-top: 1px solid #e3e8ef; }
 .other-requirements dd { font-weight: 600; }
-.requirements-example { margin-top: -9px; }
 
 .planner-gpa { display: grid; gap: 16px; }
 .gpa-values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -362,4 +386,11 @@ button.grade-chip { cursor: pointer; }
 
 @media (hover: none) {
   .course-menu-trigger { opacity: 1; }
+}
+
+.timetable-layout { grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+.timetable-qa { justify-self: start; }
+
+@media (max-width: 640px) {
+  .timetable-layout { display: block; }
 }

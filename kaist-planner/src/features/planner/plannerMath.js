@@ -1,4 +1,5 @@
-import { GRADE_POINTS, categoryName, compareTerms, normalizeCode, TERM_NAMES } from './plannerData.js'
+import { calculateGpa as summarizeRows, calculateTarget } from '@/lib/gpa.js'
+import { GRADE_POINTS, categoryName, compareTerms, normalizeCode, termLabel, TERM_NAMES } from './plannerData.js'
 
 export const totalCredits = (courses) => courses.reduce((sum, course) => sum + course.credits, 0)
 export const totalAu = (courses) => courses.reduce((sum, course) => sum + (course.au ?? 0), 0)
@@ -39,16 +40,35 @@ export function completedCourses(history) {
   return latestAttempts(flattenCourses([...history].sort(compareTerms))).filter(passed)
 }
 
-export function calculateGpa(history, semesters) {
-  const past = latestAttempts(flattenCourses([...history].sort(compareTerms)))
-  const planned = flattenCourses(semesters)
-  const graded = planned.filter((course) => !course.passFail && Object.hasOwn(GRADE_POINTS, course.grade))
-  const projected = latestAttempts([...past, ...graded])
+function toGradeRows(semesters) {
+  return [...semesters].sort(compareTerms).flatMap((semester) => semester.courses.flatMap((course) => (
+    course.placeholder ? [] : [{
+      courseCode: normalizeCode(course.code),
+      courseName: course.title,
+      term: termLabel(semester),
+      grade: course.grade,
+      credit: course.credits,
+      counted: !course.passFail,
+      courseProcess: course.courseProcess,
+      retake: course.retake,
+      isMajor: isMajor(course),
+    }]
+  )))
+}
 
+export function calculateGpa(history, semesters) {
+  const earned = toGradeRows(history)
+  const projected = [...earned, ...toGradeRows(semesters).filter((row) => row.grade && row.counted)]
   return {
-    current: gpa(past), projected: gpa(projected),
-    major: gpa(past.filter(isMajor)), projectedMajor: gpa(projected.filter(isMajor)),
+    current: summarizeRows(earned).gpa,
+    projected: summarizeRows(projected).gpa,
+    major: summarizeRows(earned.filter((row) => row.isMajor)).gpa,
+    projectedMajor: summarizeRows(projected.filter((row) => row.isMajor)).gpa,
   }
+}
+
+export function calculatePlannerTarget(history, semesters, targetGpa) {
+  return calculateTarget({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
 }
 
 export function graduationProgress(history, semesters, requirements) {

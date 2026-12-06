@@ -119,9 +119,9 @@ function UploadForm({ submit, close, setBusy }) {
       }}>
         <Upload className="size-6 text-primary" aria-hidden="true" />
         <p>{file?.name ?? '파일을 여기로 끌어오기'}</p>
-        <input ref={input} type="file" accept=".xlsx" hidden onChange={(event) => choose(event.target.files[0])} />
+        <input ref={input} type="file" accept=".xlsx,.xlsm" hidden onChange={(event) => choose(event.target.files[0])} />
         <Button type="button" variant="outline" disabled={reading} onClick={() => input.current.click()}>파일 선택</Button>
-        <small className="form-hint">5MB 이하의 .xlsx 파일</small>
+        <small className="form-hint">5MB 이하의 .xlsx 또는 .xlsm 파일</small>
       </div>
       <p className="planner-required-alert">이수 기록을 새 파일의 기록으로 교체해요. 계획 과목은 그대로 유지돼요.</p>
       {error && <p className="planner-warning" role="alert"><CircleAlert className="size-4" aria-hidden="true" /> {error}</p>}

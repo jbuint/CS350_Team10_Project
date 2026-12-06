@@ -51,11 +51,18 @@ export function recommend({
   needs = [],
   include = [],
   exclude = [],
+  requiredCodes = [],
   credits = {},
   plannedCredits = 0,
   max = MAX_RESULTS,
+  interest,
+  targetTerm,
+  retake = false,
 }) {
   const rows = flattenCourses(data)
+  if (targetTerm === 'summer' || targetTerm === 'winter') {
+    return { status: 'empty', message: '선택 학기의 계절학기 개설 자료가 없습니다.', results: [], recommendedCodes: [], notes: [] }
+  }
   const resolve = makeCodeResolver(
     rows.map((r) => ({ 과목번호: r.code, '과거 과목번호': r.previousCode })),
   )
@@ -75,22 +82,28 @@ export function recommend({
       requirement: row.requirement,
       department: row.department,
       previousCode: row.previousCode ?? null,
-      offering: year ? `${year}년 개설` : '개설 정보 없음',
+      offering: year ? `과거 개설 · ${year}년` : '개설 정보 없음',
       reasons,
       source: SOURCE_LABEL,
-      warnings: [],
+      warnings: ['대상 학기 개설·수강 자격 미확인'],
     }
   }
 
-  const tryAdd = (row, reasons, { force = false } = {}) => {
+  const tryAdd = (row, reasons) => {
     if (picked.length >= max) return false
     const key = resolve(row.code)
     if (blocked.has(key) || pickedKeys.has(key)) return false
-    if (!force && credits.max != null && total + row.credits > credits.max) return false
+    if (credits.max != null && total + row.credits > credits.max) return false
     picked.push(toItem(row, reasons))
     pickedKeys.add(key)
     total += row.credits
     return true
+  }
+
+  for (const code of requiredCodes) {
+    const key = resolve(code)
+    const row = rows.find((candidate) => resolve(candidate.code) === key)
+    if (row) tryAdd(row, ['계획에 없는 필수 과목'])
   }
 
   for (const code of include) {
@@ -100,11 +113,12 @@ export function recommend({
       notes.push(`${code}은(는) 추천 데이터(2025~2026 개설)에 없어서 넣지 못했어요.`)
       continue
     }
+    if (pickedKeys.has(key)) continue
     if (blocked.has(key)) {
       notes.push(`${row.title}(${row.code})은(는) 이미 이수했거나 계획돼 있어 넣지 않았어요.`)
       continue
     }
-    tryAdd(row, ['직접 넣은 과목'], { force: true })
+    if (!tryAdd(row, ['직접 넣은 과목'])) notes.push(`${row.title}은(는) 결과 수 또는 학점 제한으로 제외했습니다.`)
   }
 
   const orderedNeeds = needs
@@ -121,7 +135,7 @@ export function recommend({
       : `${label ? label + ' ' : ''}${need.category} 학점이 ${need.missing}학점 부족`
     const candidates = rows
       .filter((r) => r.requirement === need.category && (!need.dept || r.department === need.dept))
-      .sort(byCodeAsc)
+      .sort((a, b) => Number(b.department === interest) - Number(a.department === interest) || byCodeAsc(a, b))
     let added = 0
     for (const row of candidates) {
       if (picked.length >= max) break
@@ -133,7 +147,8 @@ export function recommend({
   if (credits.min != null && total < credits.min && picked.length > 0) {
     notes.push(`목표 학점 ${credits.min}학점까지 ${credits.min - total}학점이 더 필요해요.`)
   }
-  notes.push('선수과목 정보는 아직 없어서 수강 자격은 확인하지 못했어요.')
+  notes.push('선수과목과 OTL 후기 자료 없음')
+  if (retake) notes.push('재수강 자격을 확인할 자료가 없어 이미 이수한 과목은 제외합니다.')
 
   let status = 'ok'
   let message = ''

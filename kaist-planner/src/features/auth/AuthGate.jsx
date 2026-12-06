@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { CircleAlert, LoaderCircle } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -157,7 +157,7 @@ function GoogleSignIn({ onSignIn }) {
   )
 }
 
-export default function AuthGate({ children }) {
+export default function AuthGate({ children, authenticatedPath }) {
   const [user, setUser] = useState(undefined)
   const [sessionError, setSessionError] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -173,22 +173,60 @@ export default function AuthGate({ children }) {
     return () => { active = false }
   }, [attempt])
 
+  const refreshSession = useCallback(() => {
+    setSessionError('')
+    setUser(undefined)
+    setAttempt((value) => value + 1)
+  }, [])
+
+  useEffect(() => {
+    if (user === undefined || !authenticatedPath) return
+    const path = user ? authenticatedPath : '/'
+    document.title = user ? 'KAIST 졸업플래너' : '로그인 · KAIST 졸업플래너'
+    if (window.location.pathname !== path) {
+      window.history.replaceState(null, '', path + window.location.search + window.location.hash)
+    }
+  }, [authenticatedPath, user])
+
+  const userId = user?.id
+  useEffect(() => {
+    if (!userId) return
+    let active = true
+
+    function checkSession() {
+      readSession().then(({ user: current }) => {
+        if (active && current?.id !== userId) {
+          setUser((previous) => previous?.id === userId ? current : previous)
+        }
+      }).catch(() => {
+        // A failed connection does not invalidate an otherwise active session.
+      })
+    }
+
+    window.addEventListener('focus', checkSession)
+    return () => {
+      active = false
+      window.removeEventListener('focus', checkSession)
+    }
+  }, [userId])
+
   async function signOut() {
     if (signingOut) return
     setSigningOut(true)
     setSessionError('')
     try {
-      await endSession()
-      window.google?.accounts?.id?.disableAutoSelect()
+      await endSession(user?.id)
+      window.google?.accounts?.id?.disableAutoSelect?.()
       setUser(null)
     } catch (error) {
-      setSessionError(error.message)
+      if (error.code === 'account_changed') refreshSession()
+      else setSessionError(error.message)
     } finally {
       setSigningOut(false)
     }
   }
 
-  if (user && children) return children({ user, signOut, signingOut, sessionError })
+  if (user && children) return children({ user, signOut, signingOut, sessionError, refreshSession })
 
   return (
     <LoginLayout>
@@ -208,10 +246,7 @@ export default function AuthGate({ children }) {
         sessionError ? (
           <>
             <LoginAlert>{sessionError}</LoginAlert>
-            <Button type="button" variant="outline" className="login-action" onClick={() => {
-              setSessionError('')
-              setAttempt((value) => value + 1)
-            }}>
+            <Button type="button" variant="outline" className="login-action" onClick={refreshSession}>
               다시 시도
             </Button>
           </>

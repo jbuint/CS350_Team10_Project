@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => ({
     port: 5173,
     strictPort: true,
     headers: googlePopupHeaders,
+    fs: {
+      deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/.planner-data/**'],
+    },
   },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

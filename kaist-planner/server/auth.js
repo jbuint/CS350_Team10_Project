@@ -1,6 +1,8 @@
 import { randomBytes } from 'node:crypto'
+import { resolve } from 'node:path'
 import express from 'express'
 import { OAuth2Client } from 'google-auth-library'
+import { createPlannerRouter } from './planner.js'
 
 const CHALLENGE_AGE = 10 * 60 * 1000
 const SESSION_AGE = 8 * 60 * 60 * 1000
@@ -25,7 +27,10 @@ export function readAuthConfig(env) {
   if (clientId && !/^[a-z0-9-]+\.apps\.googleusercontent\.com$/i.test(clientId)) {
     throw new Error('GOOGLE_CLIENT_ID에 웹 애플리케이션용 Google 클라이언트 ID를 입력하세요.')
   }
-  return { origin: url.origin, secure, clientId, workspaceDomain: env.AUTH_GOOGLE_WORKSPACE_DOMAIN?.trim().toLowerCase() || '' }
+  return {
+    origin: url.origin, secure, clientId,
+    workspaceDomain: env.AUTH_GOOGLE_WORKSPACE_DOMAIN?.trim().toLowerCase() || '',
+  }
 }
 
 const randomValue = () => randomBytes(32).toString('base64url')
@@ -60,7 +65,7 @@ function timedRecords(ttl, now) {
   }
 }
 
-export function createAuthRouter(config, { now = Date.now, verifyIdToken } = {}) {
+export function createAuthRouter(config, { now = Date.now, verifyIdToken, plannerDataDir = resolve('.planner-data') } = {}) {
   const google = new OAuth2Client()
   const verify = verifyIdToken ?? (async (idToken, audience) => {
     const ticket = await google.verifyIdToken({ idToken, audience })
@@ -84,10 +89,21 @@ export function createAuthRouter(config, { now = Date.now, verifyIdToken } = {})
     next()
   })
 
-  router.get('/session', (req, res) => {
-    const user = sessions.get(readCookie(req, sessionCookie)) ?? null
-    res.json({ user })
-  })
+  const sessionUser = (req) => sessions.get(readCookie(req, sessionCookie)) ?? null
+
+  router.get('/session', (req, res) => res.json({ user: sessionUser(req) }))
+
+  function requirePlannerSession(req, res, next) {
+    const user = sessionUser(req)
+    if (!user) return res.status(401).json({ error: 'session_expired' })
+    if (req.get('X-Planner-Account') !== user.id) {
+      return res.status(409).json({ error: 'account_changed' })
+    }
+    res.locals.user = user
+    next()
+  }
+
+  router.use('/planner', requirePlannerSession, createPlannerRouter(plannerDataDir, requireOrigin))
 
   router.post('/challenge', requireOrigin, (req, res) => {
     if (!config.clientId) return res.status(503).json({ error: 'google_not_configured' })
@@ -141,6 +157,11 @@ export function createAuthRouter(config, { now = Date.now, verifyIdToken } = {})
   })
 
   router.post('/logout', requireOrigin, (req, res) => {
+    const expectedAccount = req.get('X-Planner-Account')
+    const user = sessionUser(req)
+    if (user && expectedAccount && user.id !== expectedAccount) {
+      return res.status(409).json({ error: 'account_changed' })
+    }
     sessions.delete(readCookie(req, sessionCookie))
     challenges.delete(readCookie(req, challengeCookie))
     res.clearCookie(sessionCookie, cookieOptions)

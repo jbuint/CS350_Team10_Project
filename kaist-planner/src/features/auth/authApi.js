@@ -1,4 +1,9 @@
 const failureMessages = {
+  account_changed: '다른 계정으로 바뀌었어요. 현재 로그인 상태를 다시 확인합니다.',
+  session_expired: '로그인 세션이 끝났어요. 다시 로그인해 주세요.',
+  planner_conflict: '다른 탭이나 기기에서 플랜이 먼저 저장됐어요.',
+  invalid_planner_data: '플랜 데이터의 형식이나 크기를 확인해 주세요.',
+  planner_storage_failed: '서버에 플랜을 저장하거나 불러오지 못했어요.',
   challenge_expired: '로그인 대기 시간이 지났어요. 버튼을 다시 불러와 주세요.',
   google_not_configured: 'Google 클라이언트 ID를 설정한 뒤 서버를 다시 시작해 주세요.',
   invalid_credential: 'Google 계정을 확인하지 못했어요. 다시 시도해 주세요.',
@@ -14,15 +19,20 @@ export class AuthRequestError extends Error {
   }
 }
 
-async function request(path, method = 'GET', body) {
+async function request(path, method = 'GET', body, { accountId, signal } = {}) {
+  const headers = {}
+  if (body) headers['Content-Type'] = 'application/json'
+  if (accountId) headers['X-Planner-Account'] = accountId
+  const timeout = AbortSignal.timeout(15000)
   let response
   let data
   try {
     response = await fetch(`/api/auth/${path}`, {
       method,
       credentials: 'same-origin',
-      ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
-      signal: AbortSignal.timeout(15000),
+      headers,
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
     data = await response.json()
   } catch {
@@ -45,4 +55,10 @@ export function getGoogleChallenge() {
 
 export const readSession = () => request('session')
 export const signInWithCredential = (credential) => request('google', 'POST', { credential })
-export const endSession = () => request('logout', 'POST')
+export const endSession = (accountId) => request('logout', 'POST', undefined, { accountId })
+
+export const readAccountPlanner = (accountId, mode, signal) => request(`planner/${mode}`, 'GET', undefined, { accountId, signal })
+
+export const saveAccountPlanner = (accountId, mode, data, revision) => request(
+  `planner/${mode}`, 'PUT', { data, revision }, { accountId },
+)

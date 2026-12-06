@@ -8,7 +8,7 @@ import { summarize } from './timetable.js'
 const RESULT_TEXT = {
   stale: '그사이 플랜이 바뀜 · 바뀐 내용으로 다시 확인 후 적용',
   invalid: '개설 정보나 조건이 바뀌어 적용하지 않음 · 시간표 다시 만들기',
-  failed: '이 브라우저에 저장하지 못함 · 다시 시도',
+  failed: '저장하지 못함 · 다시 시도',
 }
 
 const courseMeta = (course, locked) => [
@@ -35,17 +35,23 @@ export default function ApplyDialog({ name, termLabel, timetable, courses, other
   const row = (prefix) => (course) => ({ id: course.code, label: `${prefix}${course.name}`, meta: courseMeta(course, locked) })
   const termsOf = (code) => [...new Set(otherCourses.filter((course) => courseKey(course.code) === courseKey(code)).map((course) => course.term))].join(', ')
 
-  function apply() {
+  async function apply() {
+    if (applying) return
     setApplying(true)
-    const outcome = onApply()
-    setApplying(false)
-    if (outcome === 'saved') return
-    if (outcome === 'stale') onRefresh()
-    setResult(outcome)
+    try {
+      const outcome = await onApply()
+      if (outcome === 'saved') return
+      if (outcome === 'stale') onRefresh()
+      setResult(outcome)
+    } catch {
+      setResult('failed')
+    } finally {
+      setApplying(false)
+    }
   }
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !applying && onClose()}>
       <DialogContent className="planner-dialog apply-dialog">
         <DialogTitle>{termLabel}에 {name} 적용</DialogTitle>
         <ChangeGroup title={`추가 ${changes.added.length}과목`} rows={changes.added.map(row('+ '))} />
@@ -71,7 +77,7 @@ export default function ApplyDialog({ name, termLabel, timetable, courses, other
         <p className="form-hint">플래너에만 반영 · 수강신청은 따로 해야 함{timetable.sections.some((section) => section.seats) && ' · 잔여석은 신청 보장 아님'}</p>
         {result && <p className="planner-warning" role="alert">{RESULT_TEXT[result]}</p>}
         <div className="planner-form-buttons">
-          <Button type="button" variant="outline" size="lg" onClick={onClose}>취소</Button>
+          <Button type="button" variant="outline" size="lg" disabled={applying} onClick={onClose}>취소</Button>
           <Button type="button" size="lg" disabled={!onApply || applying} onClick={apply}>적용</Button>
         </div>
       </DialogContent>

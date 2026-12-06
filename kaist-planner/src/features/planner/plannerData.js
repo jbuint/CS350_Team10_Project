@@ -77,7 +77,7 @@ export const findDesignCourse = (code) => designCourses.find((course) => course.
 
 export const catalog = Object.entries(rawCatalog).flatMap(([department, courses]) =>
   courses.filter((row) => row.과정 === '학사' && row.과목번호 && row.과목명).map((row) => ({
-    code: row.과목번호, previousCode: row['과거 과목번호'], title: row.과목명, category: row.구분, department,
+    code: row.과목번호, previousCode: row['과거 과목번호'], title: row.과목명, category: row.구분, department, courseProcess: row.과정,
   })),
 )
 

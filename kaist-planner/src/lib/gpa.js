@@ -21,7 +21,7 @@ export function normalizeCourseCode(value) {
 export function normalizeGrade(value) {
   if (value == null || String(value).trim() === '') return null
   const grade = String(value).trim().toUpperCase().replace(/O/g, '0')
-  if (['S', 'U', 'P', 'W', 'I'].includes(grade)) return grade
+  if (['S', 'U', 'S/U', 'P', 'NP', 'W', 'I'].includes(grade)) return grade
   return Object.hasOwn(GRADE_POINTS, grade) ? grade : undefined
 }
 
@@ -171,37 +171,35 @@ export function calculateTarget({ earnedRows, plannedRows = [], targetGpa, scale
     return { status: 'invalid', message: `목표 평점은 0.00부터 ${scaleMax.toFixed(2)}까지 입력해 주세요.` }
   }
 
-  const earned = calculateGpa(earnedRows)
-  const planned = calculateGpa(plannedRows)
-  const completedPoints = earned.qualityPoints + planned.qualityPoints
-  const completedCredits = earned.countedCredits + planned.countedCredits
-  const remainingCredits = plannedRows.reduce((sum, row) => {
-    const grade = normalizeGrade(row.grade)
-    return sum + (row.counted !== false && (grade == null || grade === 'I') ? Number(row.credit) || 0 : 0)
-  }, 0)
-  const denominator = completedCredits + remainingCredits
-  const current = completedCredits ? completedPoints / completedCredits : null
-  const projected = denominator ? completedPoints / denominator : null
+  const isPending = (row) => row.counted !== false && Number(row.credit) > 0 && normalizeGrade(row.grade) == null
+  const pending = plannedRows.filter(isPending)
+  const known = calculateGpa([...earnedRows, ...plannedRows.filter((row) => !isPending(row))])
+  const remainingCredits = pending.reduce((sum, row) => sum + Number(row.credit), 0)
+  const current = known.gpa
+  const projected = known.gpa
+  const denominator = known.countedCredits + remainingCredits
 
   if (!denominator) return { status: 'no-data', current, projected, targetGpa: target, remainingCredits }
   if (remainingCredits === 0) {
     return {
-      status: current >= target ? 'already-met' : 'impossible',
-      current,
-      projected: current,
-      neededAverage: null,
-      maxPossible: current,
-      targetGpa: target,
-      remainingCredits,
+      status: current >= target ? 'already-met' : 'impossible', current, projected,
+      neededAverage: null, maxPossible: current, targetGpa: target, remainingCredits,
     }
   }
 
-  const neededAverage = (target * denominator - completedPoints) / remainingCredits
-  const maxPossible = (completedPoints + scaleMax * remainingCredits) / denominator
+  const identity = (row) => normalizeCourseCode(row.canonicalCourseCode || row.courseCode)
+  const knownCodes = new Set([...earnedRows, ...plannedRows.filter((row) => !isPending(row))].map(identity).filter(Boolean))
+  const pendingCodes = pending.map(identity).filter(Boolean)
+  if (pending.some((row) => isRetake(row.retake)) || pendingCodes.some((code) => knownCodes.has(code))
+      || new Set(pendingCodes).size !== pendingCodes.length) {
+    return { status: 'retake-pending', current, projected, targetGpa: target, remainingCredits }
+  }
+
+  const neededAverage = (target * denominator - known.qualityPoints) / remainingCredits
+  const maxPossible = (known.qualityPoints + scaleMax * remainingCredits) / denominator
   let status = 'achievable'
-  if (current != null && current >= target) status = 'already-met'
-  else if (neededAverage > scaleMax) status = 'impossible'
-  else if (neededAverage <= 0) status = 'minimum-enough'
+  if (neededAverage > scaleMax + 1e-10) status = 'impossible'
+  else if (neededAverage <= GRADE_POINTS['D-'] + 1e-10) status = 'minimum-enough'
 
   return { status, current, projected, neededAverage, maxPossible, targetGpa: target, remainingCredits }
 }
