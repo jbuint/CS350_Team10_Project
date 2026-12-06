@@ -144,3 +144,9 @@ test('adding a scheduled major course increases total and major planned credits 
   assert.ok(major.courses.includes('2026-spring:CS206'))
   assert.equal(rule(evaluate(graduationProfile, history, [], data), '공통', '졸업 이수 학점').planned, 0)
 })
+
+test('humanities electives keep their area from the transcript label', () => {
+  assert.equal(courseFacts(course('HSS.20070', 3, '인선(예일)'), new Map()).categoryCode, '43')
+  assert.equal(courseFacts(course('HSS.20159', 3, '인선(사일)'), new Map()).categoryCode, '40')
+  assert.equal(courseFacts(course('HSS.20001', 3, '인선'), new Map()).categoryCode, 'ZS')
+})

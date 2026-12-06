@@ -38,6 +38,12 @@ const CATEGORY_CODES = {
   전공선택: '30', 전선: '30', 기초선택: '32', 기선: '32', 자유선택: '33', 자선: '33',
   인문사회: 'ZS', 인문사회선택: 'ZS', 인선: 'ZS', 개별연구: '91', 졸업연구: '92', 세미나: '93',
 }
+// Transcripts write humanities electives as "인선(예일)": 인/사/예 is the area, 핵/융/일 core, fusion or general.
+const HUMANITIES_CODES = { 인핵: '35', 인융: '36', 인일: '37', 사핵: '38', 사융: '39', 사일: '40', 예핵: '41', 예융: '42', 예일: '43' }
+function humanitiesCode(category) {
+  if (!/^(인선|인문사회)/.test(category)) return null
+  return HUMANITIES_CODES[category.match(/\((..)\)/)?.[1]] ?? 'ZS'
+}
 const DEPARTMENT_CODES = Object.fromEntries(Object.entries(DEPARTMENTS).map(([code, name]) => [name, code]))
 const SEMESTERS = { spring: 1, summer: 2, fall: 3, winter: 4 }
 const termOrder = (year, semester) => year * 4 + semester
@@ -142,7 +148,7 @@ export function courseFacts(course, prefixes, semester) {
   const code = displayText(record?.code ?? course.code).toUpperCase()
   const categoryCode = (label) => {
     const key = displayText(label).replace(/\s/g, '')
-    return CATEGORY_CODES[key] ?? (key.startsWith('인문사회') ? 'ZS' : null)
+    return CATEGORY_CODES[key] ?? humanitiesCode(key)
   }
   return {
     code,
