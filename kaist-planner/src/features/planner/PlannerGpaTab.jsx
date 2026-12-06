@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import GpaGradeCombinations from '@/components/GpaGradeCombinations.jsx'
@@ -17,7 +18,8 @@ function describe(result) {
   }
 }
 
-export default function PlannerGpaTab({ history, plan, values, onTarget, onUpload, onManual }) {
+export default function PlannerGpaPanel({ history, plan, values, onTarget, onUpload, onManual }) {
+  const targetId = useId()
   const [input, setInput] = useState(null)
   const draft = input ?? (plan.targetGpa == null ? '' : String(plan.targetGpa))
   const analysis = draft === '' ? null : calculatePlannerTarget(history, plan.semesters, draft)
@@ -30,31 +32,34 @@ export default function PlannerGpaTab({ history, plan, values, onTarget, onUploa
   }
 
   return (
-    <div className="planner-gpa gpa-workspace">
-      <div className="gpa-heading">
-        <h2>GPA 계산기</h2>
-        <div className="flex flex-wrap justify-end gap-2">
-          <Button type="button" variant="outline" onClick={onUpload}>성적표 업로드</Button>
-          <Button type="button" onClick={() => onManual()}>성적 직접 입력</Button>
-        </div>
-      </div>
-      <dl className="gpa-summary">
-        <div><dt>현재 누적 평점</dt><dd>{formatGpa(values.current)} <small>/ 4.3</small></dd><dt>반영 학점</dt><dd>{values.currentCredits}학점</dd></div>
-        <div><dt>예상 누적 평점</dt><dd>{formatGpa(values.projected)} <small>/ 4.3</small></dd><dt>반영 학점</dt><dd>{values.projectedCredits}학점</dd></div>
-        <div><dt>전공 평점</dt><dd>{formatGpa(values.major)} → {formatGpa(values.projectedMajor)}</dd></div>
+    <div className="planner-gpa">
+      <dl className="major-gpa">
+        <dt>전공 평점 (현재 → 예상)</dt>
+        <dd>{formatGpa(values.major)} → {formatGpa(values.projectedMajor)}</dd>
       </dl>
-      <label className="grid gap-1 font-semibold">
-        목표 누적 평점
-        <Input type="number" min="0" max="4.3" step="0.01" placeholder="0.00 ~ 4.30" value={draft}
-          aria-invalid={draft !== '' && (Number(draft) < 0 || Number(draft) > 4.3)}
-          onBlur={() => setInput(null)} onChange={(event) => change(event.target.value)} />
-      </label>
-      {result && (
-        <div className={result[2] ? 'planner-required-alert' : 'major-gpa'} role="status">
-          <div><strong>{result[0]}</strong><p>{result[1]}</p></div>
+      <div className="planner-field">
+        <label htmlFor={targetId}>목표 누적 평점</label>
+        <div className="gpa-target-input">
+          <Input id={targetId} type="number" min="0" max="4.3" step="0.01" value={draft}
+            aria-describedby={`${targetId}-range`} aria-invalid={analysis?.status === 'invalid'}
+            onBlur={() => setInput(null)} onChange={(event) => change(event.target.value)} />
+          <span aria-hidden="true">/ 4.3</span>
         </div>
+        <p id={`${targetId}-range`} className="requirements-label">0.00 ~ 4.30</p>
+      </div>
+      {result && (
+        <Alert className="gpa-target-result" variant={result[2] ? 'destructive' : 'default'} role="status">
+          <AlertTitle>{result[0]}</AlertTitle>
+          <AlertDescription>{result[1]}</AlertDescription>
+        </Alert>
       )}
       <GpaGradeCombinations analysis={analysis} formatGpa={formatGpa} />
+      <p className="requirements-label">AP와 S/P는 이수학점에 반영하며 평점 계산에서 제외합니다.</p>
+      <div className="gpa-record-actions" aria-label="성적 기록 관리" role="group">
+        <Button type="button" variant="outline" onClick={onUpload}>성적표 업로드</Button>
+        <Button type="button" variant="outline" onClick={() => onManual()}>성적 직접 입력</Button>
+      </div>
+      <p className="requirements-label">평점 반영 학점 · 현재 {values.currentCredits}학점 / 예상 {values.projectedCredits}학점</p>
       {history.length > 0 && (
         <div className="gpa-history">
           <h3>학기별 성적</h3>
@@ -83,7 +88,6 @@ export default function PlannerGpaTab({ history, plan, values, onTarget, onUploa
           ))}</ul>
         </div>
       )}
-      <p className="requirements-label">AP와 S/P는 이수학점에 반영하며 평점 계산에서 제외합니다.</p>
     </div>
   )
 }

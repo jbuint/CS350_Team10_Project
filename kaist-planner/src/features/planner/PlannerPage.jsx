@@ -10,10 +10,9 @@ import {
 import { calculateGpa, flattenCourses, graduationProgress } from './plannerMath.js'
 import { PlannerBoard } from './PlannerBoard.jsx'
 import { PlannerDialog } from './PlannerDialogs.jsx'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { academicRequirements, DEMO_ACADEMIC_PROFILE, TRACK_LABELS } from './academicRequirements.js'
 import AcademicProfileDialog from './AcademicProfileDialog.jsx'
-import PlannerGpaTab from './PlannerGpaTab.jsx'
+import PlannerGpaPanel from './PlannerGpaTab.jsx'
 import ManualGradeDialog from './ManualGradeDialog.jsx'
 import { changeManualHistory } from './manualHistory.js'
 import { mergePlannerChanges } from '../../../shared/plannerMerge.js'
@@ -83,7 +82,7 @@ export default function PlannerPage({
   const [timetable, setTimetable] = useState(null)
   const offering = useTermOffering(timetable, demo)
   const [qnaOpen, setQnaOpen] = useState(false)
-  const [view, setView] = useState('planner')
+  const [sidebarTab, setSidebarTab] = useState('requirements')
   const [editingProfile, setEditingProfile] = useState(false)
 
   useEffect(() => {
@@ -482,27 +481,11 @@ export default function PlannerPage({
                 <Button size="lg" onClick={() => navigate('timetable')}>시간표 추천</Button>
               </div>
             </header>
-            <Tabs value={view} onValueChange={setView} className="planner-main-tabs">
-              <TabsList variant="line" aria-label="플래너 화면">
-                <TabsTrigger value="planner">플래너</TabsTrigger>
-                <TabsTrigger value="gpa">GPA</TabsTrigger>
-              </TabsList>
-              <TabsContent value="planner">
-                <PlannerBoard
-                  key={plan.id} scrollRef={boardScroll} plan={plan} history={data.history} historySource={data.historySource}
-                  currentTermId={currentTerm.id} requirements={requirements} recognized={recognized} newSemesterId={newSemesterId}
-                  actions={actions}
-                />
-              </TabsContent>
-              <TabsContent value="gpa">
-                {renderGpaTab ? renderGpaTab({ history: data.history, plan }) : (
-                  <PlannerGpaTab key={plan.id} history={data.history} plan={plan} values={gpa}
-                    onUpload={() => setDialog({ kind: 'upload' })}
-                    onManual={(record) => setDialog({ kind: 'manual-grade', record })}
-                    onTarget={(targetGpa) => updatePlan(plan.id, (item) => ({ ...item, targetGpa }))} />
-                )}
-              </TabsContent>
-            </Tabs>
+            <PlannerBoard
+              key={plan.id} scrollRef={boardScroll} plan={plan} history={data.history} historySource={data.historySource}
+              currentTermId={currentTerm.id} requirements={requirements} recognized={recognized} newSemesterId={newSemesterId}
+              actions={actions}
+            />
             <Button type="button" className="planner-qa" onClick={() => navigate('qa')} aria-label="학사 Q&A">
               <MessageCircle className="size-4" aria-hidden="true" /> 학사 Q&A
             </Button>
@@ -512,7 +495,13 @@ export default function PlannerPage({
             missingBulletinTracks={missingBulletinTracks} courses={courses}
             english={data.english} onEnglish={() => setDialog({ kind: 'english' })}
             onRequired={(requiredCode) => setDialog({ kind: 'search', requiredCode })}
-            onGpa={() => setView('gpa')}
+            tab={sidebarTab} onTabChange={setSidebarTab}
+            gpaPanel={renderGpaTab ? renderGpaTab({ history: data.history, plan }) : (
+              <PlannerGpaPanel key={plan.id} history={data.history} plan={plan} values={gpa}
+                onUpload={() => setDialog({ kind: 'upload' })}
+                onManual={(record) => setDialog({ kind: 'manual-grade', record })}
+                onTarget={(targetGpa) => updatePlan(plan.id, (item) => ({ ...item, targetGpa }))} />
+            )}
           />
         </>
       )}

@@ -1,6 +1,7 @@
 import { Check, CircleAlert, Layers, LogOut, Plus, Upload } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequirementGroups } from '../requirements/RequirementGroups.jsx'
 import { MAX_PLANS } from './plannerData.js'
 import { findCatalogCourse } from '../../lib/courseCodes.js'
@@ -161,25 +162,41 @@ function Requirements({ progress, rules, evaluation, courses, english, onEnglish
   )
 }
 
-export function PlannerRightPanel({ values, progress, requirements, evaluation, missingBulletinTracks, courses, english, onEnglish, onRequired, onGpa }) {
+export function PlannerRightPanel({
+  values, progress, requirements, evaluation, missingBulletinTracks, courses, english, onEnglish, onRequired,
+  tab, onTabChange, gpaPanel,
+}) {
   return (
-    <aside className="planner-right" aria-label="졸업요건">
-      <dl className="gpa-values mb-2 rounded-md bg-[#edf0f4] p-2.5">
-        <div><dt>현재 누적 평점</dt><dd>{formatGpa(values.current)} <small>/ 4.3</small></dd></div>
-        <div><dt>예상 누적 평점</dt><dd>{formatGpa(values.projected)} <small>/ 4.3</small></dd></div>
+    <aside className="planner-right" aria-label="졸업요건 및 학점 계산">
+      <dl className="gpa-values" aria-live="polite">
+        <div>
+          <dt>현재 누적 평점</dt>
+          <dd>{formatGpa(values.current)} <small>/ 4.3</small></dd>
+        </div>
+        <div>
+          <dt>예상 누적 평점</dt>
+          <dd>{formatGpa(values.projected)} <small>/ 4.3</small></dd>
+        </div>
       </dl>
-      <button type="button" className="planner-text-button mb-4" onClick={onGpa}>GPA 탭 열기</button>
-      <h2 className="planner-requirements-heading">졸업요건</h2>
-      {requirements.minimumGpa !== undefined && (
-        <p className="requirements-label mb-3">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
-      )}
-      {missingBulletinTracks.length > 0 && (
-        <p className="planner-warning">이 입학년도의 요건 자료 없음 · {missingBulletinTracks.join(', ')}</p>
-      )}
-      <Requirements
-        progress={progress} rules={requirements} evaluation={evaluation} courses={courses}
-        english={english} onEnglish={onEnglish} onRequired={onRequired}
-      />
+      <Tabs value={tab} onValueChange={onTabChange} className="planner-side-tabs">
+        <TabsList variant="line" aria-label="학사 정보">
+          <TabsTrigger value="requirements">졸업요건</TabsTrigger>
+          <TabsTrigger value="gpa">학점 계산</TabsTrigger>
+        </TabsList>
+        <TabsContent value="requirements" className="planner-requirements-tab" keepMounted>
+          {requirements.minimumGpa !== undefined && (
+            <p className="requirements-label">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
+          )}
+          {missingBulletinTracks.length > 0 && (
+            <p className="planner-warning">이 입학년도의 요건 자료 없음 · {missingBulletinTracks.join(', ')}</p>
+          )}
+          <Requirements
+            progress={progress} rules={requirements} evaluation={evaluation} courses={courses}
+            english={english} onEnglish={onEnglish} onRequired={onRequired}
+          />
+        </TabsContent>
+        <TabsContent value="gpa" keepMounted>{gpaPanel}</TabsContent>
+      </Tabs>
     </aside>
   )
 }
