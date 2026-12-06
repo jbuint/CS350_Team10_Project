@@ -126,3 +126,9 @@ test('a course counts toward one rule per category, and retakes count once', () 
   assert.deepEqual(rule(categories, '복수전공', '전공필수').courses, ['2024-spring:CS.20004'])
   assert.equal(rule(categories, '공통', '졸업 이수 학점').done, 7)
 })
+
+test('humanities electives keep their area from the transcript label', () => {
+  assert.equal(courseFacts(course('HSS.20070', 3, '인선(예일)'), new Map()).categoryCode, '43')
+  assert.equal(courseFacts(course('HSS.20159', 3, '인선(사일)'), new Map()).categoryCode, '40')
+  assert.equal(courseFacts(course('HSS.20001', 3, '인선'), new Map()).categoryCode, 'ZS')
+})
