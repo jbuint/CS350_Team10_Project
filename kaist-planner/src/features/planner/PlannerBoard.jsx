@@ -1,91 +1,56 @@
-import { useState } from 'react'
-import { ChevronDown, ChevronRight, CircleAlert, Ellipsis, Lock, Plus } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ChevronDown, CircleAlert, Ellipsis, Lock, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DAYS } from '../../../shared/meetingTimes.js'
 import { clockLabel } from '../timetable/gridLayout.js'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { categoryName, courseMeta, GRADE_POINTS, nextSeasonalTerm, TERM_NAMES, termLabel } from './plannerData.js'
-import { calculateGpa, completedCourses, courseWarnings, creditLabel, formatGpa, gpa, totalCredits } from './plannerMath.js'
+import { courseMeta, GRADE_POINTS, nextSeasonalTerm, TERM_NAMES, termLabel } from './plannerData.js'
+import { completedCourses, courseWarnings, creditLabel, formatGpa, gpa, totalCredits } from './plannerMath.js'
 import { courseKey } from '../requirements/requirements.js'
+import { earnsCredit } from '../../lib/gpa.js'
 
-const HISTORY_CATEGORIES = ['전공필수', '전공선택', '기초필수', '인문사회', '자유선택']
-
-function HistoryCard({ history, source, recognized, actions }) {
-  const [expanded, setExpanded] = useState(false)
-  const [activeTerm, setActiveTerm] = useState(null)
-  const completed = completedCourses(history)
-
+// A completed term, read-only: grades are final, so the only action is where each course is used.
+// Labels drop the department ("주전공 전공필수"); the full label stays in the tooltip.
+function PastSemesterCard({ semester, recognized, actions }) {
   return (
-    <section className="planner-term planner-history" data-expanded={expanded} aria-label="이수 완료">
+    <section className="planner-term planner-past" aria-label={`${termLabel(semester)} 이수`}>
       <header className="term-header">
         <div>
-          <h3>이수 완료</h3>
-          <p>{history.filter((semester) => semester.year > 0).length}학기 · {totalCredits(completed)}학점</p>
+          <h3>{termLabel(semester)}</h3>
+          <p>{creditLabel(completedCourses([semester]))}{semester.year > 0 && ` · ${formatGpa(gpa(semester.courses))}`}</p>
         </div>
         <span className="term-marker"><Lock className="size-3" aria-hidden="true" /> 이수</span>
       </header>
-      {expanded ? (
-        <div id="planner-history-terms" className="history-terms">
-          {history.map((semester) => {
-            const open = activeTerm === semester.id
-            return (
-              <div key={semester.id}>
-                <button
-                  type="button" className="history-term" aria-expanded={open}
-                  aria-controls={open ? `history-${semester.id}` : undefined}
-                  onClick={() => setActiveTerm(open ? null : semester.id)}
-                >
-                  <strong>{termLabel(semester)}</strong>
-                  <span>{creditLabel(completedCourses([semester]))} · {formatGpa(gpa(semester.courses))}</span>
-                  <ChevronRight className="size-3" aria-hidden="true" />
-                </button>
-                {open && (
-                  <ul id={`history-${semester.id}`}>
-                    {semester.courses.map((course) => (
-                      <li className="history-course" key={course.id}>
-                        <span>{course.title}</span>
-                        <strong>{course.grade}</strong>
-                        <small>{courseMeta(course)}</small>
-                        {recognized?.get(courseKey(semester, course)) && (
-                          <small className="course-recognition">{recognized.get(courseKey(semester, course)).join(' · ')} 인정</small>
-                        )}
-                        <button
-                          type="button" className="planner-text-button history-usage"
-                          aria-label={`${course.title} 사용처 설정`}
-                          onClick={() => actions.usage(courseKey(semester, course), course.title)}
-                        >
-                          사용처
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      ) : (
-        <dl className="history-summary">
-          <div><dt>평점</dt><dd>{formatGpa(calculateGpa(history, []).current)}</dd></div>
-          {HISTORY_CATEGORIES.map((label) => (
-            <div key={label}>
-              <dt>{label}</dt><dd>{totalCredits(completed.filter((course) => categoryName(course.category) === label))}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {history.length > 0 && (
-        <button
-          className="planner-text-button history-toggle" type="button" aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-        >
-          {expanded ? '접기' : '학기별로 보기'} <ChevronDown className="size-3" aria-hidden="true" />
-        </button>
-      )}
-      {source === 'example' && <span className="history-example">예시 이수 기록</span>}
-      {history.length === 0 && <span className="history-example">이수 기록 없음</span>}
+      {semester.courses.map((course) => {
+        const key = courseKey(semester, course)
+        const labels = recognized?.get(key) ?? []
+        return (
+          <article className="planner-course planner-course-done" key={course.id ?? course.code}>
+            <header>
+              <h4>{course.title}</h4>
+              <strong className="course-final-grade">{course.grade}</strong>
+              {earnsCredit(course.grade) && (
+                <DropdownMenu modal={false}>
+                  <DropdownMenuTrigger className="course-menu-trigger" aria-label={`${course.title} 과목 메뉴`}>
+                    <Ellipsis className="size-3.5" aria-hidden="true" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="planner-menu">
+                    <DropdownMenuItem onClick={() => actions.usage(key, course.title)}>사용처 설정</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </header>
+            <div className="course-meta"><span>{courseMeta(course)}</span></div>
+            {labels.length > 0 && (
+              <p className="course-recognition" title={labels.join(' · ')}>
+                {labels.map((label) => label.split(' ').slice(1).join(' ')).join(' · ')}
+              </p>
+            )}
+          </article>
+        )
+      })}
     </section>
   )
 }
@@ -240,7 +205,7 @@ function SemesterCard({ semester, recognized, currentTermId, semesters, history,
 
   return (
     <section
-      className="planner-term" data-new={wasAdded} data-over={Boolean(dropTarget && over)}
+      className="planner-term" data-new={wasAdded} data-over={Boolean(dropTarget && over)} data-current-term={current}
       aria-label={termLabel(semester)}
       onDragOver={allowDrop}
       onDragLeave={(event) => {
@@ -309,15 +274,35 @@ function SemesterCard({ semester, recognized, currentTermId, semesters, history,
 export function PlannerBoard({ recognized, scrollRef, plan, history, historySource, currentTermId, requirements, newSemesterId, actions }) {
   const [dragging, setDragging] = useState(null)
 
+  // Past terms sit to the left, so the board opens with the current term at the left edge.
+  // With only a few planned terms there is not enough to scroll, so the tail makes room for it.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const scroller = scrollRef?.current
+      const current = scroller?.querySelector('[data-current-term="true"]')
+      const tail = scroller?.querySelector('.semester-tail')
+      if (!scroller || !current || !tail) return
+      const start = current.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft
+      const after = tail.getBoundingClientRect().left - current.getBoundingClientRect().left
+      tail.style.width = `${Math.max(0, scroller.clientWidth - after)}px`
+      scroller.scrollLeft = start
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [scrollRef, plan.id, history.length, plan.semesters.length])
+
   return (
     <section className="planner-board" aria-labelledby="semester-board-title">
       <header className="board-title">
         <h2 id="semester-board-title">학기별 계획</h2>
+        {historySource === 'example' && <span className="history-example">예시 이수 기록</span>}
         <Button type="button" variant="outline" size="lg" onClick={() => actions.addSemester()}>학기 추가</Button>
       </header>
       <div className="semester-scroll" ref={scrollRef}>
         <div className="semester-list">
-          <HistoryCard history={history} source={historySource} recognized={recognized} actions={actions} />
+          {history.filter((semester) => semester.courses.length > 0).map((semester) => (
+            <PastSemesterCard key={semester.id} semester={semester} recognized={recognized} actions={actions} />
+          ))}
+          {history.length > 0 && <div className="semester-divider" aria-hidden="true" />}
           {plan.semesters.map((semester) => (
             <SemesterCard
               recognized={recognized}
@@ -326,6 +311,7 @@ export function PlannerBoard({ recognized, scrollRef, plan, history, historySour
               newSemesterId={newSemesterId} actions={actions}
             />
           ))}
+          <div className="semester-tail" aria-hidden="true" />
         </div>
       </div>
     </section>

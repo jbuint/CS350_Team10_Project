@@ -22,7 +22,7 @@ const shortCategories = {
 }
 
 export function categoryName(value = '') {
-  if (/^인문사회|^인선$/.test(value)) return '인문사회'
+  if (/^인문사회|^인선/.test(value)) return '인문사회'
   return Object.keys(shortCategories).find((name) => name === value || shortCategories[name] === value) ?? value
 }
 
