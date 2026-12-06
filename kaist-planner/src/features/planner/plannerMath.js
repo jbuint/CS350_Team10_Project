@@ -41,8 +41,16 @@ const isMajor = (course, department) => ['전공필수', '전공선택'].include
   && (!department || departmentOf(course) === department)
 const codesContain = (codes, course) => codes?.some((code) => normalizeCode(code) === normalizeCode(course.code))
 
+// Research and seminar courses (category 연구/세미나, or serial 90000 and above, like 개별연구 ID.91100)
+// earn credit every term they are taken, so each passing attempt counts instead of only the latest.
+export const isRepeatable = (course) => /연구|세미나/.test(String(course.category ?? ''))
+  || Number(String(course.code ?? '').split('.')[1]) >= 90000
+
 export function completedAttempts(history) {
-  return resolveRetakes(toGradeRows(history)).rows.filter((row) => earnsCredit(row.grade))
+  const rows = toGradeRows(history)
+  const repeated = rows.filter((row) => isRepeatable(row.course) && earnsCredit(row.grade))
+  const resolved = resolveRetakes(rows.filter((row) => !isRepeatable(row.course))).rows.filter((row) => earnsCredit(row.grade))
+  return [...resolved, ...repeated]
 }
 
 export function completedCourses(history) {

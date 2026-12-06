@@ -23,6 +23,8 @@ export function requirementNeeds({ academicProfile, history, semesters, target, 
     })),
   }
   const withPool = evaluate(graduation, history, [...semesters, pool], ruleData, catalog)
+  const credits = new Map(rows.map((row) => [row.code, Number(row.credits) || 0]))
+  const creditsOf = (code) => credits.get(code) ?? 0
   const lateElective = academicProfile.major === BTM && academicProfile.admissionYear >= 2026
   const needs = []
   own.forEach((category, i) => {
@@ -36,14 +38,17 @@ export function requirementNeeds({ academicProfile, history, semesters, target, 
         ...(lateElective && match?.[1] === '주전공' && rule.title === '전공선택' && { late: true }),
       }
       const ranked = withPool[i].rules[j]
+      // Credits the rule still lacks that its own checks will already fill, so the rule does not ask for them twice.
+      let coveredByChecks = 0
       rule.checks.forEach((check, k) => {
         const missing = missingOf(check)
         const codes = poolCodes(ranked.checks[k])
         if (missing > 0 && codes.length) {
           needs.push({ ...base, name: check.label, missing, codes, ...(check.measure === 'count' && { count: missing }) })
+          coveredByChecks += check.measure === 'count' ? missing * Math.min(...codes.map(creditsOf)) : missing
         }
       })
-      const missing = missingOf(rule)
+      const missing = missingOf(rule) - coveredByChecks
       const codes = poolCodes(ranked)
       if (rule.measure === 'credits' && missing > 0 && codes.length) needs.push({ ...base, missing, codes })
     })

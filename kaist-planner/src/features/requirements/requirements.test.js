@@ -158,3 +158,15 @@ test('individual research counts every term it is taken', () => {
   ]
   assert.equal(rule(evaluate(profile(2023, 'primary-major.id'), history, [], data), '공통', '졸업 이수 학점').done, 2)
 })
+
+test('individual research taken in two terms adds both terms to the earned credits shown on the planner', async () => {
+  const { completedCourses, graduationProgress } = await import('../planner/plannerMath.js')
+  const history = [
+    term('2025-spring', [course('ID.91100', 1, '연구', { grade: 'S' })]),
+    term('2025-fall', [course('ID.91100', 1, '연구', { grade: 'S' }), course('CS.20004', 3, '전공필수', { grade: 'W' })]),
+    term('2026-spring', [course('CS.20004', 3, '전공필수', { grade: 'B0' })]),
+  ]
+  assert.equal(completedCourses(history).length, 3)
+  const progress = graduationProgress(history, [], { categories: [], requiredCourses: [], total: 138 })
+  assert.equal(progress.earnedCredits, 5)
+})
