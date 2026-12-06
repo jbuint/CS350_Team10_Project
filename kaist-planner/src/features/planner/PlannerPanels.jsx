@@ -1,4 +1,4 @@
-import { Check, CircleAlert, Layers, LogOut, Plus, Upload } from 'lucide-react'
+import { Check, CircleAlert, Layers, LogOut, Plus, Settings2, Upload } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { RequirementGroups } from '../requirements/RequirementGroups.jsx'
@@ -154,7 +154,9 @@ function Requirements({ progress, rules, evaluation, courses, english, onEnglish
   )
 }
 
-export function PlannerRightPanel({ values, progress, requirements, evaluation, courses, english, onEnglish, onRequired, onGpa }) {
+export function PlannerRightPanel({
+  values, progress, requirements, evaluation, courses, summary, english, onEnglish, onRequired, onGpa, onEditProfile,
+}) {
   return (
     <aside className="planner-right" aria-label="졸업요건">
       <dl className="gpa-values mb-2 rounded-md bg-[#edf0f4] p-2.5">
@@ -163,6 +165,14 @@ export function PlannerRightPanel({ values, progress, requirements, evaluation, 
       </dl>
       <button type="button" className="planner-text-button mb-4" onClick={onGpa}>GPA 탭 열기</button>
       <h2 className="planner-requirements-heading">졸업요건</h2>
+      {summary && (
+        <div className="requirements-heading mb-3">
+          <p className="requirements-label">{summary}</p>
+          <button type="button" className="planner-text-button requirements-settings" onClick={onEditProfile}>
+            <Settings2 className="size-3" aria-hidden="true" /> 설정
+          </button>
+        </div>
+      )}
       {requirements.minimumGpa !== undefined && (
         <p className="requirements-label mb-3">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
       )}

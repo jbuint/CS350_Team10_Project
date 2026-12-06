@@ -443,3 +443,6 @@ button.grade-chip { cursor: pointer; }
 .graduation-track { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid #e3e8ef; border-radius: 6px; }
 .graduation-add { display: flex; gap: 6px; }
 .graduation-problems { display: grid; gap: 4px; }
+.planner-graduation { margin-top: 4px; color: var(--planner-blue); font-size: 12px; font-weight: 400; text-align: left; text-decoration: underline; }
+.requirements-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.requirements-settings { display: inline-flex; flex: none; align-items: center; gap: 3px; font-size: 12px; }
