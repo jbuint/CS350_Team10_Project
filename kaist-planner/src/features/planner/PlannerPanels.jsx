@@ -1,6 +1,7 @@
 import { Check, CircleAlert, Layers, LogOut, Plus, Upload } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { RequirementGroups } from '../requirements/RequirementGroups.jsx'
 import { MAX_PLANS } from './plannerData.js'
 import { findCatalogCourse } from '../../lib/courseCodes.js'
 import { formatGpa } from './plannerMath.js'
@@ -89,17 +90,26 @@ function RequirementRow({ name, required, unit, done, expected, missing }) {
   )
 }
 
-function Requirements({ progress, rules, english, onEnglish, onRequired }) {
+function Requirements({ progress, rules, evaluation, courses, english, onEnglish, onRequired }) {
   const { categories, unearned, afterPlan, earnedCredits, plannedCredits, groups } = progress
+  const total = evaluation?.flatMap((category) => category.rules).find((rule) => rule.title === '졸업 이수 학점')
 
   return (
     <div className="requirements-content">
-      <div>
+      {total ? (
+        <div>
+          <h2>이수 {total.done} / {total.required}학점</h2>
+          <p className="requirements-label">
+            현재 부족 {Math.max(0, total.required - total.done)}학점 · 플랜 이수 후 부족 {Math.max(0, total.required - total.done - total.planned)}학점
+          </p>
+        </div>
+      ) : <div>
         <h2>{rules.total == null ? '총학점 기준 확인 필요' : `이수 ${earnedCredits} / ${rules.total}학점`}</h2>
         {rules.total == null ? <p className="requirements-label">현재 이수 {earnedCredits}학점 · 계획 {plannedCredits}학점</p>
           : <p className="requirements-label">현재 부족 {unearned}학점 · 플랜 이수 후 부족 {afterPlan}학점</p>}
-      </div>
-      {categories.length > 0 && (
+      </div>}
+      {evaluation && <RequirementGroups evaluation={evaluation} courses={courses} />}
+      {!evaluation && categories.length > 0 && (
         <>
           <h3 className="requirements-label">학점 및 활동 요건</h3>
           <dl className="requirements-list">
@@ -144,7 +154,7 @@ function Requirements({ progress, rules, english, onEnglish, onRequired }) {
   )
 }
 
-export function PlannerRightPanel({ values, progress, requirements, english, onEnglish, onRequired, onGpa }) {
+export function PlannerRightPanel({ values, progress, requirements, evaluation, courses, english, onEnglish, onRequired, onGpa }) {
   return (
     <aside className="planner-right" aria-label="졸업요건">
       <dl className="gpa-values mb-2 rounded-md bg-[#edf0f4] p-2.5">
@@ -156,7 +166,10 @@ export function PlannerRightPanel({ values, progress, requirements, english, onE
       {requirements.minimumGpa !== undefined && (
         <p className="requirements-label mb-3">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
       )}
-      <Requirements progress={progress} rules={requirements} english={english} onEnglish={onEnglish} onRequired={onRequired} />
+      <Requirements
+        progress={progress} rules={requirements} evaluation={evaluation} courses={courses}
+        english={english} onEnglish={onEnglish} onRequired={onRequired}
+      />
     </aside>
   )
 }

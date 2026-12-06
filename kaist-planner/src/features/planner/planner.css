@@ -421,3 +421,25 @@ button.grade-chip { cursor: pointer; }
 .course-placeholder-row .course-menu-trigger { position: absolute; top: 7px; right: 7px; }
 .academic-scroll-dialog { max-height: 88dvh; overflow-y: auto; }
 .academic-grade-term summary { padding: 8px 0; border-bottom: 1px solid #e3e8ef; cursor: pointer; }
+
+.requirement-toggle { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; cursor: pointer; text-align: left; }
+.requirement-name { display: inline-flex; align-items: center; gap: 4px; color: var(--planner-muted); }
+.requirement-name svg { transition: transform 0.15s; }
+.requirement-toggle[aria-expanded="true"] .requirement-name svg { transform: rotate(180deg); }
+.requirement-toggle:hover .requirement-name { color: var(--planner-ink); }
+.requirement-toggle .requirement-count { margin-bottom: 0; white-space: nowrap; }
+.requirement-checks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; color: var(--planner-muted); font-size: 12px; }
+.requirement-checks li { display: inline-flex; align-items: center; gap: 3px; }
+.requirement-checks li[data-met="false"] { color: var(--planner-red); }
+.requirement-detail { display: grid; gap: 6px; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #f3f5f8; font-size: 12px; }
+.requirement-detail li { display: flex; justify-content: space-between; gap: 8px; padding-block: 2px; }
+.requirement-detail li small { flex: none; color: var(--planner-muted); }
+.requirement-detail li[data-planned="true"] span { color: var(--planner-muted); }
+.requirements-group { display: grid; gap: 10px; }
+.course-recognition { margin-top: 4px; color: var(--planner-blue); font-size: 11px; line-height: 15px; }
+.graduation-fields { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.graduation-tracks { display: grid; gap: 6px; }
+.graduation-tracks li { display: grid; gap: 6px; }
+.graduation-track { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid #e3e8ef; border-radius: 6px; }
+.graduation-add { display: flex; gap: 6px; }
+.graduation-problems { display: grid; gap: 4px; }

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Toaster } from '@/components/ui/sonner'
 import {
-  compareTerms, DEMO_PROFILE, getCurrentTerm, initialPlanner, MAX_PLANS,
+  catalog, compareTerms, DEMO_PROFILE, getCurrentTerm, initialPlanner, MAX_PLANS,
   makeTerm, newId, nextRegularTerm, normalizeCode, refreshDemoCourses, termLabel, TERM_NAMES,
 } from './plannerData.js'
 import { calculateGpa, flattenCourses, graduationProgress } from './plannerMath.js'
@@ -24,7 +24,18 @@ import QnaPanel from '../qna/QnaPanel.jsx'
 import TimetablePage from '../timetable/TimetablePage.jsx'
 import { applyTimetable, plannedCourses } from '../timetable/plannerStorage.js'
 import useTermOffering from './useTermOffering.js'
+import { courseKey, evaluate, fromAcademicProfile, recognitions } from '../requirements/requirements.js'
+import ruleData from '../requirements/rules.json'
 import './planner.css'
+
+// Course names and terms for the requirement detail list, keyed like the evaluation.
+function coursesByKey(history, semesters) {
+  const entries = [...history.map((semester) => [semester, false]), ...semesters.map((semester) => [semester, true])]
+  return new Map(entries.flatMap(([semester, planned]) => semester.courses.map((course) => {
+    const key = courseKey(semester, course)
+    return [key, { key, title: course.title, term: termLabel(semester), planned }]
+  })))
+}
 
 function loadPlanner(key, demo) {
   try {
@@ -96,6 +107,14 @@ export default function PlannerPage({
   const currentTerm = getCurrentTerm(demo)
   const plan = data.plans.find((item) => item.id === data.activePlanId)
   const progress = graduationProgress(data.history, plan.semesters, requirements)
+  // Bulletin rules for the admission year and every chosen track; the table above still drives recommendations.
+  const graduation = useMemo(() => fromAcademicProfile(academicProfile, ruleData.tracks), [academicProfile])
+  const evaluation = useMemo(
+    () => graduation && evaluate(graduation, data.history, plan.semesters, ruleData, catalog),
+    [graduation, data.history, plan.semesters],
+  )
+  const recognized = useMemo(() => evaluation && recognitions(evaluation), [evaluation])
+  const courses = useMemo(() => coursesByKey(data.history, plan.semesters), [data.history, plan.semesters])
   const gpa = calculateGpa(data.history, plan.semesters, academicProfile?.major)
   const close = () => setDialog(null)
 
@@ -458,7 +477,7 @@ export default function PlannerPage({
               <TabsContent value="planner">
                 <PlannerBoard
                   key={plan.id} scrollRef={boardScroll} plan={plan} history={data.history} historySource={data.historySource}
-                  currentTermId={currentTerm.id} requirements={requirements} newSemesterId={newSemesterId}
+                  currentTermId={currentTerm.id} requirements={requirements} recognized={recognized} newSemesterId={newSemesterId}
                   actions={actions}
                 />
               </TabsContent>
@@ -476,7 +495,7 @@ export default function PlannerPage({
             </Button>
           </main>
           <PlannerRightPanel
-            values={gpa} progress={progress} requirements={requirements}
+            values={gpa} progress={progress} requirements={requirements} evaluation={evaluation} courses={courses}
             english={data.english} onEnglish={() => setDialog({ kind: 'english' })}
             onRequired={(requiredCode) => setDialog({ kind: 'search', requiredCode })}
             onGpa={() => setView('gpa')}
