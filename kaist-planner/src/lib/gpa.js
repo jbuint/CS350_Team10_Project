@@ -174,13 +174,14 @@ export function calculateGpa(rows) {
   }
 }
 
+const isPending = (row) => row.counted !== false && Number(row.credit) > 0 && normalizeGrade(row.grade) === null
+
 export function calculateTarget({ earnedRows, plannedRows = [], targetGpa, scaleMax = 4.3 }) {
   const target = Number(targetGpa)
   if (String(targetGpa).trim() === '' || !Number.isFinite(target) || target < 0 || target > scaleMax) {
     return { status: 'invalid', message: `목표 평점은 0.00부터 ${scaleMax.toFixed(2)}까지 입력해 주세요.` }
   }
 
-  const isPending = (row) => row.counted !== false && Number(row.credit) > 0 && normalizeGrade(row.grade) == null
   const pending = plannedRows.filter(isPending)
   const known = calculateGpa([...earnedRows, ...plannedRows.filter((row) => !isPending(row))])
   const remainingCredits = pending.reduce((sum, row) => sum + Number(row.credit), 0)
@@ -211,6 +212,86 @@ export function calculateTarget({ earnedRows, plannedRows = [], targetGpa, scale
   else if (neededAverage <= GRADE_POINTS['D-'] + 1e-10) status = 'minimum-enough'
 
   return { status, current, projected, neededAverage, maxPossible, targetGpa: target, remainingCredits }
+}
+
+function gradePair(pending, lower, upper, requiredQualityPoints) {
+  const credits = pending.reduce((sum, row) => sum + Number(row.credit), 0)
+  const lowerPoints = GRADE_POINTS[lower]
+  const gap = GRADE_POINTS[upper] - lowerPoints
+  const required = (requiredQualityPoints - lowerPoints * credits) / gap
+  if (required <= 0) return pending.map(() => lower)
+  if (required > credits + 1e-9) return null
+
+  // A bounded subset sum finds a combination near the target using real credit weights.
+  // Unusual fractional credits fall back to a verified descending-credit assignment.
+  const units = pending.map((row) => Number(row.credit) * 100)
+  const capacity = units.reduce((sum, value) => sum + value, 0)
+  if (capacity <= 30_000 && units.every(Number.isInteger)) {
+    const reachable = new Map([[0, []]])
+    for (const [index, value] of units.entries()) {
+      for (const [sum, indices] of [...reachable]) {
+        const next = sum + value
+        if (!reachable.has(next) || reachable.get(next).length > indices.length + 1) reachable.set(next, [...indices, index])
+      }
+    }
+    const threshold = Math.ceil(required * 100 - 1e-8)
+    const best = [...reachable].filter(([sum]) => sum >= threshold)
+      .sort(([left, low], [right, high]) => low.length - high.length || left - right)[0]
+    if (best) {
+      const promoted = new Set(best[1])
+      return pending.map((_, index) => promoted.has(index) ? upper : lower)
+    }
+  }
+
+  const assignments = pending.map(() => lower)
+  const sorted = pending.map((row, index) => ({ index, credit: Number(row.credit) }))
+    .sort((left, right) => right.credit - left.credit)
+  let promoted = 0
+  for (const { index, credit } of sorted) {
+    assignments[index] = upper
+    promoted += credit
+    if (promoted >= required - 1e-9) return assignments
+  }
+  return null
+}
+
+/** Suggest letter grades for the pending courses without modifying the saved plan. */
+export function suggestGradeCombinations({ earnedRows, plannedRows = [], targetGpa, scaleMax = 4.3 }) {
+  const result = calculateTarget({ earnedRows, plannedRows, targetGpa, scaleMax })
+  const scenarios = []
+  if (!['achievable', 'minimum-enough'].includes(result.status)) return { ...result, scenarios }
+
+  const pending = plannedRows.filter(isPending)
+  const knownRows = [...earnedRows, ...plannedRows.filter((row) => !isPending(row))]
+  const known = calculateGpa(knownRows)
+  const required = result.targetGpa * (known.countedCredits + result.remainingCredits) - known.qualityPoints
+  const grades = Object.keys(GRADE_POINTS).reverse().filter((grade) => grade !== 'F' && GRADE_POINTS[grade] <= scaleMax)
+  const highIndex = grades.findIndex((grade) => GRADE_POINTS[grade] >= result.neededAverage - 1e-9)
+  if (highIndex < 0) return { ...result, scenarios }
+  const upper = grades[highIndex]
+
+  function addScenario(id, letters) {
+    if (!letters) return
+    const assignments = pending.map((row, index) => ({
+      id: row.id ?? `pending-${index}`,
+      courseName: row.courseName || row.courseCode, courseCode: row.courseCode,
+      term: row.term, credit: Number(row.credit), grade: letters[index],
+    }))
+    if (scenarios.some((scenario) => scenario.assignments.every((row, index) => row.grade === letters[index]))) return
+    const evaluated = calculateGpa([...knownRows, ...pending.map((row, index) => ({ ...row, grade: letters[index] }))])
+    if (evaluated.gpa === null || evaluated.gpa < result.targetGpa - 1e-9) return
+    const distribution = [...new Set(letters)]
+      .sort((left, right) => GRADE_POINTS[right] - GRADE_POINTS[left])
+      .map((grade) => ({ grade, count: letters.filter((value) => value === grade).length }))
+    scenarios.push({ id, preset: id, targetGpa: result.targetGpa, projectedGpa: evaluated.gpa,
+      countedCredits: result.remainingCredits, assignments, distribution })
+  }
+
+  const lower = grades[highIndex - 1]
+  const mixed = lower ? gradePair(pending, lower, upper, required) : null
+  if (mixed?.includes(lower) && mixed.includes(upper)) addScenario('mixed', mixed)
+  addScenario('balanced', pending.map(() => upper))
+  return { ...result, scenarios }
 }
 
 export function summarizeGrades(rows, { majorOnly = false } = {}) {

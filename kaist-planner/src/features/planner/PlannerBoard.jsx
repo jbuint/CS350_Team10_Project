@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { categoryName, courseMeta, GRADE_POINTS, nextSeasonalTerm, TERM_NAMES, termLabel } from './plannerData.js'
 import { calculateGpa, completedCourses, courseWarnings, creditLabel, formatGpa, gpa, totalCredits } from './plannerMath.js'
+import { courseKey } from '../requirements/requirements.js'
 
 const HISTORY_CATEGORIES = ['전공필수', '전공선택', '기초필수', '인문사회', '자유선택']
 
@@ -105,7 +106,7 @@ function GradeMenu({ course, onChange }) {
   )
 }
 
-function CourseCard({ course, semester, history, semesters, currentTermId, dragging, setDragging, actions }) {
+function CourseCard({ course, semester, recognized, history, semesters, currentTermId, dragging, setDragging, actions }) {
   const warnings = courseWarnings(course, semester, history, semesters)
   const destinations = semesters.filter((term) => term.id !== semester.id && term.id !== currentTermId)
   if (course.placeholder) {
@@ -187,6 +188,7 @@ function CourseCard({ course, semester, history, semesters, currentTermId, dragg
           {course.meetings.map((time) => `${DAYS[time.day]} ${clockLabel(time.start)}–${clockLabel(time.end)}`).join(' · ')}
         </p>
       )}
+      {recognized?.length > 0 && <p className="course-recognition">{recognized.join(' · ')} 인정</p>}
       {warnings.map((warning) => (
         <p className="planner-warning course-warning" key={warning}>
           <CircleAlert className="size-3" aria-hidden="true" /> {warning}
@@ -196,7 +198,7 @@ function CourseCard({ course, semester, history, semesters, currentTermId, dragg
   )
 }
 
-function SemesterCard({ semester, currentTermId, semesters, history, requirements, dragging, setDragging, newSemesterId, actions }) {
+function SemesterCard({ semester, recognized, currentTermId, semesters, history, requirements, dragging, setDragging, newSemesterId, actions }) {
   const [over, setOver] = useState(false)
   const current = semester.id === currentTermId
   const wasAdded = semester.id === newSemesterId
@@ -278,6 +280,7 @@ function SemesterCard({ semester, currentTermId, semesters, history, requirement
       )}
       {semester.courses.map((course) => (
         <CourseCard
+          recognized={recognized?.get(courseKey(semester, course))}
           key={course.id} course={course} semester={semester} history={history} semesters={semesters}
           currentTermId={currentTermId} dragging={dragging} setDragging={setDragging} actions={actions}
         />
@@ -290,7 +293,7 @@ function SemesterCard({ semester, currentTermId, semesters, history, requirement
   )
 }
 
-export function PlannerBoard({ scrollRef, plan, history, historySource, currentTermId, requirements, newSemesterId, actions }) {
+export function PlannerBoard({ recognized, scrollRef, plan, history, historySource, currentTermId, requirements, newSemesterId, actions }) {
   const [dragging, setDragging] = useState(null)
 
   return (
@@ -304,6 +307,7 @@ export function PlannerBoard({ scrollRef, plan, history, historySource, currentT
           <HistoryCard history={history} source={historySource} />
           {plan.semesters.map((semester) => (
             <SemesterCard
+              recognized={recognized}
               key={semester.id} semester={semester} currentTermId={currentTermId} semesters={plan.semesters}
               history={history} requirements={requirements} dragging={dragging} setDragging={setDragging}
               newSemesterId={newSemesterId} actions={actions}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import GpaGradeCombinations from '@/components/GpaGradeCombinations.jsx'
 import { termLabel } from './plannerData.js'
 import { calculatePlannerTarget, formatGpa, gpa } from './plannerMath.js'
 
@@ -19,7 +20,8 @@ function describe(result) {
 export default function PlannerGpaTab({ history, plan, values, onTarget, onUpload, onManual }) {
   const [input, setInput] = useState(null)
   const draft = input ?? (plan.targetGpa == null ? '' : String(plan.targetGpa))
-  const result = draft === '' ? null : describe(calculatePlannerTarget(history, plan.semesters, draft))
+  const analysis = draft === '' ? null : calculatePlannerTarget(history, plan.semesters, draft)
+  const result = analysis && describe(analysis)
 
   function change(value) {
     setInput(value)
@@ -52,6 +54,7 @@ export default function PlannerGpaTab({ history, plan, values, onTarget, onUploa
           <div><strong>{result[0]}</strong><p>{result[1]}</p></div>
         </div>
       )}
+      <GpaGradeCombinations analysis={analysis} formatGpa={formatGpa} />
       {history.length > 0 && (
         <div className="gpa-history">
           <h3>학기별 성적</h3>

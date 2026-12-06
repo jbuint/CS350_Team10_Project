@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { calculateGpa, calculateTarget } from './gpa.js'
+import { calculateGpa, calculateTarget, suggestGradeCombinations } from './gpa.js'
 
 const course = (courseCode, grade, term = '2026 봄') => ({
   courseCode, grade, term, credit: 3, courseProcess: '학사',
@@ -36,4 +36,26 @@ test('a twelve-credit average of 3.325 displays as 3.33', () => {
   const result = calculateGpa(rows)
   assert.equal(result.gpa, 3.325)
   assert.equal(result.gpa.toFixed(2), '3.33')
+})
+
+test('grade combinations use course credit weights and leave the plan untouched', () => {
+  const plannedRows = [course('CS.20006', ''), { ...course('ID.20012', ''), credit: 1 }]
+  const result = suggestGradeCombinations({ earnedRows: [], plannedRows, targetGpa: 3.9 })
+  assert.deepEqual(result.scenarios.map((scenario) => scenario.id), ['mixed', 'balanced'])
+  assert.deepEqual(result.scenarios[0].assignments.map(({ grade }) => grade), ['A0', 'A-'])
+  assert.equal(result.scenarios[0].projectedGpa, 3.925)
+  assert.equal(result.scenarios[1].projectedGpa, 4)
+  assert.ok(plannedRows.every(({ grade }) => grade === ''))
+})
+
+test('pending retakes and impossible goals do not produce suggestions', () => {
+  const earnedRows = [course('CS.20006', 'B0')]
+  const pendingRetake = suggestGradeCombinations({
+    earnedRows, plannedRows: [course('CS206', '', '2026 가을')], targetGpa: 3.4,
+  })
+  assert.equal(pendingRetake.status, 'retake-pending')
+  assert.deepEqual(pendingRetake.scenarios, [])
+  const impossible = suggestGradeCombinations({ earnedRows, plannedRows: [course('ID.20012', '')], targetGpa: 4.3 })
+  assert.equal(impossible.status, 'impossible')
+  assert.deepEqual(impossible.scenarios, [])
 })

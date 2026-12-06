@@ -38,7 +38,6 @@ export function buildNeeds(progress, departments, requirements = academicRequire
 export function slotNeeds(progress, departments, slot, requirements = academicRequirements()) {
   const matching = buildNeeds(progress, departments, requirements)
     .filter((need) => need.category === slot.category)
-    .map((need) => ({ ...need, missing: need.missing + slot.credits }))
   if (matching.length) return matching
   const dept = ['전공필수', '전공선택'].includes(slot.category) ? requirements.mainDepartment : undefined
   return [{ category: slot.category, missing: slot.credits, dept }]

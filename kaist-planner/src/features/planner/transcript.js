@@ -31,13 +31,13 @@ function parseGrade(value, retake, prior) {
   const starred = /^(?:\*.+|.+\*)$/.test(text)
   const grade = normalizeGrade(annotated ? annotated[1] ?? annotated[3] : text.replace(/^\*|\*$/g, ''))
   const repeated = grade === 'R' || Boolean(annotated) || starred || isRetake(retake)
-  const priorCredit = /^(AP|Y|YES|TRUE|기이수|입학전기이수|학점인정)$/.test(normalized(prior).toUpperCase())
+  const priorCredit = /^(AP|Y|YES|TRUE|기이수(?:인정(?:학점)?)?|입학전기이수|학점인정)$/.test(normalized(prior).toUpperCase())
   if (grade === undefined || (text && grade === null)) return { grade: undefined }
   if (priorCredit && (grade === null || grade === 'S' || grade === 'P')) return { grade: 'AP', repeated }
   return { grade: repeated && grade === null ? 'R' : grade, repeated }
 }
 
-const priorMarker = /^(AP|AP기이수|기이수AP|기이수(?:인정학점)?|입학전기이수|입학전|선수학점|학점인정)$/i
+const priorMarker = /^(AP|AP기이수|기이수AP|기이수(?:인정(?:학점)?)?|입학전기이수|입학전|선수학점|학점인정)$/i
 const priorTotalLabel = /^기이수\s*인정\s*학점(?:\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(?:학점)?)?$/u
 const validYear = (year) => Number.isInteger(year) && year >= 1900 && year <= 2200
 const clean = (value) => String(value ?? '').normalize('NFKC').trim()

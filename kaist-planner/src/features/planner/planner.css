@@ -421,3 +421,37 @@ button.grade-chip { cursor: pointer; }
 .course-placeholder-row .course-menu-trigger { position: absolute; top: 7px; right: 7px; }
 .academic-scroll-dialog { max-height: 88dvh; overflow-y: auto; }
 .academic-grade-term summary { padding: 8px 0; border-bottom: 1px solid #e3e8ef; cursor: pointer; }
+
+.requirement-toggle { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; cursor: pointer; text-align: left; }
+.requirement-name { display: inline-flex; align-items: center; gap: 4px; color: var(--planner-muted); }
+.requirement-name svg { transition: transform 0.15s; }
+.requirement-toggle[aria-expanded="true"] .requirement-name svg { transform: rotate(180deg); }
+.requirement-toggle:hover .requirement-name { color: var(--planner-ink); }
+.requirement-toggle .requirement-count { margin-bottom: 0; white-space: nowrap; }
+.requirement-checks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; color: var(--planner-muted); font-size: 12px; }
+.requirement-checks li { display: inline-flex; align-items: center; gap: 3px; }
+.requirement-checks li[data-met="false"] { color: var(--planner-red); }
+.requirement-detail { display: grid; gap: 6px; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #f3f5f8; font-size: 12px; }
+.requirement-detail li { display: flex; justify-content: space-between; gap: 8px; padding-block: 2px; }
+.requirement-detail li small { flex: none; color: var(--planner-muted); }
+.requirement-detail li[data-planned="true"] span { color: var(--planner-muted); }
+.requirements-group { display: grid; gap: 10px; }
+.course-recognition { margin-top: 4px; color: var(--planner-blue); font-size: 11px; line-height: 15px; }
+.graduation-fields { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.graduation-tracks { display: grid; gap: 6px; }
+.graduation-tracks li { display: grid; gap: 6px; }
+.graduation-track { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid #e3e8ef; border-radius: 6px; }
+.graduation-add { display: flex; gap: 6px; }
+.graduation-problems { display: grid; gap: 4px; }
+
+.gpa-grade-combos { display: grid; gap: 10px; padding: 14px; border: 1px solid #e3e8ef; border-radius: 8px; background: white; }
+.gpa-grade-combos-heading, .gpa-combo-assignments li { display: flex; justify-content: space-between; gap: 10px; }
+.gpa-grade-combos-heading span { color: var(--planner-blue); font-weight: 600; }
+.gpa-combo-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.gpa-combo-option { display: grid; gap: 3px; padding: 7px 10px; border: 1px solid #e3e8ef; border-radius: 6px; text-align: left; cursor: pointer; }
+.gpa-combo-option[aria-pressed="true"] { border-color: var(--planner-blue); background: #eef3f9; color: var(--planner-blue); }
+.gpa-combo-option:focus-visible { outline: 2px solid var(--planner-blue); outline-offset: 2px; }
+.gpa-combo-option span, .gpa-combo-assignments { font-size: 12px; }
+.gpa-combo-assignments li { padding: 6px 0; border-top: 1px solid #edf0f4; }
+.bulletin-requirement-row { display: block; }
+.requirement-count small { display: block; color: var(--planner-muted); font-size: 11px; }

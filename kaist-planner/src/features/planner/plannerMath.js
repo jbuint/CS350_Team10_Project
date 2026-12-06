@@ -1,4 +1,4 @@
-import { calculateGpa as summarizeRows, calculateTarget, earnsCredit, normalizeGrade, resolveRetakes } from '../../lib/gpa.js'
+import { calculateGpa as summarizeRows, earnsCredit, normalizeGrade, resolveRetakes, suggestGradeCombinations } from '../../lib/gpa.js'
 import { findCatalogCourse } from '../../lib/courseCodes.js'
 import { GRADE_POINTS, categoryName, compareTerms, normalizeCode, termLabel, TERM_NAMES } from './plannerData.js'
 
@@ -41,16 +41,20 @@ const isMajor = (course, department) => ['전공필수', '전공선택'].include
   && (!department || departmentOf(course) === department)
 const codesContain = (codes, course) => codes?.some((code) => normalizeCode(code) === normalizeCode(course.code))
 
+export function completedAttempts(history) {
+  return resolveRetakes(toGradeRows(history)).rows.filter((row) => earnsCredit(row.grade))
+}
+
 export function completedCourses(history) {
-  return resolveRetakes(toGradeRows(history)).rows
-    .filter((row) => earnsCredit(row.grade))
-    .map((row) => row.course)
+  return completedAttempts(history).map((row) => row.course)
 }
 
 function toGradeRows(semesters, department) {
   return [...semesters].sort(compareTerms).flatMap((semester) => semester.courses.flatMap((course) => (
     course.placeholder ? [] : [{
       course,
+      semester,
+      id: `${semester.id}:${course.id ?? course.code}`,
       courseCode: course.code,
       courseName: course.title,
       term: termLabel(semester),
@@ -81,7 +85,7 @@ export function calculateGpa(history, semesters, department) {
 }
 
 export function calculatePlannerTarget(history, semesters, targetGpa) {
-  return calculateTarget({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
+  return suggestGradeCombinations({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
 }
 
 function creditForRule(courses, rule) {
@@ -123,8 +127,8 @@ export function graduationProgress(history, semesters, requirements) {
   const completedCodes = new Set(completed.map((course) => normalizeCode(course.code)))
   const scheduled = new Map()
   for (const course of flattenCourses([...semesters].sort(compareTerms))) {
-    const key = course.placeholder ? `slot:${course.id}` : normalizeCode(course.code)
-    if (plannedPass(course) && !completedCodes.has(key)) scheduled.set(key, course)
+    const key = normalizeCode(course.code)
+    if (!course.placeholder && key && plannedPass(course) && !completedCodes.has(key)) scheduled.set(key, course)
   }
   const planned = [...scheduled.values()]
   const covered = [...completed, ...planned]
