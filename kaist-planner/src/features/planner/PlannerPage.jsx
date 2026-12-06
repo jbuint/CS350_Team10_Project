@@ -29,6 +29,16 @@ import './planner.css'
 
 const bulletinTracks = new Map(ruleData.tracks.map((track) => [track.id, track]))
 
+// "2023학번 · 기계공학과 주전공 + 전산학부 복수전공", or the saved single track when the full list is missing.
+function profileSummary(profile, graduation) {
+  if (!graduation) {
+    const secondary = profile.secondaryMajor ? ` ${profile.secondaryMajor}` : ''
+    return `${profile.admissionYear}학번 · ${profile.major} · ${TRACK_LABELS[profile.track]}${secondary}`
+  }
+  const names = graduation.tracks.map((item) => (bulletinTracks.has(item.id) ? trackLabel(bulletinTracks.get(item.id)) : item.id))
+  return `${graduation.admissionYear}학번 · ${names.join(' + ')}`
+}
+
 // Course names and terms for the requirement detail list, keyed like the evaluation.
 function coursesByKey(history, semesters) {
   const entries = [...history.map((semester) => [semester, false]), ...semesters.map((semester) => [semester, true])]
@@ -473,8 +483,11 @@ export default function PlannerPage({
             <header className="planner-page-header">
               <div>
                 <h1>{plan.name}</h1>
-                {academicProfile && <p>{academicProfile.admissionYear}학번 · {academicProfile.major}
-                  {' · '}{TRACK_LABELS[academicProfile.track]}{academicProfile.secondaryMajor ? ` ${academicProfile.secondaryMajor}` : ''}</p>}
+                {academicProfile && (
+                  <button type="button" className="planner-text-button planner-graduation" onClick={() => setEditingProfile(true)}>
+                    {profileSummary(academicProfile, graduation)}
+                  </button>
+                )}
               </div>
               <div className="planner-quick-actions">
                 <Button size="lg" variant="outline" onClick={() => navigate('recommendation')}>과목 추천 받기</Button>
@@ -496,6 +509,8 @@ export default function PlannerPage({
             english={data.english} onEnglish={() => setDialog({ kind: 'english' })}
             onRequired={(requiredCode) => setDialog({ kind: 'search', requiredCode })}
             tab={sidebarTab} onTabChange={setSidebarTab}
+            summary={academicProfile && `${profileSummary(academicProfile, graduation)} · KAIST 학사요람 기준`}
+            onEditProfile={() => setEditingProfile(true)}
             gpaPanel={renderGpaTab ? renderGpaTab({ history: data.history, plan }) : (
               <PlannerGpaPanel key={plan.id} history={data.history} plan={plan} values={gpa}
                 onUpload={() => setDialog({ kind: 'upload' })}

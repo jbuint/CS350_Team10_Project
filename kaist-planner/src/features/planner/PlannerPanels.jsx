@@ -1,4 +1,4 @@
-import { Check, CircleAlert, Layers, LogOut, Plus, Upload } from 'lucide-react'
+import { Check, CircleAlert, Layers, LogOut, Plus, Settings2, Upload } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -164,7 +164,7 @@ function Requirements({ progress, rules, evaluation, courses, english, onEnglish
 
 export function PlannerRightPanel({
   values, progress, requirements, evaluation, missingBulletinTracks, courses, english, onEnglish, onRequired,
-  tab, onTabChange, gpaPanel,
+  tab, onTabChange, gpaPanel, summary, onEditProfile,
 }) {
   return (
     <aside className="planner-right" aria-label="졸업요건 및 학점 계산">
@@ -184,6 +184,14 @@ export function PlannerRightPanel({
           <TabsTrigger value="gpa">학점 계산</TabsTrigger>
         </TabsList>
         <TabsContent value="requirements" className="planner-requirements-tab" keepMounted>
+          {summary && (
+            <div className="requirements-heading">
+              <p className="requirements-label">{summary}</p>
+              <button type="button" className="planner-text-button requirements-settings" onClick={onEditProfile}>
+                <Settings2 className="size-3" aria-hidden="true" /> 설정
+              </button>
+            </div>
+          )}
           {requirements.minimumGpa !== undefined && (
             <p className="requirements-label">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
           )}
