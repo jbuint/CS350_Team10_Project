@@ -23,7 +23,10 @@ import QnaPanel from '../qna/QnaPanel.jsx'
 import TimetablePage from '../timetable/TimetablePage.jsx'
 import { applyTimetable, plannedCourses } from '../timetable/plannerStorage.js'
 import useTermOffering from './useTermOffering.js'
-import { courseKey, evaluate, fromAcademicProfile, recognitions, trackLabel, unavailableTracks } from '../requirements/requirements.js'
+import {
+  courseKey, evaluate, fromAcademicProfile, isTrackCategory, recognitions, trackLabel, unavailableTracks,
+} from '../requirements/requirements.js'
+import UsageDialog from '../requirements/UsageDialog.jsx'
 import ruleData from '../requirements/rules.json'
 import './planner.css'
 
@@ -123,10 +126,10 @@ export default function PlannerPage({
   const evaluation = useMemo(
     () => {
       if (!graduation) return null
-      const categories = evaluate(graduation, data.history, plan.semesters, ruleData, catalog)
+      const categories = evaluate(graduation, data.history, plan.semesters, ruleData, catalog, plan.usage)
       return categories.length ? categories : null
     },
-    [graduation, data.history, plan.semesters],
+    [graduation, data.history, plan.semesters, plan.usage],
   )
   const missingBulletinTracks = useMemo(
     () => graduation ? unavailableTracks(graduation, ruleData).map(({ id }) => {
@@ -409,6 +412,7 @@ export default function PlannerPage({
       if (compareTerms(semester, currentTerm) < 0) setDialog({ kind: 'search', semesterId, slot })
       else navigate('recommendation', semester, slot ? { ...slot, semesterId } : undefined)
     },
+    usage: (key, title) => setDialog({ kind: 'usage', key, title }),
     grade: (semesterId, courseId, grade) => updateSemesters((semesters) => updateCourses(
       semesters, semesterId, (courses) => courses.map((course) => course.id === courseId ? { ...course, grade } : course),
     )),
@@ -543,7 +547,21 @@ export default function PlannerPage({
         <ManualGradeDialog currentTerm={currentTerm} record={dialog.record} onClose={close}
           onSave={(entry, previous) => commitFeature((snapshot) => changeManualHistory(snapshot, entry, previous))} />
       )}
-      {dialog && dialog.kind !== 'manual-grade' && (
+      {dialog?.kind === 'usage' && (
+        <UsageDialog
+          title={dialog.title} value={plan.usage?.[dialog.key]} recognized={recognized?.get(dialog.key)}
+          tracks={(evaluation ?? []).map((category) => category.title).filter(isTrackCategory)}
+          onClose={close}
+          onSave={(choice) => {
+            updatePlan(plan.id, (item) => {
+              const { [dialog.key]: _previous, ...usage } = item.usage ?? {}
+              return { ...item, usage: choice ? { ...usage, [dialog.key]: choice } : usage }
+            })
+            close()
+          }}
+        />
+      )}
+      {dialog && !['manual-grade', 'usage'].includes(dialog.kind) && (
         <PlannerDialog
           key={dialog.kind} dialog={dialog} close={close} plan={plan}
           english={data.english} actions={actions} defaultName={`플랜 ${String.fromCharCode(65 + data.plans.length)}`}

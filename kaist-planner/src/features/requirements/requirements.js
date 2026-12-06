@@ -204,32 +204,42 @@ function eligible(rule, facts) {
 const amount = (measure, facts) => (measure === 'count' ? 1 : measure === 'activityUnits' ? facts.au : facts.credits)
 
 // Adds up the courses a scope accepts. Each course counts once, and slot limits cap what a slot can take.
-// Returns the amount and the keys of the courses that were counted.
+// Returns the amount, the keys of the courses that were counted, and how much each slot took.
 function measureScope(scope, measure, courses) {
   const used = new Set()
-  function takeSlot(slot) {
-    const cap = (value) => (slot.limit?.credits === undefined ? value : Math.min(value, slot.limit.credits))
-    if (slot.children) return cap(slot.children.filter(Boolean).reduce((sum, child) => sum + takeSlot(child), 0))
+  function takeSlot(slot, name = slot.name, note = slot.note) {
+    const limit = slot.limit ?? {}
+    const cap = (value) => (limit.credits === undefined ? value : Math.min(value, limit.credits))
+    const part = { name, note, limit, keys: [] }
+    if (slot.children) {
+      // A child that names its courses (URP(A)) takes them before a broad one (개별연구 = any research course).
+      const children = slot.children.filter(Boolean)
+      const named = (child) => Boolean(child.eligible?.query?.subjectCode)
+      const taken = new Map([...children.filter(named), ...children.filter((child) => !named(child))]
+        .map((child) => [child, takeSlot(child)]))
+      part.children = children.map((child) => taken.get(child))
+      part.keys = part.children.flatMap((child) => child.keys)
+      part.value = cap(part.children.reduce((sum, child) => sum + child.value, 0))
+      return part
+    }
     let taken = 0
-    let count = 0
     for (const { facts, key } of courses) {
-      if (slot.limit?.credits !== undefined && taken >= slot.limit.credits) break
-      if (slot.limit?.count !== undefined && count >= slot.limit.count) break
+      if (limit.credits !== undefined && taken >= limit.credits) break
+      if (limit.count !== undefined && part.keys.length >= limit.count) break
       if (used.has(key) || !eligible(slot.eligible, facts)) continue
       const contribution = amount(measure, facts)
       if (!contribution) continue
       used.add(key)
+      part.keys.push(key)
       taken += contribution
-      count += 1
     }
-    return cap(taken)
+    part.value = cap(taken)
+    return part
   }
-  let value = 0
-  for (const item of scope) {
-    if (item.kind === 'slot') value += takeSlot(item.slot)
-    if (item.kind === 'subset') value += takeSlot({ eligible: item.eligible })
-  }
-  return { value, keys: [...used] }
+  const parts = scope.map((item) => (item.kind === 'slot'
+    ? takeSlot(item.slot)
+    : takeSlot({ eligible: item.eligible }, item.name, item.note)))
+  return { value: parts.reduce((sum, part) => sum + part.value, 0), keys: [...used], parts }
 }
 
 function measureRule(measure, scope, courses) {
@@ -260,6 +270,19 @@ function entriesForPlan(semesters, prefixes, completedCodes) {
   return [...unique.values()]
 }
 
+// Slot-by-slot breakdown, so the panel can show what each part of a rule took and its cap.
+function slotProgress(before = [], after = []) {
+  return after.map((part, i) => ({
+    name: part.name,
+    note: part.note,
+    limit: part.limit,
+    done: before[i]?.value ?? 0,
+    planned: Math.max(0, part.value - (before[i]?.value ?? 0)),
+    courses: part.keys,
+    ...(part.children && { children: slotProgress(before[i]?.children, part.children) }),
+  }))
+}
+
 function progress(measure, max, scope, done, all) {
   const before = measureRule(measure, scope, done)
   const after = measureRule(measure, scope, all)
@@ -269,6 +292,7 @@ function progress(measure, max, scope, done, all) {
     done: before.value,
     planned: Math.max(0, after.value - before.value),
     courses: after.keys,
+    slots: slotProgress(before.parts, after.parts),
   }
 }
 
@@ -277,7 +301,12 @@ const isTotal = (rule) => !rule.scope.length || rule.title.endsWith('합계')
 
 // Progress for each rule: done counts completed courses, planned is what the planned semesters add on top.
 // Within a category a course counts toward one rule only (기초필수 or 기초선택, 전공필수 or 전공선택).
-export function evaluate(profile, history, semesters, data, catalog = []) {
+// usage maps a course key to where the student wants it used (오리랑's 과목 사용처):
+// a track category title such as "복수전공 (전산학부)" keeps the course out of every other track,
+// and 'none' leaves it only in the total-credit rule, as a free elective.
+export const isTrackCategory = (title) => /^.+ \(.+\)$/.test(title)
+
+export function evaluate(profile, history, semesters, data, catalog = [], usage = {}) {
   const prefixes = prefixDepartments(catalog)
   // completedAttempts keeps every passing attempt of research and seminar courses, and the latest attempt of others.
   const done = completedAttempts(history)
@@ -288,10 +317,19 @@ export function evaluate(profile, history, semesters, data, catalog = []) {
   return requirementsFor(profile, data).map((category) => {
     const used = new Set()
     const free = (courses) => courses.filter(({ key }) => !used.has(key))
+    const track = isTrackCategory(category.title)
+    const allowed = (rule) => ({ key }) => {
+      const choice = usage[key]
+      if (!choice) return true
+      if (choice === 'none') return !rule.scope.length
+      return !track || choice === category.title
+    }
     return {
       title: category.title,
       rules: category.rules.map((rule) => {
-        const [ruleDone, ruleAll] = isTotal(rule) ? [done, all] : [free(done), free(all)]
+        const ok = allowed(rule)
+        const [ruleDone, ruleAll] = (isTotal(rule) ? [done, all] : [free(done), free(all)])
+          .map((courses) => courses.filter(ok))
         const result = {
           title: rule.title,
           note: rule.note,

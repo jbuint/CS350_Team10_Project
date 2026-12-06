@@ -3,6 +3,39 @@ import { Check, ChevronDown, CircleAlert } from 'lucide-react'
 
 const UNITS = { credits: '학점', count: '과목', activityUnits: 'AU' }
 
+function capLabel(limit = {}) {
+  const caps = [
+    limit.credits !== undefined && `최대 ${limit.credits}학점`,
+    limit.count !== undefined && `최대 ${limit.count}과목`,
+    limit.creditsPerTerm !== undefined && `학기당 ${limit.creditsPerTerm}학점`,
+  ].filter(Boolean)
+  return caps.length ? caps.join(', ') : null
+}
+
+// The parts of a rule as the bulletin lists them (인정 항목), with what each took and its cap.
+function SlotList({ slots, unit }) {
+  return (
+    <ul className="requirement-slots">
+      {slots.map((slot, i) => {
+        const cap = capLabel(slot.limit)
+        const full = slot.limit?.credits !== undefined && slot.done + slot.planned >= slot.limit.credits
+        return (
+          <li key={`${slot.name}-${i}`} data-full={full}>
+            <span className="requirement-slot-name">
+              {slot.name}{cap && <small> ({cap})</small>}
+            </span>
+            {!slot.children && <span className="requirement-slot-value">{slot.done + slot.planned}{unit}</span>}
+            {slot.note && <small className="requirement-slot-note">{slot.note}</small>}
+            {slot.children && <SlotList slots={slot.children} unit={unit} />}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+const showSlots = (slots = []) => slots.length > 1 || slots.some((slot) => slot.note || capLabel(slot.limit) || slot.children)
+
 function RuleRow({ rule, courses, index }) {
   const [open, setOpen] = useState(false)
   const unit = UNITS[rule.measure]
@@ -57,6 +90,15 @@ function RuleRow({ rule, courses, index }) {
               ))}
             </ul>
           ) : <p>아직 인정된 과목이 없어요.</p>}
+          {showSlots(rule.slots) && (
+            <>
+              <p className="requirement-slots-label">인정 항목</p>
+              <SlotList slots={rule.slots} unit={unit} />
+            </>
+          )}
+          {rule.checks.filter((check) => check.note).map((check) => (
+            <p key={check.label} className="form-hint">{check.label}: {check.note}</p>
+          ))}
           {rule.note && <p className="form-hint">{rule.note}</p>}
         </div>
       )}

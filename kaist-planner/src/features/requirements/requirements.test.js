@@ -170,3 +170,34 @@ test('individual research taken in two terms adds both terms to the earned credi
   const progress = graduationProgress(history, [], { categories: [], requiredCourses: [], total: 138 })
   assert.equal(progress.earnedCredits, 5)
 })
+
+test('a total rule reports what each of its slots took, with the research slot capped at 4 credits', () => {
+  const history = [
+    term('2025-spring', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+    term('2025-fall', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+    term('2026-spring', [course('URP.91100', 3, '연구', { grade: 'S' }), course('CS.20004', 3, '전공필수', { department: '전산학부' })]),
+  ]
+  const total = rule(evaluate(profile(2023, 'primary-major.id', 'double-major.cs'), history, [], data), '복수전공', '전공과목 합계')
+  const research = total.slots.find((slot) => slot.name === '개별연구·URP')
+  assert.equal(research.limit.credits, 4)
+  assert.equal(research.done, 4)
+  assert.deepEqual(research.children.map((child) => [child.name, child.done]), [['개별연구', 2], ['URP(A)', 3]])
+  assert.equal(total.slots.find((slot) => slot.name === '전산학부 전공필수').done, 3)
+  assert.equal(total.done, 7)
+})
+
+test('a course kept for one track stays out of the other, and an unused course only adds to the total', () => {
+  const history = [term('2026-spring', [
+    course('CS.20004', 3, '전공필수', { department: '전산학부' }),
+    course('ID.20012', 3, '전공필수', { department: '산업디자인학과' }),
+  ])]
+  const graduation = profile(2023, 'primary-major.id', 'minor.cs')
+  const minorTitle = evaluate(graduation, history, [], data).map((category) => category.title).find((title) => title.startsWith('부전공'))
+  const minorDone = (usage) => evaluate(graduation, history, [], data, [], usage)
+    .find((category) => category.title === minorTitle).rules.reduce((sum, item) => sum + item.done, 0)
+  assert.ok(minorDone({}) > 0)
+  assert.equal(minorDone({ '2026-spring:CS.20004': '주전공 (산업디자인학과)' }), 0)
+  const unused = evaluate(profile(2023, 'primary-major.id'), history, [], data, [], { '2026-spring:ID.20012': 'none' })
+  assert.equal(rule(unused, '주전공', '전공필수').done, 0)
+  assert.equal(rule(unused, '공통', '졸업 이수 학점').done, 6)
+})

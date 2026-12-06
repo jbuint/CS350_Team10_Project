@@ -19,7 +19,7 @@ const fieldLabels = {
   history: '이수 기록', historySource: '이수 기록 출처', plans: '플랜', semesters: '학기', courses: '과목',
   grade: '성적', credits: '학점', au: 'AU', academicProfile: '학사 프로필',
   admissionYear: '입학년도', major: '주전공', track: '추가전공 유형', secondaryMajor: '추가전공 학과',
-  english: '영어 점수', targetGpa: '목표 평점', recommendationPreferences: '과목 추천 조건', timetableForms: '시간표 조건',
+  english: '영어 점수', targetGpa: '목표 평점', usage: '과목 사용처', recommendationPreferences: '과목 추천 조건', timetableForms: '시간표 조건',
 }
 const order = ['prior', 'unassigned', 'spring', 'summer', 'fall', 'winter']
 const termOrder = (term) => term.year * order.length + order.indexOf(term.term)

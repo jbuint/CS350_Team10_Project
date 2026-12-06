@@ -32,5 +32,6 @@ export function isPlannerState(data) {
     && data.plans.some((plan) => plan?.id === data.activePlanId)
     && data.plans.every((plan) => plan && nonempty(plan.id) && nonempty(plan.name)
       && (plan.targetGpa == null || (amount(plan.targetGpa) && plan.targetGpa <= 4.3))
+      && (plan.usage == null || (typeof plan.usage === 'object' && Object.values(plan.usage).every(nonempty)))
       && Array.isArray(plan.semesters) && plan.semesters.length > 0 && plan.semesters.every((semester) => validSemester(semester)))
 }

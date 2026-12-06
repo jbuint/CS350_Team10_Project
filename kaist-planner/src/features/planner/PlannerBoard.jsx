@@ -12,7 +12,7 @@ import { courseKey } from '../requirements/requirements.js'
 
 const HISTORY_CATEGORIES = ['전공필수', '전공선택', '기초필수', '인문사회', '자유선택']
 
-function HistoryCard({ history, source }) {
+function HistoryCard({ history, source, recognized, actions }) {
   const [expanded, setExpanded] = useState(false)
   const [activeTerm, setActiveTerm] = useState(null)
   const completed = completedCourses(history)
@@ -48,6 +48,16 @@ function HistoryCard({ history, source }) {
                         <span>{course.title}</span>
                         <strong>{course.grade}</strong>
                         <small>{courseMeta(course)}</small>
+                        {recognized?.get(courseKey(semester, course)) && (
+                          <small className="course-recognition">{recognized.get(courseKey(semester, course)).join(' · ')} 인정</small>
+                        )}
+                        <button
+                          type="button" className="planner-text-button history-usage"
+                          aria-label={`${course.title} 사용처 설정`}
+                          onClick={() => actions.usage(courseKey(semester, course), course.title)}
+                        >
+                          사용처
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -164,6 +174,9 @@ function CourseCard({ course, semester, recognized, history, semesters, currentT
               </DropdownMenuItem>
             ))}
             {destinations.length > 0 && <DropdownMenuSeparator />}
+            <DropdownMenuItem onClick={() => actions.usage(courseKey(semester, course), course.title)}>
+              사용처 설정
+            </DropdownMenuItem>
             <DropdownMenuItem
               disabled={!course.grade || course.passFail}
               onClick={() => actions.grade(semester.id, course.id, '')}
@@ -304,7 +317,7 @@ export function PlannerBoard({ recognized, scrollRef, plan, history, historySour
       </header>
       <div className="semester-scroll" ref={scrollRef}>
         <div className="semester-list">
-          <HistoryCard history={history} source={historySource} />
+          <HistoryCard history={history} source={historySource} recognized={recognized} actions={actions} />
           {plan.semesters.map((semester) => (
             <SemesterCard
               recognized={recognized}
