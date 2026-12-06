@@ -9,6 +9,7 @@ import DirectAddDialog from './DirectAddDialog.jsx'
 import { catalog, normalizeCode, termLabel } from '../planner/plannerData.js'
 import { flattenCourses as flattenPlanCourses } from '../planner/plannerMath.js'
 import useTermOffering from '../planner/useTermOffering.js'
+import { otlLink } from './otl.js'
 import { afterAddingText, CREDIT_OPTIONS, futureSemesters, isRequiredMissing, recommendationsForTerm, RECOMMEND_DEPARTMENTS } from './recommendStore.js'
 
 const ALL_COURSES = catalog
@@ -257,7 +258,7 @@ export default function RecommendPanel({ snapshot, context, requirements, academ
         {result && result.results.length > 0 && (
           <ul className="flex flex-col gap-2">
             {result.results.map((item) => {
-              const after = afterAddingText(ctx.progress, item)
+              const after = item.after !== undefined ? item.after : afterAddingText(ctx.progress, item)
               return (
                 <li key={item.code} className="flex items-start justify-between gap-3 rounded-lg border border-border bg-card p-3">
                   <div className="flex min-w-0 flex-col gap-1">
@@ -275,7 +276,15 @@ export default function RecommendPanel({ snapshot, context, requirements, academ
                     </div>
                     {item.warnings.length > 0 && <p className="text-xs text-muted-foreground">{item.warnings.join(' · ')}</p>}
                     {after && <p className="text-[12px] leading-[1.45] font-semibold text-[#0a6b3d]">{after}</p>}
-                    <p className="text-[12px] leading-[1.45] text-muted-foreground">{item.department} · {item.source}</p>
+                    <p className="text-[12px] leading-[1.45] text-muted-foreground">
+                      {item.department} · {item.source} ·{' '}
+                      <a
+                        className="underline" href={otlLink(item.code).href} target="_blank" rel="noreferrer"
+                        aria-label={`${item.title} OTL 강의평 (새 창)`}
+                      >
+                        {otlLink(item.code).exact ? 'OTL 강의평' : `OTL 강의평 (${item.code} 검색)`}
+                      </a>
+                    </p>
                   </div>
                   <Button type="button" onClick={() => setPreview({ item, semesterId: applied.target, expected: snapshot })} aria-label={`${item.title} 담기`}>담기</Button>
                 </li>
@@ -320,7 +329,7 @@ export default function RecommendPanel({ snapshot, context, requirements, academ
             <DialogTitle>과목 추가 미리보기</DialogTitle>
             <p>{preview.item.title} · {preview.item.code} · {preview.item.credits}학점</p>
             <p>대상 학기 · {targetSemester && termLabel(targetSemester)}</p>
-            {ctx && <p>{afterAddingText(ctx.progress, preview.item)}</p>}
+            {ctx && <p>{preview.item.after !== undefined ? preview.item.after : afterAddingText(ctx.progress, preview.item)}</p>}
             <div className="planner-form-buttons">
               <Button type="button" variant="outline" disabled={saving} onClick={() => setPreview(null)}>취소</Button>
               <Button type="button" disabled={saving} onClick={() => commit(preview.item, preview.semesterId, { expected: preview.expected })}>추가 확인</Button>

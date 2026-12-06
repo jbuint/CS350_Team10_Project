@@ -4,7 +4,7 @@ import {
 } from '../planner/plannerData.js'
 import { flattenCourses, graduationProgress } from '../planner/plannerMath.js'
 import { recommend } from './recommend.js'
-import { requirementNeeds } from './requirementNeeds.js'
+import { afterAddingCourse, requirementNeeds } from './requirementNeeds.js'
 import { offeredCourses } from '../planner/termOfferings.js'
 
 export const CREDIT_OPTIONS = [
@@ -76,14 +76,25 @@ export function recommendationsForTerm(snapshot, planId, target, requirements, p
   if (offering.kind === 'missing') return {
     context, rows, result: { status: 'empty', message: offering.label, results: [], recommendedCodes: [], notes: [] },
   }
-  return { context, rows, result: recommend({
+  const result = recommend({
     offeringRows: rows, offeringLabel: offering.label, projected: offering.kind === 'projected', completed: context.completed, planned: context.planned, needs,
     include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing,
     max: forTimetable ? 12 : undefined, credits: forTimetable ? undefined : { min: range.min, max: range.max },
     plannedCredits,
     limits: forTimetable ? undefined : REQUIRED_LIMITS,
     targetTerm: target.term, interest: preferences.interest, retake: preferences.retake === 'include',
-  }) }
+  })
+  if (!fromRules || forTimetable) return { context, rows, result }
+  // The "담으면" line follows the same bulletin rules as the requirements panel.
+  const byCode = new Map(rows.map((row) => [row.code, row]))
+  const results = result.results.map((item) => ({
+    ...item,
+    after: afterAddingCourse({
+      academicProfile, history: snapshot.history, semesters: context.plan.semesters, target,
+      course: { ...item, ...byCode.get(item.code) }, usage: context.plan.usage,
+    }),
+  }))
+  return { context, rows, result: { ...result, results } }
 }
 
 export function afterAddingText(progress, course) {

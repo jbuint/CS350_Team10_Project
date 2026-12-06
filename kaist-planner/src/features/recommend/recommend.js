@@ -212,7 +212,7 @@ export function recommend({
   if (credits.min != null && total < credits.min && picked.length > 0) {
     notes.push(`목표 학점 ${credits.min}학점까지 ${credits.min - total}학점이 더 필요해요.`)
   }
-  notes.push('선수과목과 OTL 후기 자료 없음')
+  notes.push('선수과목 자료 없음 · 강의평은 과목별 OTL 링크에서 확인')
   if (retake) notes.push('재수강 자격을 확인할 자료가 없어 이미 이수한 과목은 제외합니다.')
 
   let status = 'ok'
