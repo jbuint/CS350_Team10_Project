@@ -211,6 +211,10 @@ function measureRule(measure, scope, courses) {
 
 export const courseKey = (semester, course) => `${semester.id}:${course.id ?? course.code}`
 
+// Research and seminar courses (개별연구, 졸업연구, 세미나; numbers from 90000) earn credit each time they are taken.
+const isRepeatable = (course, facts) => /연구|세미나/.test(String(course.category ?? ''))
+  || Number(facts.code.split('.')[1]) >= 90000
+
 // Passed courses in term order. A retaken course keeps only its latest passing attempt.
 function passedCourses(semesters, prefixes) {
   const latest = new Map()
@@ -218,7 +222,8 @@ function passedCourses(semesters, prefixes) {
     for (const course of semester.courses) {
       if (course.placeholder || FAILING_GRADES.has(course.grade)) continue
       const facts = courseFacts(course, prefixes)
-      latest.set(facts.code, { key: courseKey(semester, course), facts })
+      const key = courseKey(semester, course)
+      latest.set(isRepeatable(course, facts) ? key : facts.code, { key, facts })
     }
   }
   return [...latest.values()]
@@ -245,7 +250,8 @@ export function evaluate(profile, history, semesters, data, catalog = []) {
   const prefixes = prefixDepartments(catalog)
   const done = passedCourses(history, prefixes)
   const doneCodes = new Set(done.map(({ facts }) => facts.code))
-  const planned = passedCourses(semesters, prefixes).filter(({ facts }) => !doneCodes.has(facts.code))
+  const planned = passedCourses(semesters, prefixes)
+    .filter(({ facts }) => !doneCodes.has(facts.code) || Number(facts.code.split('.')[1]) >= 90000)
   const all = [...done, ...planned]
   return requirementsFor(profile, data).map((category) => {
     const used = new Set()

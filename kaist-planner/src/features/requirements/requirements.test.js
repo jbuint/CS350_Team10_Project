@@ -132,3 +132,11 @@ test('humanities electives keep their area from the transcript label', () => {
   assert.equal(courseFacts(course('HSS.20159', 3, '인선(사일)'), new Map()).categoryCode, '40')
   assert.equal(courseFacts(course('HSS.20001', 3, '인선'), new Map()).categoryCode, 'ZS')
 })
+
+test('individual research counts every term it is taken', () => {
+  const history = [
+    term('2025-spring', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+    term('2025-fall', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+  ]
+  assert.equal(rule(evaluate(profile(2023, 'primary-major.id'), history, [], data), '공통', '졸업 이수 학점').done, 2)
+})
