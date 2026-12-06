@@ -323,3 +323,136 @@ test('summary: counts back-to-back classes', () => {
   const pair = [sec('X', 'A', 3, [t(0, 540, 615)]), sec('Y', 'A', 3, [t(0, 630, 705)])].map((s) => ({ ...s, category: '전선' }))
   assert.equal(summarize(pair).backToBack, 1)
 })
+
+// Independent checker: works on minute ranges and does not use overlaps() from timetable.js.
+function minutes(section) {
+  return section.times.map((m) => [m.day * 1440 + m.start, m.day * 1440 + m.end])
+}
+
+function clashFree(list) {
+  const ranges = list.flatMap(minutes).sort((a, b) => a[0] - b[0])
+  return ranges.every((r, i) => i === 0 || ranges[i - 1][1] <= r[0])
+}
+
+function hitsBlocked(section, blocked) {
+  return minutes(section).some(([s, e]) => blocked.some((b) => s < b.day * 1440 + b.end && b.day * 1440 + b.start < e))
+}
+
+function meetsRules(list, sections, { mandatory = [], excluded = [], locked = {}, blocked = [], minCredits = 0, maxCredits = 21 }) {
+  const credits = list.reduce((sum, s) => sum + s.credits, 0)
+  const taken = new Set(list.map((s) => s.code))
+  for (const code of taken) {
+    if (excluded.includes(code)) return false
+    const parts = new Set(sections.filter((s) => s.code === code).map((s) => s.component ?? ''))
+    for (const part of parts) if (list.filter((s) => s.code === code && (s.component ?? '') === part).length !== 1) return false
+  }
+  if (list.some((s) => !s.component && locked[s.code] && locked[s.code] !== s.section)) return false
+  if (list.some((s) => hitsBlocked(s, blocked))) return false
+  return list.length > 0 && credits >= minCredits && credits <= maxCredits && mandatory.every((c) => taken.has(c)) && clashFree(list)
+}
+
+function anyAnswer(sections, options) {
+  const courses = Object.values(Object.groupBy(sections, (s) => s.code))
+  const choices = courses.map((list) => {
+    const parts = Object.values(Object.groupBy(list, (s) => s.component ?? ''))
+    return parts.reduce((acc, part) => acc.flatMap((picked) => part.map((s) => [...picked, s])), [[]])
+  })
+  function go(i, picked) {
+    if (i === choices.length) return meetsRules(picked, sections, options)
+    if (go(i + 1, picked)) return true
+    return choices[i].some((combo) => go(i + 1, [...picked, ...combo]))
+  }
+  return go(0, [])
+}
+
+function randomCase(rand) {
+  const sections = []
+  const courseCount = 3 + rand(4)
+  for (let c = 0; c < courseCount; c++) {
+    const credits = 1 + rand(4)
+    for (let s = 0; s < 1 + rand(3); s++) {
+      const start = 540 + rand(8) * 60
+      const day = rand(3)
+      sections.push(sec(`C${c}`, String.fromCharCode(65 + s), credits, [t(day, start, start + 75), t(day + 2, start, start + 75)]))
+    }
+    if (rand(4) === 0) {
+      for (let l = 0; l < 1 + rand(2); l++) {
+        const start = 780 + rand(4) * 60
+        sections.push({ ...sec(`C${c}`, `L${l + 1}`, 0, [t(rand(5), start, start + 110)]), component: '실습' })
+      }
+    }
+  }
+  const codes = [...new Set(sections.map((s) => s.code))]
+  const mandatory = codes.filter(() => rand(4) === 0)
+  const lectureOnly = codes.filter((code) => !sections.some((s) => s.code === code && s.component))
+  const locked = {}
+  if (lectureOnly.length && rand(3) === 0) {
+    const code = lectureOnly[rand(lectureOnly.length)]
+    const own = sections.filter((s) => s.code === code)
+    locked[code] = own[rand(own.length)].section
+    if (!mandatory.includes(code)) mandatory.push(code)
+  }
+  const excluded = codes.filter((code) => !mandatory.includes(code) && rand(6) === 0)
+  const blocked = rand(2) ? [t(rand(5), 540 + rand(4) * 60, 540 + rand(4) * 60 + 180)] : []
+  const minCredits = rand(10)
+  return { sections, options: { mandatory, locked, excluded, blocked, minCredits, maxCredits: minCredits + rand(7) } }
+}
+
+test('500 random cases with locks, exclusions, blocked time and labs match exhaustive search', () => {
+  let seed = 7
+  const rand = (n) => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return Math.floor(seed / 65536) % n
+  }
+  const seen = { ok: 0, none: 0 }
+  for (let round = 0; round < 500; round++) {
+    const { sections, options } = randomCase(rand)
+    const r = recommend(sections, options)
+    const expected = anyAnswer(sections, options)
+    if (r.status === 'none') assert.equal(expected, false, `round ${round}: said none but an answer exists`)
+    if (r.status === 'ok') {
+      assert.equal(expected, true, `round ${round}`)
+      assert.ok(r.timetables.length <= 3)
+      const keys = r.timetables.map((x) => codes(x).join())
+      assert.equal(new Set(keys).size, keys.length, `round ${round}: duplicate timetables`)
+      for (const x of r.timetables) assert.ok(meetsRules(x.sections, sections, options), `round ${round}: ${codes(x).join()}`)
+    }
+    if (r.status in seen) seen[r.status]++
+  }
+  assert.ok(seen.ok > 50 && seen.none > 50, JSON.stringify(seen))
+})
+
+function catalogLike(courseCount, seed) {
+  const rand = (n) => {
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    return Math.floor(seed / 65536) % n
+  }
+  const pairs = [[0, 2], [1, 3], [2, 4], [0, 3], [1, 4]]
+  const sections = []
+  for (let c = 0; c < courseCount; c++) {
+    for (let s = 0; s < 3 + rand(2); s++) {
+      const [d1, d2] = pairs[rand(pairs.length)]
+      const start = 540 + rand(9) * 60 + (rand(2) ? 30 : 0)
+      sections.push(sec(`C${c}`, String.fromCharCode(65 + s), 3, [t(d1, start, start + 75), t(d2, start, start + 75)]))
+    }
+    if (c % 3 === 0) {
+      for (let l = 0; l < 2; l++) {
+        const start = 780 + rand(4) * 60
+        sections.push({ ...sec(`C${c}`, `L${l + 1}`, 0, [t(rand(5), start, start + 110)]), component: '실습' })
+      }
+    }
+  }
+  return sections
+}
+
+for (const courseCount of [50, 100]) {
+  test(`catalog-like input (${courseCount} courses, two meetings a week, labs) answers within 10 seconds with valid results`, () => {
+    const sections = catalogLike(courseCount, courseCount)
+    const options = { mandatory: ['C0', 'C1', 'C2'], blocked: [t(4, 780, 1080)], minCredits: 15, maxCredits: 18 }
+    const begin = Date.now()
+    const r = recommend(sections, options)
+    assert.ok(Date.now() - begin < 10000)
+    assert.ok(['ok', 'limit'].includes(r.status), r.status)
+    for (const x of r.timetables) assert.ok(meetsRules(x.sections, sections, options), codes(x).join())
+  })
+}
