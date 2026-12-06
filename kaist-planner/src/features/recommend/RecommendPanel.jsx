@@ -145,7 +145,7 @@ export default function RecommendPanel({ snapshot, context, requirements, academ
   const targetSemester = semesters.find((item) => item.id === applied.target)
   const offering = useTermOffering(targetSemester, demo)
   const { context: ctx, result, rows } = targetSemester && !offering?.loading && !offering?.error
-    ? recommendationsForTerm(snapshot, plan.id, targetSemester, requirements, applied, slot, offering)
+    ? recommendationsForTerm(snapshot, plan.id, targetSemester, requirements, applied, slot, offering, false, academicProfile)
     : {}
 
   function search() {

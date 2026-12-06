@@ -4,6 +4,7 @@ import {
 } from '../planner/plannerData.js'
 import { flattenCourses, graduationProgress } from '../planner/plannerMath.js'
 import { recommend } from './recommend.js'
+import { requirementNeeds } from './requirementNeeds.js'
 import { offeredCourses } from '../planner/termOfferings.js'
 
 export const CREDIT_OPTIONS = [
@@ -13,6 +14,8 @@ export const CREDIT_OPTIONS = [
   { value: 'none', label: '제한 없음' },
 ]
 export const RECOMMEND_DEPARTMENTS = [...new Set(catalog.map((course) => course.department).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'))
+
+export const REQUIRED_LIMITS = { 기초필수: 2, 전공필수: 3 }
 
 const RECOMMENDED_CATEGORIES = ['기초필수', '전공필수', '전공선택', '인문사회']
 
@@ -58,10 +61,15 @@ export function buildContext(data, planId, targetId, departments, requirements =
   }
 }
 
-export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot, offering, forTimetable = false) {
+export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot, offering, forTimetable = false, academicProfile) {
   const context = buildContext(snapshot, planId, target.id, RECOMMEND_DEPARTMENTS, requirements, slot)
   const range = CREDIT_OPTIONS.find((option) => option.value === (preferences.credits ?? '9-15')) ?? {}
   const rows = offeredCourses(offering)
+  const fromRules = academicProfile && offering.kind !== 'missing'
+    ? requirementNeeds({ academicProfile, history: snapshot.history, semesters: context.plan.semesters, target, rows })
+    : null
+  const slotMatches = fromRules && slot ? fromRules.filter((need) => need.category === slot.category) : []
+  const needs = fromRules && (!slot || slotMatches.length) ? (slot ? slotMatches : fromRules) : context.needs
   const available = new Map(rows.map((course) => [normalizeCode(course.code), course.credits]))
   const plannedCredits = (context.plan.semesters.find((semester) => semester.id === target.id)?.courses ?? [])
     .reduce((credits, course) => credits + (available.get(normalizeCode(course.code)) ?? 0), 0)
@@ -69,10 +77,11 @@ export function recommendationsForTerm(snapshot, planId, target, requirements, p
     context, rows, result: { status: 'empty', message: offering.label, results: [], recommendedCodes: [], notes: [] },
   }
   return { context, rows, result: recommend({
-    offeringRows: rows, offeringLabel: offering.label, projected: offering.kind === 'projected', completed: context.completed, planned: context.planned, needs: context.needs,
+    offeringRows: rows, offeringLabel: offering.label, projected: offering.kind === 'projected', completed: context.completed, planned: context.planned, needs,
     include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing,
     max: forTimetable ? 12 : undefined, credits: forTimetable ? undefined : { min: range.min, max: range.max },
     plannedCredits,
+    limits: forTimetable ? undefined : REQUIRED_LIMITS,
     targetTerm: target.term, interest: preferences.interest, retake: preferences.retake === 'include',
   }) }
 }

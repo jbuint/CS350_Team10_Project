@@ -35,6 +35,10 @@ export function lastOfferedYear(note) {
   return years ? Math.max(...years.map(Number)) : null
 }
 
+function rankOf(need) {
+  return CATEGORY_ORDER.indexOf(need.category) + (need.late ? CATEGORY_ORDER.length : 0)
+}
+
 function numberOf(code) {
   const n = parseInt(String(code).split('.')[1], 10)
   return Number.isNaN(n) ? Infinity : n
@@ -59,6 +63,7 @@ export function recommend({
   targetTerm,
   retake = false,
   availableCodes,
+  limits = {},
   offeringRows,
   offeringLabel,
   projected = false,
@@ -130,24 +135,77 @@ export function recommend({
 
   const orderedNeeds = needs
     .map((need, i) => ({ need, i }))
-    .sort((a, b) => CATEGORY_ORDER.indexOf(a.need.category) - CATEGORY_ORDER.indexOf(b.need.category) || a.i - b.i)
+    .sort((a, b) => rankOf(a.need) - rankOf(b.need) || a.i - b.i)
     .map(({ need }) => need)
 
-  for (const need of orderedNeeds) {
-    if (!(need.missing > 0) || !CATEGORY_ORDER.includes(need.category)) continue
-    const isRequired = REQUIRED.has(need.category)
+  const states = orderedNeeds.filter((need) => need.missing > 0 && CATEGORY_ORDER.includes(need.category)).map((need) => {
+    const groupKeys = need.codes ? new Set(need.codes.map(resolve)) : null
+    const isRequired = !groupKeys && REQUIRED.has(need.category)
     const label = [need.label, need.dept].filter(Boolean).join(' ')
-    const reason = isRequired
-      ? `미이수 ${label ? label + ' ' : ''}${need.category}`
-      : `${label ? label + ' ' : ''}${need.category} 학점이 ${need.missing}학점 부족`
+    const subject = need.name ?? need.category
+    const prefix = label ? `${label} ` : ''
+    const reason = isRequired || need.count
+      ? `미이수 ${prefix}${subject}`
+      : `${prefix}${subject} 학점이 ${need.missing}학점 부족`
     const candidates = rows
-      .filter((r) => r.requirement === need.category && (!need.dept || r.department === need.dept))
+      .filter((r) => (groupKeys
+        ? groupKeys.has(resolve(r.code))
+        : r.requirement === need.category && (!need.dept || r.department === need.dept)))
       .sort((a, b) => Number(b.department === interest) - Number(a.department === interest) || byCodeAsc(a, b))
-    let added = 0
-    for (const row of candidates) {
-      if (picked.length >= max) break
-      if (!isRequired && added >= need.missing) break
-      if (tryAdd(row, [reason])) added += row.credits
+    const already = groupKeys ? picked.filter((item) => groupKeys.has(resolve(item.code))) : []
+    return {
+      need, isRequired, reason, candidates, cursor: 0,
+      added: already.reduce((sum, item) => sum + item.credits, 0), count: already.length,
+    }
+  })
+
+  const satisfied = (state) => !state.isRequired
+    && (state.need.count ? state.count >= state.need.count : state.added >= state.need.missing)
+
+  function takeFrom(state) {
+    while (state.cursor < state.candidates.length && !satisfied(state) && picked.length < max) {
+      const row = state.candidates[state.cursor++]
+      if (tryAdd(row, [state.reason])) {
+        state.added += row.credits
+        state.count += 1
+        return true
+      }
+    }
+    return false
+  }
+
+  const ofCategory = (category) => states.filter((state) => state.need.category === category)
+
+  for (const category of ['기초필수', '전공필수']) {
+    const cap = limits[category] ?? Infinity
+    let taken = 0
+    for (const state of ofCategory(category)) {
+      while (taken < cap && takeFrom(state)) taken += 1
+    }
+  }
+
+  const rotating = (category) => {
+    const group = ofCategory(category)
+    const regular = group.filter((state) => !state.need.late)
+    const late = group.filter((state) => state.need.late)
+    let turn = 0
+    return () => {
+      for (let step = 0; step < regular.length; step += 1) {
+        const state = regular[(turn + step) % regular.length]
+        if (takeFrom(state)) {
+          turn = (turn + step + 1) % regular.length
+          return true
+        }
+      }
+      return late.some(takeFrom)
+    }
+  }
+  const lateOnly = ofCategory('전공선택').length > 0 && ofCategory('전공선택').every((state) => state.need.late)
+  const shared = (lateOnly ? ['인문사회', '전공선택'] : ['전공선택', '인문사회']).map(rotating)
+  for (let moved = true; moved && picked.length < max;) {
+    moved = false
+    for (const take of shared) {
+      if (picked.length < max && take()) moved = true
     }
   }
 
