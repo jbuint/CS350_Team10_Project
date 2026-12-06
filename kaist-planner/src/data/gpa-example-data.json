@@ -1,0 +1,108 @@
+{
+  "description": "GPA 화면 수동 확인 및 student prop 연동을 위한 가상 예시 데이터입니다. 개인 성적 엑셀 파일이 아니며 실제 학생 정보가 아닙니다.",
+  "student": {
+    "name": "김카이",
+    "major": "기계공학과",
+    "studentId": "20230001"
+  },
+  "integration": {
+    "usage": "App에 student 객체를 전달하면 이름, 전공, 학번을 프로필에 표시합니다.",
+    "jsx": "<App student={exampleData.student} />",
+    "props": {
+      "name": "표시 이름",
+      "major": "data.json의 과목 소속 학과와 비교할 전공명",
+      "studentId": "학번. 앞 네 자리에서 입학연도를 표시"
+    }
+  },
+  "workbookFormat": {
+    "sheet": "첫 번째 워크시트",
+    "headers": [
+      "학년도-학기",
+      "학과",
+      "교과목",
+      "과목번호",
+      "분반",
+      "구분",
+      "교과목명",
+      "영문교과목명",
+      "학점",
+      "AU",
+      "재수강",
+      "성적(P/NR표기전)",
+      "성적"
+    ],
+    "exampleRows": [
+      ["2014년 봄학기", "기계공학과", "MAE.20000", "MAE200", "A", "전공선택", "기계기초실습", "Basic Mechanical Engineering Lab", 3, 0, "N", "B0", "B0"],
+      ["2015년 봄학기", "기계공학과", "MAE.20000", "MAE200", "B", "전공선택", "기계기초실습", "Basic Mechanical Engineering Lab", 3, 0, "Y", "A+", "A+"]
+    ],
+    "notes": [
+      "재수강 여부는 재수강 열의 Y/N으로 봅니다.",
+      "NR은 성적표에 행이 생기지 않으므로 입력 성적 값으로 사용하지 않습니다.",
+      "W는 수강 취소를 나타냅니다.",
+      "I는 최종 확정 전 미완료 표기입니다. 기한 내 미제거 시 일반 과목 F, 연구 과목 U로 확정됩니다."
+    ]
+  },
+  "normalizedTranscriptExamples": [
+    {
+      "case": "학사 재수강: 최신 성적 사용, A- 상한",
+      "student": { "name": "김카이", "major": "기계공학과", "studentId": "20230001" },
+      "rows": [
+        { "term": "2014년 봄학기", "courseCode": "MAE.20000", "legacyCourseCode": "MAE200", "canonicalCourseCode": "MAE.20000", "courseProcess": "학사", "catalogDepartment": "기계공학과", "category": "전공선택", "courseName": "기계기초실습", "credit": 3, "grade": "B0", "retake": "N" },
+        { "term": "2015년 봄학기", "courseCode": "MAE.20000", "legacyCourseCode": "MAE200", "canonicalCourseCode": "MAE.20000", "courseProcess": "학사", "catalogDepartment": "기계공학과", "category": "전공선택", "courseName": "기계기초실습", "credit": 3, "grade": "A+", "retake": "Y" }
+      ],
+      "expected": { "effectiveAttempt": "2015년 봄학기", "effectiveGrade": "A-", "countedCredits": 3, "gpa": 3.7, "isMajor": true }
+    },
+    {
+      "case": "대학원 재수강: 기존 성적이 재수강 성적보다 높음",
+      "rows": [
+        { "term": "2014년 가을학기", "courseCode": "MAE.50000", "legacyCourseCode": "MAE500", "canonicalCourseCode": "MAE.50000", "courseProcess": "대학원", "catalogDepartment": "기계공학과", "category": "선택(석/박사)", "courseName": "기계공학에서의응용수학", "credit": 3, "grade": "A0", "retake": "N" },
+        { "term": "2015년 봄학기", "courseCode": "MAE.50000", "legacyCourseCode": "MAE500", "canonicalCourseCode": "MAE.50000", "courseProcess": "대학원", "catalogDepartment": "기계공학과", "category": "선택(석/박사)", "courseName": "기계공학에서의응용수학", "credit": 3, "grade": "A+", "retake": "Y" }
+      ],
+      "expected": { "effectiveGrade": "A0", "countedCredits": 3, "gpa": 4.0, "reason": "재수강 성적 A+는 A-로 제한되므로 기존 A0가 더 높음" }
+    },
+    {
+      "case": "대학원 재수강: 상한 적용 후 재수강 성적이 더 높음",
+      "rows": [
+        { "term": "2014년 가을학기", "courseCode": "MAE.50000", "legacyCourseCode": "MAE500", "canonicalCourseCode": "MAE.50000", "courseProcess": "대학원", "catalogDepartment": "기계공학과", "category": "선택(석/박사)", "courseName": "기계공학에서의응용수학", "credit": 3, "grade": "B0", "retake": "N" },
+        { "term": "2015년 봄학기", "courseCode": "MAE.50000", "legacyCourseCode": "MAE500", "canonicalCourseCode": "MAE.50000", "courseProcess": "대학원", "catalogDepartment": "기계공학과", "category": "선택(석/박사)", "courseName": "기계공학에서의응용수학", "credit": 3, "grade": "A0", "retake": "Y" }
+      ],
+      "expected": { "effectiveGrade": "A-", "countedCredits": 3, "gpa": 3.7 }
+    },
+    {
+      "case": "W와 I는 이전 이수 성적을 대체하지 않음",
+      "rows": [
+        { "term": "2014년 봄학기", "courseCode": "MAE.20003", "legacyCourseCode": "MAE203", "canonicalCourseCode": "MAE.20003", "courseProcess": "학사", "catalogDepartment": "기계공학과", "category": "전공선택", "courseName": "메카트로닉스 시스템 설계", "credit": 3, "grade": "B0", "retake": "N" },
+        { "term": "2015년 봄학기", "courseCode": "MAE.20003", "legacyCourseCode": "MAE203", "canonicalCourseCode": "MAE.20003", "courseProcess": "학사", "catalogDepartment": "기계공학과", "category": "전공선택", "courseName": "메카트로닉스 시스템 설계", "credit": 3, "grade": "W", "retake": "N" },
+        { "term": "2015년 가을학기", "courseCode": "MAE.20003", "legacyCourseCode": "MAE203", "canonicalCourseCode": "MAE.20003", "courseProcess": "학사", "catalogDepartment": "기계공학과", "category": "전공선택", "courseName": "메카트로닉스 시스템 설계", "credit": 3, "grade": "I", "retake": "N" }
+      ],
+      "expected": { "effectiveGrade": "B0", "countedCredits": 3, "gpa": 3.0, "ignoredRows": ["W", "I"] }
+    }
+  ],
+  "calculationExamples": [
+    {
+      "case": "기본 가중 평균",
+      "earnedRows": [{ "grade": "A0", "credit": 3 }, { "grade": "B0", "credit": 3 }],
+      "expected": { "qualityPoints": 21, "countedCredits": 6, "gpa": 3.5 }
+    },
+    {
+      "case": "F는 0점으로 분모에 포함, S/U/P/W/I는 평점에서 제외",
+      "earnedRows": [
+        { "grade": "A0", "credit": 3 },
+        { "grade": "F", "credit": 1 },
+        { "grade": "S", "credit": 1 },
+        { "grade": "U", "credit": 1 },
+        { "grade": "P", "credit": 2 },
+        { "grade": "W", "credit": 2 },
+        { "grade": "I", "credit": 3 }
+      ],
+      "expected": { "qualityPoints": 12, "countedCredits": 4, "excludedCredits": 9, "gpa": 3.0 }
+    },
+    {
+      "case": "목표 GPA 필요 평균",
+      "earnedRows": [{ "grade": "A0", "credit": 3 }],
+      "plannedRows": [{ "courseName": "예정 과목", "grade": null, "credit": 3 }],
+      "targetGpa": 3.5,
+      "expected": { "remainingCredits": 3, "neededAverage": 3.0, "maxPossible": 4.15 }
+    }
+  ]
+}
