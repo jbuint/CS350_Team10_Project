@@ -38,6 +38,12 @@ const CATEGORY_CODES = {
   전공선택: '30', 전선: '30', 기초선택: '32', 기선: '32', 자유선택: '33', 자선: '33',
   인문사회: 'ZS', 인문사회선택: 'ZS', 인선: 'ZS', 개별연구: '91', 졸업연구: '92', 세미나: '93',
 }
+// Transcripts write humanities electives as "인선(예일)": 인/사/예 is the area, 핵/융/일 core, fusion or general.
+const HUMANITIES_CODES = { 인핵: '35', 인융: '36', 인일: '37', 사핵: '38', 사융: '39', 사일: '40', 예핵: '41', 예융: '42', 예일: '43' }
+function humanitiesCode(category) {
+  if (!/^(인선|인문사회)/.test(category)) return null
+  return HUMANITIES_CODES[category.match(/\((..)\)/)?.[1]] ?? 'ZS'
+}
 const DEPARTMENT_CODES = Object.fromEntries(Object.entries(DEPARTMENTS).map(([code, name]) => [name, code]))
 const SEMESTERS = { spring: 1, summer: 2, fall: 3, winter: 4 }
 const termOrder = (year, semester) => year * 4 + semester
@@ -142,7 +148,7 @@ export function courseFacts(course, prefixes, semester) {
   const code = displayText(record?.code ?? course.code).toUpperCase()
   const categoryCode = (label) => {
     const key = displayText(label).replace(/\s/g, '')
-    return CATEGORY_CODES[key] ?? (key.startsWith('인문사회') ? 'ZS' : null)
+    return CATEGORY_CODES[key] ?? humanitiesCode(key)
   }
   return {
     code,
@@ -239,6 +245,10 @@ function measureRule(measure, scope, courses) {
 
 export const courseKey = (semester, course) => `${semester.id}:${course.id ?? course.code}`
 
+// 개별연구, 졸업연구, 세미나 (course numbers from 90000) can be taken for credit more than once.
+const isRepeatable = (course) => /연구|세미나/.test(String(course.category ?? ''))
+  || Number(String(course.code ?? '').split('.')[1]) >= 90000
+
 function entriesForPlan(semesters, prefixes, completedCodes) {
   const unique = new Map()
   for (const semester of [...semesters].sort(compareTerms)) {
@@ -271,9 +281,13 @@ const isTotal = (rule) => !rule.scope.length || rule.title.endsWith('합계')
 // Within a category a course counts toward one rule only (기초필수 or 기초선택, 전공필수 or 전공선택).
 export function evaluate(profile, history, semesters, data, catalog = []) {
   const prefixes = prefixDepartments(catalog)
-  const done = completedAttempts(history).map(({ semester, course }) => ({
-    key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester),
-  }))
+  // Research and seminar courses earn credit each term, so every passing attempt counts, not only the latest.
+  const repeated = history.flatMap((semester) => semester.courses
+    .filter((course) => !course.placeholder && earnsCredit(course.grade) && isRepeatable(course))
+    .map((course) => ({ key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester) })))
+  const done = completedAttempts(history).filter(({ course }) => !isRepeatable(course))
+    .map(({ semester, course }) => ({ key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester) }))
+    .concat(repeated)
   const doneCodes = new Set(done.map(({ facts }) => identity(facts.code)))
   const planned = entriesForPlan(semesters, prefixes, doneCodes)
   const all = [...done, ...planned]
@@ -308,9 +322,14 @@ export function recognitions(categories) {
   for (const category of categories) {
     const track = category.title.match(/^(.+?) \((.+)\)$/)
     if (!track) continue
+    // Totals repeat what the narrower rules already say, so they get a label only when nothing else did.
+    const narrow = category.rules.filter((rule) => !rule.title.endsWith('합계'))
+    const counted = new Set(narrow.flatMap((rule) => rule.courses))
     for (const rule of category.rules) {
-      const name = rule.title === '전공과목 합계' ? '전공' : rule.title
+      const total = rule.title.endsWith('합계')
+      const name = total ? '전공' : rule.title
       for (const key of rule.courses) {
+        if (total && counted.has(key)) continue
         const list = labels.get(key) ?? []
         list.push(`${track[2]} ${track[1].replace('주전공 + ', '')} ${name}`)
         labels.set(key, list)

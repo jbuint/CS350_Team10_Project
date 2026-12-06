@@ -523,3 +523,6 @@ button.grade-chip { cursor: pointer; }
 .gpa-combo-assignments li { padding: 6px 0; border-top: 1px solid #edf0f4; }
 .bulletin-requirement-row { display: block; }
 .requirement-count small { display: block; color: var(--planner-muted); font-size: 11px; }
+.planner-graduation { margin-top: 4px; color: var(--planner-blue); font-size: 12px; font-weight: 400; text-align: left; text-decoration: underline; }
+.requirements-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.requirements-settings { display: inline-flex; flex: none; align-items: center; gap: 3px; font-size: 12px; }

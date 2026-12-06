@@ -99,7 +99,7 @@ test('rules list the courses they counted, and cards get track labels', () => {
   const categories = evaluate(profile(2023, 'primary-major.me', 'double-major.cs'), history, [], data)
   assert.deepEqual(rule(categories, '복수전공', '전공필수').courses, ['2023-spring:CS.20004'])
   const labels = recognitions(categories)
-  assert.ok(labels.get('2023-spring:CS.20004').includes('전산학부 복수전공 전공필수'))
+  assert.deepEqual(labels.get('2023-spring:CS.20004'), ['전산학부 복수전공 전공필수'])
   assert.ok(!labels.has('2023-spring:ME.20004') || labels.get('2023-spring:ME.20004').every((text) => text.startsWith('기계공학과')))
 })
 
@@ -143,4 +143,18 @@ test('adding a scheduled major course increases total and major planned credits 
   assert.equal(major.planned, 3)
   assert.ok(major.courses.includes('2026-spring:CS206'))
   assert.equal(rule(evaluate(graduationProfile, history, [], data), '공통', '졸업 이수 학점').planned, 0)
+})
+
+test('humanities electives keep their area from the transcript label', () => {
+  assert.equal(courseFacts(course('HSS.20070', 3, '인선(예일)'), new Map()).categoryCode, '43')
+  assert.equal(courseFacts(course('HSS.20159', 3, '인선(사일)'), new Map()).categoryCode, '40')
+  assert.equal(courseFacts(course('HSS.20001', 3, '인선'), new Map()).categoryCode, 'ZS')
+})
+
+test('individual research counts every term it is taken', () => {
+  const history = [
+    term('2025-spring', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+    term('2025-fall', [course('ID.91100', 1, '연구', { department: '산업디자인학과', grade: 'S' })]),
+  ]
+  assert.equal(rule(evaluate(profile(2023, 'primary-major.id'), history, [], data), '공통', '졸업 이수 학점').done, 2)
 })
