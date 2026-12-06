@@ -1,9 +1,10 @@
+import { academicRequirements } from '../planner/academicRequirements.js'
 import {
-  compareTerms, DEMO_PROFILE, DEMO_REQUIREMENTS, getCurrentTerm, newId, normalizeCode,
+  catalog, compareTerms, getCurrentTerm, newId, normalizeCode,
 } from '../planner/plannerData.js'
 import { flattenCourses, graduationProgress } from '../planner/plannerMath.js'
 import { recommend } from './recommend.js'
-import catalog from './recommendCourses.json'
+import { offeredCourses } from '../planner/termOfferings.js'
 
 export const CREDIT_OPTIONS = [
   { value: '9-15', label: '9 ~ 15', min: 9, max: 15 },
@@ -11,7 +12,7 @@ export const CREDIT_OPTIONS = [
   { value: '15-21', label: '15 ~ 21', min: 15, max: 21 },
   { value: 'none', label: '제한 없음' },
 ]
-export const RECOMMEND_DEPARTMENTS = Object.keys(catalog).filter((name) => name !== '요약')
+export const RECOMMEND_DEPARTMENTS = [...new Set(catalog.map((course) => course.department).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'))
 
 const RECOMMENDED_CATEGORIES = ['기초필수', '전공필수', '전공선택', '인문사회']
 
@@ -20,57 +21,30 @@ export function futureSemesters(plan, demo) {
   return plan.semesters.filter((semester) => compareTerms(semester, current) >= 0)
 }
 
-function secondaryDepartment(requirements) {
-  return String(requirements.secondaryMajor?.label ?? '').split('·').at(-1).trim()
-}
-
-function mainDepartment(profile, departments) {
-  return departments.find((name) => name.startsWith(profile.department))
-}
-
-export function buildNeeds(progress, departments, requirements = DEMO_REQUIREMENTS, profile = DEMO_PROFILE) {
-  const needs = []
-  const mainDept = mainDepartment(profile, departments)
-  for (const category of progress.categories) {
-    if (!(category.missing > 0) || !RECOMMENDED_CATEGORIES.includes(category.name)) continue
-    const isMajor = category.name === '전공필수' || category.name === '전공선택'
-    if (isMajor) needs.push({ category: category.name, missing: category.missing, dept: mainDept, label: '주전공' })
-    else needs.push({ category: category.name, missing: category.missing })
-  }
-
-  const secondary = requirements.secondaryMajor
-  const secondaryDept = secondaryDepartment(requirements)
-  if (secondary && departments.includes(secondaryDept)) {
-    const prefix = secondary.prefix.toUpperCase()
-    const credits = [...progress.completed, ...progress.planned]
-      .filter((course) => String(course.code).toUpperCase().startsWith(prefix))
-      .reduce((sum, course) => sum + course.credits, 0)
-    const missing = Math.max(0, secondary.required - credits)
-    if (missing > 0) {
-      needs.push({ category: '전공필수', missing, dept: secondaryDept, label: '복수전공' })
-      needs.push({ category: '전공선택', missing, dept: secondaryDept, label: '복수전공' })
+export function buildNeeds(progress, departments, requirements = academicRequirements()) {
+  return progress.categories.flatMap((category) => {
+    if (!(category.missing > 0)) return []
+    const rule = requirements.categories.find((item) => item.name === category.name)
+    if (rule?.department && !departments.includes(rule.department)) return []
+    if (rule && ['major', 'required', 'elective'].includes(rule.kind)) {
+      const kinds = rule.kind === 'major' ? ['전공필수', '전공선택'] : [rule.kind === 'required' ? '전공필수' : '전공선택']
+      return kinds.map((kind) => ({ category: kind, missing: category.missing, dept: rule.department, label: category.name }))
     }
-  }
-  return needs
+    if (!RECOMMENDED_CATEGORIES.includes(category.name)) return []
+    return [{ category: category.name, missing: category.missing }]
+  })
 }
 
-export function slotNeeds(progress, departments, slot, requirements = DEMO_REQUIREMENTS, profile = DEMO_PROFILE) {
-  const matching = buildNeeds(progress, departments, requirements, profile)
+export function slotNeeds(progress, departments, slot, requirements = academicRequirements()) {
+  const matching = buildNeeds(progress, departments, requirements)
     .filter((need) => need.category === slot.category)
     .map((need) => ({ ...need, missing: need.missing + slot.credits }))
-  if (matching.length > 0) return matching
-  const isMajor = slot.category === '전공필수' || slot.category === '전공선택'
-  if (!isMajor) return [{ category: slot.category, missing: slot.credits }]
-  const secondaryDept = secondaryDepartment(requirements)
-  return [
-    { category: slot.category, missing: slot.credits, dept: mainDepartment(profile, departments), label: '주전공' },
-    ...(departments.includes(secondaryDept)
-      ? [{ category: slot.category, missing: slot.credits, dept: secondaryDept, label: '복수전공' }]
-      : []),
-  ].filter((need) => need.dept)
+  if (matching.length) return matching
+  const dept = ['전공필수', '전공선택'].includes(slot.category) ? requirements.mainDepartment : undefined
+  return [{ category: slot.category, missing: slot.credits, dept }]
 }
 
-export function buildContext(data, planId, targetId, departments, requirements = DEMO_REQUIREMENTS, slot = null) {
+export function buildContext(data, planId, targetId, departments, requirements = academicRequirements(), slot = null) {
   const plan = data.plans.find((item) => item.id === planId)
   const progress = graduationProgress(data.history, plan.semesters, requirements)
   const target = plan.semesters.find((semester) => semester.id === targetId)
@@ -85,13 +59,21 @@ export function buildContext(data, planId, targetId, departments, requirements =
   }
 }
 
-export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot) {
+export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot, offering, forTimetable = false) {
   const context = buildContext(snapshot, planId, target.id, RECOMMEND_DEPARTMENTS, requirements, slot)
   const range = CREDIT_OPTIONS.find((option) => option.value === (preferences.credits ?? '9-15')) ?? {}
-  return { context, result: recommend({
-    data: catalog, completed: context.completed, planned: context.planned, needs: context.needs,
-    include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing, credits: { min: range.min, max: range.max },
-    plannedCredits: Math.max(0, context.plannedCredits - (slot?.credits ?? 0)),
+  const rows = offeredCourses(offering)
+  const available = new Map(rows.map((course) => [normalizeCode(course.code), course.credits]))
+  const plannedCredits = (context.plan.semesters.find((semester) => semester.id === target.id)?.courses ?? [])
+    .reduce((credits, course) => credits + (available.get(normalizeCode(course.code)) ?? 0), 0)
+  if (offering.kind === 'missing') return {
+    context, rows, result: { status: 'empty', message: offering.label, results: [], recommendedCodes: [], notes: [] },
+  }
+  return { context, rows, result: recommend({
+    offeringRows: rows, offeringLabel: offering.label, projected: offering.kind === 'projected', completed: context.completed, planned: context.planned, needs: context.needs,
+    include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing,
+    max: forTimetable ? 12 : undefined, credits: forTimetable ? undefined : { min: range.min, max: range.max },
+    plannedCredits,
     targetTerm: target.term, interest: preferences.interest, retake: preferences.retake === 'include',
   }) }
 }

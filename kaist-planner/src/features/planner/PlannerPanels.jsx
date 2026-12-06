@@ -1,14 +1,13 @@
 import { Check, CircleAlert, Layers, LogOut, Plus, Upload } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { findDesignCourse, MAX_PLANS } from './plannerData.js'
-import { calculateGpa, formatGpa, totalAu, totalCredits } from './plannerMath.js'
-import PlannerGpaTab from './PlannerGpaTab.jsx'
+import { MAX_PLANS } from './plannerData.js'
+import { findCatalogCourse } from '../../lib/courseCodes.js'
+import { formatGpa } from './plannerMath.js'
 import kaistLogo from '../auth/assets/kaist-logo-white.png'
 
 export function PlannerSidebar({
-  plans, activePlanId, profile, onSwitch, onCreate, onUpload, onImport, onSignOut, signingOut, sessionError,
+  plans, activePlanId, profile, onSwitch, onCreate, onUpload, onImport, onSignOut, signingOut, sessionError, onEditProfile,
 }) {
   const atLimit = plans.length >= MAX_PLANS
   return (
@@ -24,6 +23,8 @@ export function PlannerSidebar({
             : <small>{profile.department} · {profile.admissionYear}학번</small>}
         </div>
       </div>
+
+      <button type="button" className="planner-nav-item" onClick={onEditProfile}>학사 프로필 설정</button>
 
       <nav className="planner-plan-list" aria-label="내 플랜">
         <p className="planner-nav-label">플랜</p>
@@ -89,73 +90,73 @@ function RequirementRow({ name, required, unit, done, expected, missing }) {
 }
 
 function Requirements({ progress, rules, english, onEnglish, onRequired }) {
-  const { completed, categories, unearned, requiredMissing } = progress
-  const secondary = completed.filter((course) => course.code.toUpperCase().startsWith(rules.secondaryMajor.prefix))
-  const physical = totalAu(completed.filter((course) => /체육/.test(course.category)))
-  const leadership = totalAu(completed.filter((course) => /인성|리더십/.test(course.category)))
+  const { categories, unearned, afterPlan, earnedCredits, plannedCredits, groups } = progress
 
   return (
     <div className="requirements-content">
-      <p className="requirements-label">예시 졸업 기준</p>
-      <h2>{unearned ? `졸업까지 ${unearned}학점` : '총 이수 학점 요건 충족'}</h2>
-      {requiredMissing.length > 0 && (
-        <div className="planner-required-alert">
-          <div className="flex gap-3">
-            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <div>
-              <strong>계획에 없는 필수 과목 {requiredMissing.length}개</strong>
-              {requiredMissing.map((code) => (
-                <div key={code}>{findDesignCourse(code)?.title ?? code}</div>
-              ))}
-            </div>
-          </div>
-          <button type="button" className="planner-text-button" onClick={() => onRequired(requiredMissing[0])}>담기</button>
-        </div>
-      )}
-      <h3 className="requirements-label">학점 요건</h3>
-      <dl className="requirements-list">
-        {categories.map((item) => <RequirementRow key={item.name} {...item} />)}
-      </dl>
-      <div className="requirement-legend" aria-label="요건 막대 범례">
-        <span>이수</span><span>계획</span><span>부족</span>
+      <div>
+        <h2>{rules.total == null ? '총학점 기준 확인 필요' : `이수 ${earnedCredits} / ${rules.total}학점`}</h2>
+        {rules.total == null ? <p className="requirements-label">현재 이수 {earnedCredits}학점 · 계획 {plannedCredits}학점</p>
+          : <p className="requirements-label">현재 부족 {unearned}학점 · 플랜 이수 후 부족 {afterPlan}학점</p>}
       </div>
-      <h3 className="requirements-label">기타 요건</h3>
+      {categories.length > 0 && (
+        <>
+          <h3 className="requirements-label">학점 및 활동 요건</h3>
+          <dl className="requirements-list">
+            {categories.map((item) => <RequirementRow key={item.name} {...item} />)}
+          </dl>
+          <div className="requirement-legend" aria-label="요건 막대 범례">
+            <span>이수</span><span>계획</span><span>부족</span>
+          </div>
+        </>
+      )}
+      {groups.length > 0 && (
+        <details className="academic-groups" open={groups.some((item) => item.missing > 0) || undefined}>
+          <summary>지정 교과목 요건</summary>
+          <ul>
+            {groups.map(({ name, missingCodes, min, done, expected, missing }) => (
+              <li key={name}>
+                <div><strong>{findCatalogCourse(name)?.title ?? name}</strong>
+                  <span>이수 {done} · 계획 {expected} / {min}과목</span></div>
+                {missing > 0 && <button type="button" className="planner-text-button" onClick={() => onRequired(missingCodes[0])}>과목 담기</button>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <dl className="other-requirements">
-        <div><dt>{rules.secondaryMajor.label}</dt><dd>{totalCredits(secondary)} / {rules.secondaryMajor.required}</dd></div>
         <div>
-          <dt>영어 졸업요건</dt>
+          <dt>영어 점수</dt>
           <dd><button type="button" className="planner-text-button underline" onClick={onEnglish}>
             {english ? `${english.test} ${english.score}` : '점수 넣기'}
           </button></dd>
         </div>
-        <div><dt>체육 AU</dt><dd>{physical} / 2</dd></div>
-        <div><dt>인성/리더십 AU</dt><dd>{leadership} / 2</dd></div>
       </dl>
+      {rules.notes.length > 0 && <ul className="academic-notes">{rules.notes.map((note) => <li key={note}>{note}</li>)}</ul>}
+      {rules.sources.length > 0 && (
+        <ul className="academic-sources" aria-label="공식 출처">
+          {rules.sources.map(({ label, url }) => (
+            <li key={label}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
 
-export function PlannerRightPanel({ history, plan, progress, requirements, english, onEnglish, onRequired, renderGpaTab, onTarget }) {
-  const values = calculateGpa(history, plan.semesters)
+export function PlannerRightPanel({ values, progress, requirements, english, onEnglish, onRequired, onGpa }) {
   return (
-    <aside className="planner-right" aria-label="졸업요건 및 학점 계산">
-      <dl className="gpa-values mb-4 rounded-md bg-[#edf0f4] p-2.5">
+    <aside className="planner-right" aria-label="졸업요건">
+      <dl className="gpa-values mb-2 rounded-md bg-[#edf0f4] p-2.5">
         <div><dt>현재 누적 평점</dt><dd>{formatGpa(values.current)} <small>/ 4.3</small></dd></div>
         <div><dt>예상 누적 평점</dt><dd>{formatGpa(values.projected)} <small>/ 4.3</small></dd></div>
       </dl>
-      <Tabs defaultValue="requirements" className="planner-tabs">
-        <TabsList variant="line" className="planner-tabs-list" aria-label="플래너 요약">
-          <TabsTrigger value="requirements">졸업요건</TabsTrigger>
-          <TabsTrigger value="gpa">학점 계산</TabsTrigger>
-        </TabsList>
-        <TabsContent value="requirements">
-          <Requirements progress={progress} rules={requirements} english={english} onEnglish={onEnglish} onRequired={onRequired} />
-        </TabsContent>
-        <TabsContent value="gpa">
-          {renderGpaTab ? renderGpaTab({ history, plan })
-            : <PlannerGpaTab key={plan.id} history={history} plan={plan} values={values} onTarget={onTarget} />}
-        </TabsContent>
-      </Tabs>
+      <button type="button" className="planner-text-button mb-4" onClick={onGpa}>GPA 탭 열기</button>
+      <h2 className="planner-requirements-heading">졸업요건</h2>
+      {requirements.minimumGpa !== undefined && (
+        <p className="requirements-label mb-3">졸업 최소 평점 {requirements.minimumGpa.toFixed(2)} · 현재 {formatGpa(values.current)}</p>
+      )}
+      <Requirements progress={progress} rules={requirements} english={english} onEnglish={onEnglish} onRequired={onRequired} />
     </aside>
   )
 }

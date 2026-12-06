@@ -1,3 +1,5 @@
+import { courseKey } from './courseCodes.js'
+
 export const GRADE_POINTS = {
   'A+': 4.3,
   'A0': 4.0,
@@ -14,19 +16,25 @@ export const GRADE_POINTS = {
   'F': 0,
 }
 
-export function normalizeCourseCode(value) {
-  return String(value ?? '').trim().toUpperCase().replace(/\s+/g, '')
-}
+export const normalizeCourseCode = courseKey
+export const NON_GPA_GRADES = new Set(['AP', 'R', 'S', 'U', 'S/U', 'P', 'NP', 'NR', 'W', 'I'])
 
 export function normalizeGrade(value) {
-  if (value == null || String(value).trim() === '') return null
-  const grade = String(value).trim().toUpperCase().replace(/O/g, '0')
-  if (['S', 'U', 'S/U', 'P', 'NP', 'W', 'I'].includes(grade)) return grade
-  return Object.hasOwn(GRADE_POINTS, grade) ? grade : undefined
+  const raw = String(value ?? '').normalize('NFKC').trim().toUpperCase().replace(/[−－]/g, '-').replace(/^\*|\*$/g, '')
+  if (!raw) return null
+  if (['기이수', '입학전기이수', 'AP(기이수)', '기이수(AP)'].includes(raw.replace(/\s/g, ''))) return 'AP'
+  if (raw === '재수강') return 'R'
+  const grade = raw.replace(/^([A-D])O?$/, '$10')
+  return NON_GPA_GRADES.has(grade) || Object.hasOwn(GRADE_POINTS, grade) ? grade : undefined
 }
 
-function isRetake(value) {
-  return ['Y', 'YES', 'TRUE', '재수강'].includes(String(value ?? '').trim().toUpperCase())
+export function isRetake(value) {
+  return ['R', 'Y', 'YES', 'TRUE', '재수강'].includes(String(value ?? '').normalize('NFKC').trim().toUpperCase())
+}
+
+export function earnsCredit(value) {
+  const grade = normalizeGrade(value)
+  return ['AP', 'S', 'P'].includes(grade) || (Object.hasOwn(GRADE_POINTS, grade) && grade !== 'F')
 }
 
 function attemptOrder(row) {
@@ -40,7 +48,7 @@ function shouldIgnoreAttempt(row, repeatedCourse) {
   const grade = normalizeGrade(row.grade)
   // W is a withdrawal and I is incomplete; neither is a final graded attempt.
   // P is not eligible for retake. NR is not recorded in the transcript.
-  return ['W', 'I'].includes(grade) || (grade === 'P' && (isRetake(row.retake) || repeatedCourse))
+  return [null, 'W', 'I', 'R', 'NR', 'S/U'].includes(grade) || (grade === 'P' && (isRetake(row.retake) || repeatedCourse))
 }
 
 /**
@@ -62,20 +70,21 @@ export function resolveRetakes(rows) {
     groups.set(identity, group)
   }
 
-  const effectiveRows = [...ungrouped]
+  const effectiveRows = ungrouped.filter((row) => !shouldIgnoreAttempt(row, false))
   const decisions = []
 
   for (const [courseCode, attempts] of groups) {
     const ordered = [...attempts].sort((a, b) => attemptOrder(a) - attemptOrder(b) || (a.sourceRow || 0) - (b.sourceRow || 0))
-    const ignoredAttempts = ordered.filter((row) => shouldIgnoreAttempt(row, ordered.length > 1))
-    const valid = ordered.filter((row) => !shouldIgnoreAttempt(row, ordered.length > 1))
+    const priorPass = ordered.some((row) => earnsCredit(row.grade) && normalizeGrade(row.grade) !== 'P')
+    const ignoredAttempts = ordered.filter((row) => shouldIgnoreAttempt(row, priorPass))
+    const valid = ordered.filter((row) => !shouldIgnoreAttempt(row, priorPass))
     if (!valid.length) {
-      decisions.push({ courseCode, process: ordered[0]?.courseProcess || 'unknown', selectedGrade: null, attemptCount: ordered.length, status: 'no-final-grade', message: '성적 미입력 I, 취소된 W, 재수강 인정 불가 P는 GPA 시도로 반영하지 않았습니다.' })
+      decisions.push({ courseCode, process: ordered[0]?.courseProcess || 'unknown', selectedGrade: null, attemptCount: ordered.length, courseName: ordered[0]?.courseName, status: 'no-final-grade', message: '최종 성적이 확인된 수강 기록이 없습니다.' })
       continue
     }
 
     const process = valid.find((row) => row.courseProcess)?.courseProcess || 'unknown'
-    const hasRetake = valid.length > 1 || valid.some((row) => isRetake(row.retake))
+    const hasRetake = valid.length > 1 || ordered.some((row) => isRetake(row.retake) || normalizeGrade(row.grade) === 'R')
     let selected
     let effectiveGrade
     let rule
@@ -135,7 +144,7 @@ export function resolveRetakes(rows) {
 
 export function calculateGpa(rows) {
   const { rows: effectiveRows, decisions } = resolveRetakes(rows)
-  let qualityPoints = 0
+  let weightedTenths = 0
   let countedCredits = 0
   let excludedCredits = 0
 
@@ -152,13 +161,13 @@ export function calculateGpa(rows) {
       excludedCredits += credit
       continue
     }
-    qualityPoints += GRADE_POINTS[grade] * credit
+    weightedTenths += Math.round(GRADE_POINTS[grade] * 10) * credit
     countedCredits += credit
   }
 
   return {
-    gpa: countedCredits ? qualityPoints / countedCredits : null,
-    qualityPoints,
+    gpa: countedCredits ? weightedTenths / (10 * countedCredits) : null,
+    qualityPoints: weightedTenths / 10,
     countedCredits,
     excludedCredits,
     retakeDecisions: decisions,

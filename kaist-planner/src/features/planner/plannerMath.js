@@ -1,4 +1,5 @@
-import { calculateGpa as summarizeRows, calculateTarget } from '@/lib/gpa.js'
+import { calculateGpa as summarizeRows, calculateTarget, earnsCredit, normalizeGrade, resolveRetakes } from '../../lib/gpa.js'
+import { findCatalogCourse } from '../../lib/courseCodes.js'
 import { GRADE_POINTS, categoryName, compareTerms, normalizeCode, termLabel, TERM_NAMES } from './plannerData.js'
 
 export const totalCredits = (courses) => courses.reduce((sum, course) => sum + course.credits, 0)
@@ -13,8 +14,9 @@ export const flattenCourses = (semesters) => semesters.flatMap((semester) => sem
 
 export function gpaTotals(courses) {
   return courses.reduce((total, course) => {
-    if (!course.placeholder && !course.passFail && Object.hasOwn(GRADE_POINTS, course.grade)) {
-      total.points += GRADE_POINTS[course.grade] * course.credits
+    const grade = normalizeGrade(course.grade)
+    if (!course.placeholder && !course.passFail && Object.hasOwn(GRADE_POINTS, grade)) {
+      total.points += GRADE_POINTS[grade] * course.credits
       total.credits += course.credits
     }
     return total
@@ -26,44 +28,55 @@ function average({ points, credits }) {
 }
 
 export const gpa = (courses) => average(gpaTotals(courses))
-export const formatGpa = (value) => value === null ? '—' : value.toFixed(2)
-
-const passed = (course) => !['F', 'U', 'NP', 'W', 'I'].includes(course.grade)
-const isMajor = (course) => ['전공필수', '전공선택'].includes(categoryName(course.category))
-
-function latestAttempts(courses) {
-  return [...new Map(courses.filter((course) => !course.placeholder)
-    .map((course) => [normalizeCode(course.code), course])).values()]
+export function formatGpa(value) {
+  if (value === null) return '—'
+  const tolerance = Number.EPSILON * Math.max(1, Math.abs(value))
+  return (Math.round((value + tolerance) * 100) / 100).toFixed(2)
 }
+
+const plannedPass = (course) => !course.grade || earnsCredit(course.grade)
+const departmentOf = (course) => findCatalogCourse(course.code)?.department || course.department
+const categoryOf = (course) => categoryName(findCatalogCourse(course.code)?.category || course.category)
+const isMajor = (course, department) => ['전공필수', '전공선택'].includes(categoryOf(course))
+  && (!department || departmentOf(course) === department)
+const codesContain = (codes, course) => codes?.some((code) => normalizeCode(code) === normalizeCode(course.code))
 
 export function completedCourses(history) {
-  return latestAttempts(flattenCourses([...history].sort(compareTerms))).filter(passed)
+  return resolveRetakes(toGradeRows(history)).rows
+    .filter((row) => earnsCredit(row.grade))
+    .map((row) => row.course)
 }
 
-function toGradeRows(semesters) {
+function toGradeRows(semesters, department) {
   return [...semesters].sort(compareTerms).flatMap((semester) => semester.courses.flatMap((course) => (
     course.placeholder ? [] : [{
-      courseCode: normalizeCode(course.code),
+      course,
+      courseCode: course.code,
       courseName: course.title,
       term: termLabel(semester),
       grade: course.grade,
       credit: course.credits,
       counted: !course.passFail,
-      courseProcess: course.courseProcess,
+      courseProcess: course.courseProcess || findCatalogCourse(course.code)?.courseProcess,
       retake: course.retake,
-      isMajor: isMajor(course),
+      isMajor: isMajor(course, department),
     }]
   )))
 }
 
-export function calculateGpa(history, semesters) {
-  const earned = toGradeRows(history)
-  const projected = [...earned, ...toGradeRows(semesters).filter((row) => row.grade && row.counted)]
+export function calculateGpa(history, semesters, department) {
+  const earned = toGradeRows(history, department)
+  const projected = [...earned, ...toGradeRows(semesters, department).filter((row) => row.grade && row.counted)]
+  const currentResult = summarizeRows(earned)
+  const projectedResult = summarizeRows(projected)
   return {
-    current: summarizeRows(earned).gpa,
-    projected: summarizeRows(projected).gpa,
+    current: currentResult.gpa,
+    projected: projectedResult.gpa,
     major: summarizeRows(earned.filter((row) => row.isMajor)).gpa,
     projectedMajor: summarizeRows(projected.filter((row) => row.isMajor)).gpa,
+    currentCredits: currentResult.countedCredits,
+    projectedCredits: projectedResult.countedCredits,
+    retakes: currentResult.retakeDecisions,
   }
 }
 
@@ -71,24 +84,70 @@ export function calculatePlannerTarget(history, semesters, targetGpa) {
   return calculateTarget({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
 }
 
+function creditForRule(courses, rule) {
+  const externalMajors = (course) => isMajor(course) && departmentOf(course) && departmentOf(course) !== rule.department
+  if (rule.kind === 'fusionDepartments') return new Set(courses.filter(externalMajors).map(departmentOf)).size
+  if (rule.kind === 'fusion') return totalCredits(courses.filter(externalMajors))
+  if (rule.unit === 'AU') return totalAu(courses.filter((course) => categoryName(course.category) === '교양필수'
+    || /^(체육|인성|리더십)/.test(course.category)))
+  if (!rule.kind) return totalCredits(courses.filter((course) => categoryName(course.category) === rule.name))
+
+  const match = (course) => {
+    if (codesContain(rule.codes, course)) return true
+    if (rule.kind === 'research' || (rule.kind === 'required' && rule.codes)) return false
+    if (!isMajor(course, rule.department)) return false
+    if (rule.kind === 'major') return true
+    return categoryOf(course) === (rule.kind === 'elective' ? '전공선택' : '전공필수')
+  }
+  // A reserved minimum must also be satisfied by distinct elective credits.
+  const matched = courses.filter(match)
+  const distinct = rule.alternatives?.reduce((result, codes) => {
+    const group = result.filter((course) => codesContain(codes, course))
+    if (group.length <= 1) return result
+    const preferred = group.reduce((best, course) => course.credits > best.credits ? course : best)
+    return result.filter((course) => course === preferred || !codesContain(codes, course))
+  }, matched) ?? matched
+  if (rule.unit === '과목') return distinct.length
+  const excessCredits = rule.excess
+    ? Math.max(0, totalCredits(courses.filter((course) => codesContain(rule.excess.codes, course))) - rule.excess.required)
+    : 0
+  const eligible = totalCredits(distinct) + excessCredits
+  if (!rule.reserve) return eligible
+  const upperLevel = totalCredits(courses.filter((course) => match(course)
+    && Number(findCatalogCourse(course.code)?.code.split('.')[1]?.[0]) >= rule.minLevel))
+  return Math.min(upperLevel, Math.max(0, eligible - rule.reserve))
+}
+
 export function graduationProgress(history, semesters, requirements) {
   const completed = completedCourses(history)
   const completedCodes = new Set(completed.map((course) => normalizeCode(course.code)))
-  const scheduled = flattenCourses(semesters)
-  const planned = scheduled.filter((course) => passed(course) && !completedCodes.has(normalizeCode(course.code)))
-  const coveredCodes = new Set([...completed, ...planned].map((course) => normalizeCode(course.code)))
+  const scheduled = new Map()
+  for (const course of flattenCourses([...semesters].sort(compareTerms))) {
+    const key = course.placeholder ? `slot:${course.id}` : normalizeCode(course.code)
+    if (plannedPass(course) && !completedCodes.has(key)) scheduled.set(key, course)
+  }
+  const planned = [...scheduled.values()]
+  const covered = [...completed, ...planned]
+  const coveredCodes = new Set(covered.filter((course) => !course.placeholder).map((course) => normalizeCode(course.code)))
 
-  const categories = requirements.categories.map(({ name, required, unit = '학점' }) => {
-    const count = unit === 'AU' ? totalAu
-      : (courses) => totalCredits(courses.filter((course) => categoryName(course.category) === name))
-    const done = count(completed)
-    const expected = count(planned)
+  const categories = requirements.categories.map((rule) => {
+    const { name, required, unit = '학점' } = rule
+    const done = creditForRule(completed, rule)
+    const expected = creditForRule(covered, rule) - done
     return { name, required, unit, done, expected, missing: Math.max(0, required - done - expected) }
   })
-
+  const groups = (requirements.groups ?? []).map(({ name, codes, min }) => {
+    const keys = new Set(codes.map(normalizeCode))
+    const done = [...keys].filter((key) => completedCodes.has(key)).length
+    const withPlan = [...keys].filter((key) => coveredCodes.has(key)).length
+    return { name, min, done, expected: withPlan - done, missing: Math.max(0, min - withPlan), missingCodes: codes.filter((code) => !coveredCodes.has(normalizeCode(code))) }
+  })
+  const earnedCredits = totalCredits(completed)
+  const plannedCredits = totalCredits(planned)
   return {
-    completed, planned, categories,
-    unearned: Math.max(0, requirements.total - totalCredits(completed)),
+    completed, planned, categories, groups, earnedCredits, plannedCredits,
+    unearned: requirements.total == null ? null : Math.max(0, requirements.total - earnedCredits),
+    afterPlan: requirements.total == null ? null : Math.max(0, requirements.total - earnedCredits - plannedCredits),
     requiredMissing: requirements.requiredCourses.filter((code) => !coveredCodes.has(normalizeCode(code))),
   }
 }
@@ -97,7 +156,7 @@ export function courseWarnings(course, semester, history, semesters) {
   const warnings = []
   const prerequisite = course.prerequisite
   if (prerequisite) {
-    const prior = [...completedCourses(history), ...flattenCourses(semesters.filter((term) => compareTerms(term, semester) < 0)).filter(passed)]
+    const prior = [...completedCourses(history), ...flattenCourses(semesters.filter((term) => compareTerms(term, semester) < 0)).filter(plannedPass)]
     if (!prior.some((candidate) => normalizeCode(candidate.code) === normalizeCode(prerequisite.code))) {
       warnings.push(`선수과목: ${prerequisite.title} 미이수`)
     }

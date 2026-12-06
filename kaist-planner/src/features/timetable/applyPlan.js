@@ -16,6 +16,7 @@ export function timetableCourses(sections) {
       credits: parts.reduce((total, part) => total + part.credits, 0),
       section: ordered.map((part) => part.section).join('/'),
       sectionLabel: ordered.map((part) => componentOf(part) === '강의' ? `${part.section}분반` : `${componentOf(part)} ${part.section}`).join(' · '),
+      meetings: ordered.flatMap((part) => part.times ?? []),
       seats: ordered.find((part) => part.seats)?.seats,
     }
   })
@@ -50,7 +51,7 @@ export function planChanges(courses, sections, otherCourses = [], key = compactC
   }
 }
 
-export function applySections(courses, sections, makeId, key = compactCode) {
+export function applySections(courses, sections, makeId, key = compactCode, source) {
   const before = new Map(courses.filter((course) => !course.placeholder).map((course) => [key(course.code), course]))
   return timetableCourses(sections).map((course) => {
     const previous = before.get(key(course.code))
@@ -61,7 +62,13 @@ export function applySections(courses, sections, makeId, key = compactCode) {
       title: course.name,
       category: CATEGORY_NAMES[course.category] ?? course.category,
       credits: course.credits,
+      ...(course.department && { department: course.department }),
+      ...(course.topic && { topic: course.topic }),
+      ...(course.au !== undefined && { au: course.au }),
+      ...(course.passFail !== undefined && { passFail: course.passFail }),
       section: course.section,
+      meetings: course.meetings,
+      ...(source && { offeringSource: source }),
       grade: previous?.grade ?? '',
     }
   })

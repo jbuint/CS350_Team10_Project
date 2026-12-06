@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Plus, TriangleAlert, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -6,13 +6,12 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import CourseSearch from './CourseSearch.jsx'
 import DirectAddDialog from './DirectAddDialog.jsx'
-import { normalizeCode, termLabel } from '../planner/plannerData.js'
+import { catalog, normalizeCode, termLabel } from '../planner/plannerData.js'
 import { flattenCourses as flattenPlanCourses } from '../planner/plannerMath.js'
-import data from './recommendCourses.json'
-import { flattenCourses } from './recommend.js'
+import useTermOffering from '../planner/useTermOffering.js'
 import { afterAddingText, CREDIT_OPTIONS, futureSemesters, isRequiredMissing, recommendationsForTerm, RECOMMEND_DEPARTMENTS } from './recommendStore.js'
 
-const ALL_COURSES = flattenCourses(data)
+const ALL_COURSES = catalog
 const SLOT_CATEGORIES = ['전공선택', '전공필수', '인문사회', '자유선택', '기초필수']
 const SAVE_ERRORS = {
   duplicate: '이미 이 플랜에 담은 과목이에요.',
@@ -95,7 +94,7 @@ function CoursePicker({ label, codes, blocked, onChange }) {
   )
 }
 
-export default function RecommendPanel({ snapshot, context, requirements, demo = false, onClose, onCommit, onSavePreferences }) {
+export default function RecommendPanel({ snapshot, context, requirements, academicProfile, demo = false, onClose, onCommit, onSavePreferences }) {
   const plan = snapshot.plans.find((item) => item.id === context.planId)
   const allSemesters = futureSemesters(plan, demo)
     .filter((semester) => !context.slot || semester.id === context.slot.semesterId)
@@ -114,13 +113,39 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
   const [directOpen, setDirectOpen] = useState(false)
   const [preview, setPreview] = useState(null)
   const [saving, setSaving] = useState(false)
+  const panelRef = useRef(null)
+  const closeRef = useRef(null)
+
+  useEffect(() => {
+    const opener = document.activeElement
+    const panel = panelRef.current
+    closeRef.current?.focus()
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected
+          && (panel?.contains(document.activeElement) || document.activeElement === document.body)) opener.focus()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (directOpen || preview || saving) return
+    function escape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.repeat) return
+      const childOverlay = document.querySelector('[role="dialog"][data-open], [role="listbox"][data-open], [role="menu"][data-open]')
+      if (childOverlay) return
+      event.preventDefault()
+      onClose()
+    }
+    document.addEventListener('keydown', escape)
+    return () => document.removeEventListener('keydown', escape)
+  }, [directOpen, onClose, preview, saving])
   const set = (key) => (value) => setDraft((previous) => ({ ...previous, [key]: value }))
 
   const semesters = allSemesters.filter((term) => applied.seasonal === 'include' || !['summer', 'winter'].includes(term.term))
   const draftSemesters = allSemesters.filter((term) => draft.seasonal === 'include' || !['summer', 'winter'].includes(term.term))
   const targetSemester = semesters.find((item) => item.id === applied.target)
-  const { context: ctx, result } = targetSemester
-    ? recommendationsForTerm(snapshot, plan.id, targetSemester, requirements, applied, slot)
+  const offering = useTermOffering(targetSemester, demo)
+  const { context: ctx, result, rows } = targetSemester && !offering?.loading && !offering?.error
+    ? recommendationsForTerm(snapshot, plan.id, targetSemester, requirements, applied, slot, offering)
     : {}
 
   function search() {
@@ -168,7 +193,7 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
   return (
     <section
       aria-label="과목 추천"
-      onKeyDown={(event) => { if (event.key === 'Escape' && !directOpen && !preview && !saving) onClose() }}
+      ref={panelRef}
       className="fixed top-0 right-0 z-40 flex h-dvh w-[460px] max-w-full flex-col border-l border-border bg-card text-foreground shadow-[0_8px_24px_rgba(13,26,51,0.12)] [word-break:keep-all]"
     >
       <header className="flex shrink-0 items-center justify-between px-6 pt-6 pb-3">
@@ -176,7 +201,7 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
           <h2 className="text-[20px] leading-[1.4] font-bold">{targetSemester ? `${termLabel(targetSemester)}에 ${slot ? '과목 고르기' : '담을 과목'}` : '과목 추천'}</h2>
           <p className="text-[12px] leading-[1.45] text-muted-foreground">{plan.name} · {slot ? `${slot.category} ${slot.credits}학점 자리에 맞는 순서예요` : '남은 요건에 맞는 순서예요'}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="과목 추천 닫기" className="flex size-6 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="과목 추천 닫기" className="flex size-6 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <X className="size-5" aria-hidden="true" />
         </button>
       </header>
@@ -211,6 +236,13 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
           </div>
         )}
 
+        {offering?.loading && <p role="status">개설 자료 불러오는 중…</p>}
+        {offering?.error && (
+          <div role="alert">
+            <p>개설 자료를 읽지 못했어요.</p>
+            <Button type="button" variant="outline" onClick={offering.retry}>다시 시도</Button>
+          </div>
+        )}
         {result && result.status !== 'ok' && (
           <div role="status" className="flex items-center justify-between gap-2 rounded-lg bg-[#f8e7e3] px-3 py-3 text-[14px] font-medium text-[#c2412d]">
             <span className="flex items-center gap-2">
@@ -255,7 +287,7 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
         {targetSemester && (
           <div className="flex flex-col gap-2">
             <h3 className="text-[12px] leading-[1.45] font-semibold text-muted-foreground">검색</h3>
-            <CourseSearch usedCodes={usedCodes} onAdd={(course) => commit(course, applied.target)} />
+            <CourseSearch rows={rows ?? []} usedCodes={usedCodes} onAdd={(course) => commit(course, applied.target)} />
           </div>
         )}
 
@@ -297,7 +329,7 @@ export default function RecommendPanel({ snapshot, context, requirements, demo =
         </Dialog>
       )}
       {directOpen && (
-        <DirectAddDialog
+        <DirectAddDialog academicProfile={academicProfile}
           semesters={semesters}
           defaultSemesterId={applied.target}
           onSubmit={({ course, semesterId }) => commit(course, semesterId, { closeDirect: true })}

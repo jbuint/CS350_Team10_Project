@@ -24,7 +24,8 @@ export default function QnaPanel({ planName, term, progress, gpa, open = true, o
 
   function answerFor(item) {
     if (item?.id === 'remaining' && progress) {
-      return `예시 졸업 기준까지 남은 이수 학점은 ${progress.unearned}학점입니다. 부족 항목은 졸업요건 탭에서 확인할 수 있습니다.`
+      return progress.unearned === null ? '입학년도와 주전공의 총학점 기준을 학사요람에서 확인해 주세요.'
+        : `총 이수 학점 기준으로 ${progress.unearned}학점이 남았습니다. 세부 항목은 졸업요건에서 확인할 수 있습니다.`
     }
     if (item?.id === 'gpa-expected' && gpa) {
       const current = gpa.current == null ? '이수 성적 없음' : gpa.current.toFixed(2)

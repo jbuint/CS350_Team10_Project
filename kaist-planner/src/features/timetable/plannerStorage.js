@@ -1,6 +1,7 @@
-import { compareTerms, makeTerm, newId, termLabel } from '@/features/planner/plannerData.js'
+import { compareTerms, makeTerm, newId, termLabel } from '../planner/plannerData.js'
 import { applySections } from './applyPlan.js'
 import { courseKey } from './catalogCodes.js'
+import { completedCourses } from '../planner/plannerMath.js'
 import { validate } from './timetable.js'
 
 const isTarget = ({ year, term }) => (semester) => semester.year === year && semester.term === term
@@ -18,12 +19,15 @@ export function plannedCourses(planner, target) {
   }
 }
 
-export function applyTimetable(planner, target, sections, { previewed, offering, options }) {
+export function applyTimetable(planner, target, sections, { previewed, offering, options, source }) {
   const plan = planner.plans.find((item) => item.id === target.planId)
   if (!plan || JSON.stringify(plannedCourses(planner, target).courses) !== JSON.stringify(previewed)) {
     return { status: 'stale' }
   }
-  if (!offering.length || validate(sections, offering, options).length > 0) return { status: 'invalid' }
+  const blocked = new Set([...completedCourses(planner.history), ...plannedCourses(planner, target).otherCourses]
+    .map((course) => courseKey(course.code)).filter(Boolean))
+  if (!offering.length || sections.some((section) => blocked.has(courseKey(section.code)))
+      || validate(sections, offering, options).length > 0) return { status: 'invalid' }
 
   const semesters = plan.semesters.some(isTarget(target))
     ? plan.semesters
@@ -35,7 +39,7 @@ export function applyTimetable(planner, target, sections, { previewed, offering,
       plans: planner.plans.map((item) => item.id !== target.planId ? item : {
         ...item,
         semesters: semesters.map((semester) => isTarget(target)(semester)
-          ? { ...semester, courses: applySections(semester.courses, sections, newId, courseKey) }
+          ? { ...semester, courses: applySections(semester.courses, sections, newId, courseKey, source) }
           : semester),
       }),
     },

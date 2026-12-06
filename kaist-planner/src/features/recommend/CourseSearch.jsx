@@ -3,32 +3,11 @@ import { Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { catalog, categoryName, normalizeCode } from '../planner/plannerData.js'
-import { flattenCourses } from './recommend.js'
-import publishedCourses from './recommendCourses.json'
+import { categoryName, normalizeCode } from '../planner/plannerData.js'
 
 const ALL = 'all'
 const MAX_RESULTS = 40
-const knownCredits = new Map()
-for (const course of flattenCourses(publishedCourses)) {
-  const code = normalizeCode(course.code)
-  const previous = knownCredits.get(code)
-  if (Number.isFinite(course.credits)) {
-    knownCredits.set(code, previous === undefined || previous === course.credits ? course.credits : null)
-  }
-}
-const SEARCH_ROWS = catalog.map((course) => ({ ...course, referenceCredits: knownCredits.get(normalizeCode(course.code)) }))
-const CREDIT_CHOICES = [...new Set([...knownCredits.values()].filter(Number.isFinite))].sort((a, b) => a - b)
-  .map((credit) => `${credit}학점`)
 const CATEGORY_ORDER = ['전공필수', '전공선택', '기초필수', '기초선택', '인문사회', '자유선택', '교양필수']
-
-const CATEGORIES = [...new Set(catalog.map((course) => categoryName(course.category)))]
-  .sort((a, b) => {
-    const left = CATEGORY_ORDER.indexOf(a)
-    const right = CATEGORY_ORDER.indexOf(b)
-    return (left < 0 ? 99 : left) - (right < 0 ? 99 : right) || a.localeCompare(b)
-  })
-const DEPARTMENTS = [...new Set(catalog.map((course) => course.department))].sort((a, b) => a.localeCompare(b))
 
 function filterCatalog(rows, { query, category = ALL, department = ALL, credit = ALL, usedCodes = [] }) {
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -38,7 +17,7 @@ function filterCatalog(rows, { query, category = ALL, department = ALL, credit =
     !used.has(normalizeCode(course.code))
     && (category === ALL || categoryName(course.category) === category)
     && (department === ALL || course.department === department)
-    && (credit === ALL || `${course.referenceCredits}학점` === credit)
+    && (credit === ALL || `${course.credits}학점` === credit)
     && tokens.every((token) => [course.title, course.code, course.previousCode, course.category, course.department,
       normalizeCode(course.code)].some((field) => String(field ?? '').toLowerCase().includes(token)))
   )).slice(0, MAX_RESULTS)
@@ -56,7 +35,7 @@ function Filter({ label, allLabel, items, value, onChange }) {
   )
 }
 
-export default function CourseSearch({ usedCodes, onAdd }) {
+export default function CourseSearch({ rows, usedCodes, onAdd }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState(ALL)
   const [department, setDepartment] = useState(ALL)
@@ -67,19 +46,23 @@ export default function CourseSearch({ usedCodes, onAdd }) {
   const [unit, setUnit] = useState('credits')
   const [passFail, setPassFail] = useState(false)
 
+  const creditChoices = [...new Set(rows.map((course) => course.credits))].sort((a, b) => a - b).map((value) => `${value}학점`)
+  const categories = [...new Set(rows.map((course) => categoryName(course.category)).filter(Boolean))]
+    .sort((a, b) => (CATEGORY_ORDER.indexOf(a) + 1 || 99) - (CATEGORY_ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b))
+  const departments = [...new Set(rows.map((course) => course.department).filter(Boolean))].sort((a, b) => a.localeCompare(b))
   const matches = useMemo(
-    () => filterCatalog(SEARCH_ROWS, { query, category, department, credit, usedCodes }),
-    [query, category, department, credit, usedCodes],
+    () => filterCatalog(rows, { query, category, department, credit, usedCodes }),
+    [rows, query, category, department, credit, usedCodes],
   )
   const quantity = Number(amount)
-  const ready = chosen && amount !== '' && Number.isFinite(quantity) && quantity > 0 && quantity <= 30
+  const ready = chosen && amount !== '' && Number.isFinite(quantity) && quantity >= 0 && quantity <= 30
   const searching = query.trim() !== '' || category !== ALL || department !== ALL || credit !== ALL
 
   function choose(course) {
     setChosen(course)
-    setAmount(course.referenceCredits == null ? '' : String(course.referenceCredits))
-    setUnit('credits')
-    setPassFail(false)
+    setAmount(String(course.au || course.credits))
+    setUnit(course.au ? 'au' : 'credits')
+    setPassFail(Boolean(course.passFail))
   }
 
   async function submit(event) {
@@ -117,9 +100,9 @@ export default function CourseSearch({ usedCodes, onAdd }) {
         />
       </div>
       <div className="flex flex-wrap gap-1.5">
-        <Filter label="학점" allLabel="전체" items={CREDIT_CHOICES} value={credit} onChange={(next) => { setCredit(next); setChosen(null) }} />
-        <Filter label="구분" allLabel="전체" items={CATEGORIES} value={category} onChange={(next) => { setCategory(next); setChosen(null) }} />
-        <Filter label="학과" allLabel="전체" items={DEPARTMENTS} value={department} onChange={(next) => { setDepartment(next); setChosen(null) }} />
+        <Filter label="학점" allLabel="전체" items={creditChoices} value={credit} onChange={(next) => { setCredit(next); setChosen(null) }} />
+        <Filter label="구분" allLabel="전체" items={categories} value={category} onChange={(next) => { setCategory(next); setChosen(null) }} />
+        <Filter label="학과" allLabel="전체" items={departments} value={department} onChange={(next) => { setDepartment(next); setChosen(null) }} />
       </div>
 
       {chosen && (
@@ -128,10 +111,10 @@ export default function CourseSearch({ usedCodes, onAdd }) {
             <strong className="text-[14px] leading-[1.45] font-bold">{chosen.title}</strong>
             <span className="text-[12px] leading-[1.45] text-muted-foreground">{chosen.code} · {chosen.category} · {chosen.department}</span>
           </div>
-          <p className="text-[12px] leading-[1.45] text-muted-foreground">{chosen.referenceCredits == null ? '학점 자료 없음 · 실제 학점 또는 AU 입력' : '2025–2026 학점 자료 기준 · 이번 학기의 학점을 확인해 주세요.'}</p>
+          <p className="text-[12px] leading-[1.45] text-muted-foreground">선택 학기에 사용한 개설 자료의 학점입니다.</p>
           <div className="flex items-center gap-2">
             <Input
-              type="number" min="1" max="30" step="1" value={amount} aria-label="학점 또는 AU"
+              type="number" min="0" max="30" step="0.5" value={amount} aria-label="학점 또는 AU"
               onChange={(event) => setAmount(event.target.value)} className="w-20"
             />
             <Select items={unitItems} value={unit} onValueChange={(next) => { if (next) setUnit(next) }}>
@@ -162,7 +145,7 @@ export default function CourseSearch({ usedCodes, onAdd }) {
             <li key={`${course.code}-${course.department}-${index}`} className="border-b border-border last:border-b-0">
               <button type="button" onClick={() => choose(course)} className="flex w-full flex-col px-3 py-2 text-left hover:bg-muted">
                 <strong className="text-[14px] leading-[1.45] font-bold">{course.title}</strong>
-                <small className="text-[12px] leading-[1.45] text-muted-foreground">{course.code} · {course.category} · {course.department}{course.referenceCredits == null ? '' : ` · ${course.referenceCredits}학점`}</small>
+                <small className="text-[12px] leading-[1.45] text-muted-foreground">{course.code} · {course.category} · {course.department}{course.au ? ` · ${course.au}AU` : ` · ${course.credits}학점`}</small>
               </button>
             </li>
           ))}

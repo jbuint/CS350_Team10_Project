@@ -12,7 +12,7 @@ export function contribution(sections, { history, semesters, requirements }) {
     .filter((category) => category.filled > 0)
   return {
     categories,
-    total: categories.filter((category) => category.unit !== 'AU').reduce((sum, category) => sum + category.filled, 0),
+    total: Math.max(0, after.plannedCredits - before.plannedCredits),
     requiredCourses: before.requiredMissing.filter((code) => !after.requiredMissing.includes(code)),
   }
 }

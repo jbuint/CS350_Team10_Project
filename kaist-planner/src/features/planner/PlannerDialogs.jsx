@@ -1,3 +1,4 @@
+import { findCatalogCourse } from '../../lib/courseCodes.js'
 import { useRef, useState } from 'react'
 import { CircleAlert, Search, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -52,7 +53,7 @@ function NewPlanForm({ plan, defaultName, submit, close }) {
   )
 }
 
-function EnglishForm({ value, example, submit, close }) {
+function EnglishForm({ value, submit, close }) {
   const [test, setTest] = useState(value?.test ?? 'TOEIC')
   const [score, setScore] = useState(value?.score ?? '')
   const max = ENGLISH_TESTS[test]
@@ -77,7 +78,6 @@ function EnglishForm({ value, example, submit, close }) {
           value={score} onChange={(event) => setScore(event.target.value)}
         />
       </label>
-      {example[test] !== undefined && <p className="form-hint">졸업 기준 예시 · {test} {example[test]}점 이상</p>}
       <FormButtons close={close} label="저장" />
     </form>
   )
@@ -102,7 +102,8 @@ function UploadForm({ submit, close, setBusy }) {
     setError('')
     try {
       const history = await readTranscript(file)
-      submit(history)
+      const status = await submit(history)
+      if (status !== 'saved') throw new Error('성적표를 읽었지만 저장에 실패했어요. 다시 올리기를 눌러 주세요.')
     } catch (error) {
       setError(error instanceof Error ? error.message : '파일을 읽을 수 없어요.')
       setReading(false)
@@ -131,9 +132,9 @@ function UploadForm({ submit, close, setBusy }) {
 }
 
 function CourseSearchForm({ plan, dialog, submit, close }) {
-  const required = dialog.requiredCode ? findDesignCourse(dialog.requiredCode) : null
+  const required = dialog.requiredCode ? (findDesignCourse(dialog.requiredCode) ?? findCatalogCourse(dialog.requiredCode)) : null
   const [term, setTerm] = useState(dialog.semesterId ?? plan.semesters[0]?.id)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(dialog.requiredCode && !required ? dialog.requiredCode : '')
   const [chosen, setChosen] = useState(required)
   const [amount, setAmount] = useState(required?.credits ?? dialog.slot?.credits ?? '')
   const [passFail, setPassFail] = useState(false)
@@ -238,7 +239,7 @@ function CourseSearchForm({ plan, dialog, submit, close }) {
   )
 }
 
-export function PlannerDialog({ dialog, close, plan, defaultName, english, rules, actions }) {
+export function PlannerDialog({ dialog, close, plan, defaultName, english, actions }) {
   const [busy, setBusy] = useState(false)
   function cancel() {
     if (!busy) close()
@@ -258,7 +259,7 @@ export function PlannerDialog({ dialog, close, plan, defaultName, english, rules
         <DialogTitle>{titles[dialog.kind]}</DialogTitle>
         <DialogDescription className="sr-only">{titles[dialog.kind]} 양식</DialogDescription>
         {dialog.kind === 'new-plan' && <NewPlanForm plan={plan} defaultName={defaultName} submit={actions.createPlan} close={cancel} />}
-        {dialog.kind === 'english' && <EnglishForm value={english} example={rules.english} submit={actions.saveEnglish} close={cancel} />}
+        {dialog.kind === 'english' && <EnglishForm value={english} submit={actions.saveEnglish} close={cancel} />}
         {dialog.kind === 'upload' && <UploadForm submit={actions.replaceHistory} close={cancel} setBusy={setBusy} />}
         {dialog.kind === 'search' && <CourseSearchForm plan={plan} dialog={dialog} submit={actions.addCourse} close={cancel} />}
         {dialog.kind === 'delete-term' && (

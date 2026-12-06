@@ -1,7 +1,9 @@
 import { componentOf } from './timetable.js'
 
-export const DAYS = ['월', '화', '수', '목', '금']
-export const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17]
+import { DAYS } from '../../../shared/meetingTimes.js'
+export { DAYS } from '../../../shared/meetingTimes.js'
+
+export const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
 export const MIN_GAP = 30
 
 export const CREDIT_RANGES = [

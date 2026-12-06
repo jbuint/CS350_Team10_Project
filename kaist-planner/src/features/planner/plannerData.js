@@ -1,38 +1,15 @@
-import rawCatalog from '@/data/data.json'
+import { catalog as courseCatalog, courseKey, findCatalogCourse } from '../../lib/courseCodes.js'
+export { GRADE_POINTS } from '../../lib/gpa.js'
 
-export const GRADE_POINTS = {
-  'A+': 4.3, A0: 4, 'A-': 3.7,
-  'B+': 3.3, B0: 3, 'B-': 2.7,
-  'C+': 2.3, C0: 2, 'C-': 1.7,
-  'D+': 1.3, D0: 1, 'D-': 0.7, F: 0,
-}
-
-export const MAX_PLANS = 5
+export { MAX_PLANS } from '../../../shared/plannerState.js'
+export const AP_CREDIT_TOTAL_CODE = 'AP.RECOGNIZED-TOTAL'
 export const TERM_NAMES = { spring: '봄', summer: '여름', fall: '가을', winter: '겨울' }
 const TERM_ORDER = Object.keys(TERM_NAMES)
 
 export const DEMO_PROFILE = {
   name: '김카이',
-  department: '기계공학',
+  department: '기계공학과',
   admissionYear: 2023,
-  programLabel: '기계공학 주전공 + 전산 복수전공',
-}
-
-// Values in this configuration reproduce the Figma example.
-export const DEMO_REQUIREMENTS = {
-  total: 130,
-  categories: [
-    { name: '전공필수', required: 21 },
-    { name: '전공선택', required: 30 },
-    { name: '기초필수', required: 23 },
-    { name: '인문사회', required: 21 },
-    { name: '자유선택', required: 35 },
-    { name: 'AU 합계', required: 8, unit: 'AU' },
-  ],
-  secondaryMajor: { label: '복수전공 · 전산학부', prefix: 'CS', required: 40 },
-  requiredCourses: ['ME.40010'],
-  termLimit: { spring: 24, fall: 24 },
-  english: { TOEIC: 720 },
 }
 
 export const ENGLISH_TESTS = {
@@ -55,35 +32,24 @@ export function courseMeta(course) {
   return [course.placeholder ? '' : course.code, category, amount].filter(Boolean).join(' · ')
 }
 
-export function normalizeCode(value = '') {
-  return String(value).trim().toUpperCase().replace(/[\s.-]/g, '')
-}
+export const normalizeCode = courseKey
+export const catalog = courseCatalog.filter((course) => course.courseProcess === '학사')
 
 const designCourses = [
-  ['CS.32000', '프로그래밍 언어', '전공선택', 3],
-  ['CS.33000', '컴퓨터 구조', '전공필수', 4],
-  ['ME.30003', '기계진동', '전공선택', 3],
-  ['ME.30018', '열전달', '전공선택', 3],
-  ['HSS.20XX', '글쓰기의 기초', '인문사회', 4],
-  ['ME.40009', '졸업연구 I', '전공필수', 3],
-  ['CS.34100', '전산망개론', '전공선택', 3, { prerequisite: { code: 'CS.20600', title: '데이터구조' }, usualTerm: 'spring' }],
-  ['ME.40010', '졸업연구 II', '전공필수', 3],
-  ['CS.20600', '데이터구조', '전공필수', 3],
-].map(([code, title, category, credits, extra]) => ({
-  code, title, category, credits, demo: true, ...extra,
-}))
+  ['CS.30200', 3], ['CS.30101', 3], ['ME.30051', 3], ['ME.30011', 3], ['HSS.10008', 3],
+  ['ME.40000', 3], ['CS.30401', 3, { prerequisite: { code: 'CS.20006', title: '데이타구조' } }],
+  ['ME.30040', 3], ['CS.20006', 3],
+].map(([code, credits, extra]) => ({ ...findCatalogCourse(code), credits, demo: true, ...extra }))
 
-export const findDesignCourse = (code) => designCourses.find((course) => course.code === code)
-
-export const catalog = Object.entries(rawCatalog).flatMap(([department, courses]) =>
-  courses.filter((row) => row.과정 === '학사' && row.과목번호 && row.과목명).map((row) => ({
-    code: row.과목번호, previousCode: row['과거 과목번호'], title: row.과목명, category: row.구분, department, courseProcess: row.과정,
-  })),
-)
+export const findDesignCourse = (code) => designCourses.find((course) => courseKey(course.code) === courseKey(code))
 
 export const termId = ({ year, term }) => `${year}-${term}`
-export const termLabel = ({ year, term }) => `${year} ${TERM_NAMES[term]}`
-export const termIndex = ({ year, term }) => year * 4 + TERM_ORDER.indexOf(term)
+export function termLabel({ year, term }) {
+  if (term === 'prior') return '입학 전 기이수'
+  if (term === 'unassigned') return '학기 정보 없는 재수강 기록'
+  return `${year} ${TERM_NAMES[term]}`
+}
+export const termIndex = ({ year, term }) => term === 'prior' ? -2 : year * 4 + TERM_ORDER.indexOf(term)
 export const compareTerms = (left, right) => termIndex(left) - termIndex(right)
 
 export function makeTerm(year, term, courses = []) {
@@ -112,22 +78,16 @@ export function newId() {
 }
 
 const sampleHistory = [
-  [2023, 'spring', [['MAS.10001', '미적분학 I', '기초필수', 9, 'B+'], ['ME.10001', '전공 탐색', '전공필수', 6, 'B0']]],
-  [2023, 'fall', [['PH.10041', '일반물리학 I', '기초필수', 8, 'B+'], ['CS.20400', '알고리즘 개론', '전공선택', 7, 'A-']]],
-  [2024, 'spring', [['ME.20001', '고체역학', '전공필수', 3, 'A0'], ['CS.20200', '이산구조', '전공선택', 4, 'B+'], ['MAS.10002', '미적분학 II', '기초필수', 6, 'B0']]],
-  [2024, 'fall', [['CS.30100', '계산이론', '전공선택', 8, 'B+'], ['ME.20011', '정역학', '전공필수', 6, 'B0']]],
-  [2025, 'spring', [['ME.30006', '시스템 모델링', '전공선택', 8, 'B+'], ['HSS.20001', '기술과 사회', '인문사회', 4, 'B0']]],
-  [2025, 'fall', [['HSS.20002', '문화의 이해', '인문사회', 8, 'B+'], ['HSS.21000', '디자인의 이해', '자유선택', 3, 'B0']]],
-  [2026, 'spring', [['HSS.22000', '융합 프로젝트', '자유선택', 8, 'B0']]],
-].map(([year, term, rows]) => makeTerm(year, term, rows.map(([code, title, category, credits, grade]) => ({
-  id: code, code, title, category, credits, grade, au: 0,
+  [2023, 'spring', [['MAS.10001', 3, 'AP'], ['ME.20000', 3, 'B0'], ['PH.10041', 3, 'B+']]],
+  [2023, 'fall', [['CS.30000', 3, 'A-'], ['MAS.10002', 3, 'B0']]],
+  [2024, 'spring', [['ME.20031', 3, 'A0'], ['CS.20004', 3, 'B+']]],
+  [2024, 'fall', [['CS.40202', 3, 'B+'], ['ME.20011', 3, 'B0']]],
+  [2025, 'spring', [['ME.30060', 3, 'B+'], ['HSS.10042', 3, 'B0']]],
+  [2025, 'fall', [['ME.20021', 3, 'B+'], ['HSS.10043', 0, 'S', 1]]],
+  [2026, 'spring', [['ME.20051', 3, 'B0'], ['HSS.10072', 0, 'S', 1]]],
+].map(([year, term, rows]) => makeTerm(year, term, rows.map(([code, credits, grade, au = 0]) => ({
+  ...findCatalogCourse(code), id: code, code, credits, grade, au, demo: true,
 }))))
-
-sampleHistory[0].courses.push(
-  { id: 'sample-pe', code: 'AU.PE', title: '체육 활동', category: '체육 AU', credits: 0, au: 2, grade: 'S' },
-  { id: 'sample-lead', code: 'AU.LEAD', title: '인성/리더십 활동', category: '인성/리더십 AU', credits: 0, au: 1, grade: 'S' },
-  { id: 'sample-other', code: 'AU.OTHER', title: '기타 활동', category: '교양필수', credits: 0, au: 1, grade: 'S' },
-)
 
 const exampleCourse = (code, grade = '') => ({ ...findDesignCourse(code), id: code, grade })
 const exampleSlot = (id, category, credits) => ({ id, title: `${category} (과목 미정)`, category, credits, placeholder: true })
@@ -135,11 +95,11 @@ const exampleSlot = (id, category, credits) => ({ id, title: `${category} (과�
 function examples() {
   return [
     makeTerm(2026, 'fall', [
-      exampleCourse('CS.32000', 'A-'), exampleCourse('CS.33000', 'B+'), exampleCourse('ME.30003', 'A0'),
-      exampleCourse('ME.30018'), exampleCourse('HSS.20XX'),
+      exampleCourse('CS.30200', 'A-'), exampleCourse('CS.30101', 'B+'), exampleCourse('ME.30051', 'A0'),
+      exampleCourse('ME.30011'), exampleCourse('HSS.10008'),
     ]),
     makeTerm(2027, 'spring', [
-      exampleCourse('ME.40009'), exampleCourse('CS.34100', 'B+'), exampleSlot('human', '인문사회', 3),
+      exampleCourse('ME.40000'), exampleCourse('CS.30401', 'B+'), exampleSlot('human', '인문사회', 3),
     ]),
     makeTerm(2027, 'fall', [
       exampleSlot('major', '전공선택', 3), exampleSlot('free-one', '자유선택', 3), exampleSlot('free-two', '자유선택', 4),
@@ -162,4 +122,43 @@ export function initialPlanner(demo) {
     historySource: 'example',
     english: null,
   }
+}
+
+const OLD_DEMO_CLASSES = new Map([
+  ['CS.32000:프로그래밍 언어', 'CS.30200'],
+  ['CS.33000:컴퓨터 구조', 'CS.30101'],
+  ['ME.30003:기계진동', 'ME.30051'],
+  ['ME.30018:열전달', 'ME.30011'],
+  ['HSS.20XX:글쓰기의 기초', 'HSS.10008'],
+  ['ME.40009:졸업연구 I', 'ME.40000'],
+  ['CS.34100:전산망개론', 'CS.30401'],
+  ['ME.40010:졸업연구 II', 'ME.30040'],
+  ['CS.20600:데이터구조', 'CS.20006'],
+])
+
+export function refreshDemoCourses(data) {
+  const oldHistory = data.historySource === 'example'
+    && data.history.some((term) => term.courses.some((course) => course.code === 'ME.10001' && course.title === '전공 탐색'))
+  let newPlans = false
+  const plans = data.plans.map((plan) => {
+    let newSemesters = false
+    const semesters = plan.semesters.map((semester) => {
+      let newCourses = false
+      const courses = semester.courses.map((course) => {
+        const replacement = course.demo && OLD_DEMO_CLASSES.get(`${course.code}:${course.title}`)
+        if (!replacement) return course
+        newCourses = true
+        const updated = findDesignCourse(replacement)
+        return { ...course, ...updated, prerequisite: updated.prerequisite, usualTerm: updated.usualTerm }
+      })
+      if (!newCourses) return semester
+      newSemesters = true
+      return { ...semester, courses }
+    })
+    if (!newSemesters) return plan
+    newPlans = true
+    return { ...plan, semesters }
+  })
+  if (!oldHistory && !newPlans) return data
+  return { ...data, plans: newPlans ? plans : data.plans, history: oldHistory ? structuredClone(sampleHistory) : data.history }
 }

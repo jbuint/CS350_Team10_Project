@@ -1,11 +1,11 @@
-import { dayColumn } from './gridLayout.js'
-
-const DAYS = ['월', '화', '수', '목', '금']
+import { DAYS } from '../../../shared/meetingTimes.js'
+import { dayColumn, hourBounds } from './gridLayout.js'
 const LABEL_WIDTH = 22
 const HEADER_HEIGHT = 18
 const ROW_HEIGHT = 20
 
-export default function MiniWeekGrid({ sections, mandatory = [], startHour = 9, endHour = 18 }) {
+export default function MiniWeekGrid({ sections, mandatory = [] }) {
+  const [startHour, endHour] = hourBounds(sections, 8, 18)
   const hours = Array.from({ length: endHour - startHour }, (_, index) => startHour + index)
   const busyDays = new Set(sections.flatMap((section) => section.times.map((time) => time.day)))
   const top = (minutes) => {

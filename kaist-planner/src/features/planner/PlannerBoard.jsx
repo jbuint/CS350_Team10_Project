@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ChevronDown, ChevronRight, CircleAlert, Ellipsis, Lock, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DAYS } from '../../../shared/meetingTimes.js'
+import { clockLabel } from '../timetable/gridLayout.js'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -19,7 +21,7 @@ function HistoryCard({ history, source }) {
       <header className="term-header">
         <div>
           <h3>이수 완료</h3>
-          <p>{history.length}학기 · {totalCredits(completed)}학점</p>
+          <p>{history.filter((semester) => semester.year > 0).length}학기 · {totalCredits(completed)}학점</p>
         </div>
         <span className="term-marker"><Lock className="size-3" aria-hidden="true" /> 이수</span>
       </header>
@@ -108,10 +110,22 @@ function CourseCard({ course, semester, history, semesters, currentTermId, dragg
   const destinations = semesters.filter((term) => term.id !== semester.id && term.id !== currentTermId)
   if (course.placeholder) {
     return (
-      <button type="button" className="course-placeholder" onClick={() => actions.search(semester.id, course)}>
-        <span>{course.title}</span>
-        <strong>{courseMeta(course)} · 눌러서 과목 고르기</strong>
-      </button>
+      <div className="course-placeholder-row">
+        <button type="button" className="course-placeholder" onClick={() => actions.search(semester.id, course)}>
+          <span>{course.title}</span>
+          <strong>{courseMeta(course)} · 눌러서 과목 고르기</strong>
+        </button>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger className="course-menu-trigger" aria-label={`${course.title} 과목 메뉴`}>
+            <Ellipsis className="size-3.5" aria-hidden="true" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="planner-menu">
+            <DropdownMenuItem variant="destructive" onClick={() => actions.remove(semester.id, course)}>
+              과목 미정 자리 삭제
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     )
   }
 
@@ -165,6 +179,14 @@ function CourseCard({ course, semester, history, semesters, currentTermId, dragg
         <span>{courseMeta(course)}</span>
         <GradeMenu course={course} onChange={(grade) => actions.grade(semester.id, course.id, grade)} />
       </div>
+      {course.meetings?.length > 0 && (
+        <p className="form-hint">
+          {course.section}분반{course.offeringSource?.kind === 'projected'
+            && ` · ${termLabel(course.offeringSource)} 자료 기준 예상`}
+          <br />
+          {course.meetings.map((time) => `${DAYS[time.day]} ${clockLabel(time.start)}–${clockLabel(time.end)}`).join(' · ')}
+        </p>
+      )}
       {warnings.map((warning) => (
         <p className="planner-warning course-warning" key={warning}>
           <CircleAlert className="size-3" aria-hidden="true" /> {warning}

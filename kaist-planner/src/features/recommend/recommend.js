@@ -1,4 +1,4 @@
-import { makeCodeResolver } from './courseCodes.js'
+import { codeResolver, courseKey } from '../../lib/courseCodes.js'
 
 export const MAX_RESULTS = 5
 export const SOURCE_LABEL = 'KAIST 개설과목 정보 (2025–2026)'
@@ -58,14 +58,19 @@ export function recommend({
   interest,
   targetTerm,
   retake = false,
+  availableCodes,
+  offeringRows,
+  offeringLabel,
+  projected = false,
 }) {
-  const rows = flattenCourses(data)
-  if (targetTerm === 'summer' || targetTerm === 'winter') {
+  const allRows = offeringRows ? offeringRows.map((row) => ({ ...row, requirement: categoryOf(row.category) })) : flattenCourses(data)
+  if (!offeringRows && (targetTerm === 'summer' || targetTerm === 'winter')) {
     return { status: 'empty', message: '선택 학기의 계절학기 개설 자료가 없습니다.', results: [], recommendedCodes: [], notes: [] }
   }
-  const resolve = makeCodeResolver(
-    rows.map((r) => ({ 과목번호: r.code, '과거 과목번호': r.previousCode })),
-  )
+  const resolveFromOfferings = codeResolver(allRows)
+  const resolve = (code) => courseKey(resolveFromOfferings(courseKey(code)))
+  const available = availableCodes && new Set(availableCodes.map(resolve))
+  const rows = available ? allRows.filter((row) => available.has(resolve(row.code))) : allRows
   const blocked = new Set([...completed, ...planned, ...exclude].map(resolve))
   const picked = []
   const pickedKeys = new Set()
@@ -82,10 +87,12 @@ export function recommend({
       requirement: row.requirement,
       department: row.department,
       previousCode: row.previousCode ?? null,
-      offering: year ? `과거 개설 · ${year}년` : '개설 정보 없음',
+      offering: offeringLabel ?? (year ? `과거 개설 · ${year}년` : '개설 정보 없음'),
       reasons,
-      source: SOURCE_LABEL,
-      warnings: ['대상 학기 개설·수강 자격 미확인'],
+      source: offeringLabel ? 'KAIST 개설 분반 자료' : SOURCE_LABEL,
+      warnings: [projected ? '실제 개설과 수강 자격은 확인 필요' : '수강 자격 확인 필요'],
+      ...(row.au !== undefined && { au: row.au }),
+      ...(row.passFail !== undefined && { passFail: row.passFail }),
     }
   }
 
@@ -110,7 +117,7 @@ export function recommend({
     const key = resolve(code)
     const row = rows.find((r) => resolve(r.code) === key)
     if (!row) {
-      notes.push(`${code}은(는) 추천 데이터(2025~2026 개설)에 없어서 넣지 못했어요.`)
+      notes.push(`${code}은(는) 선택한 학기의 수업 시간 자료에 없어서 넣지 못했어요.`)
       continue
     }
     if (pickedKeys.has(key)) continue

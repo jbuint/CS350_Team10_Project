@@ -78,7 +78,13 @@ test('planner records only load and save under the session owner, with demo data
 
   const aliceSession = await api.login('alice')
   const bobSession = await api.login('bob')
-  const alicePlan = plannerState('Alice plan')
+  const alicePlan = {
+    ...plannerState('Alice plan'),
+    academicProfile: { admissionYear: 2023, major: '전산학부', track: 'double', secondaryMajor: '기계공학과' },
+  }
+  assert.equal((await api.save(aliceSession, 'alice', {
+    ...alicePlan, academicProfile: { ...alicePlan.academicProfile, secondaryMajor: '전산학부' },
+  }, 0)).status, 400)
   assert.deepEqual((await api.save(aliceSession, 'alice', alicePlan, 0)).data, { revision: 1 })
   assert.equal((await api.read(bobSession, 'alice')).data.error, 'account_changed')
   assert.equal((await api.save(bobSession, 'alice', alicePlan, 0)).data.error, 'account_changed')
@@ -101,4 +107,21 @@ test('planner rejects conflicting edits, accepts exact retries, and survives a n
   const resumed = await setup(t, directory)
   const newCookie = await resumed.login('student')
   assert.deepEqual((await resumed.read(newCookie, 'student')).data, { revision: 1, data: plan })
+})
+
+test('an account can save five plans and every saved plan must have a semester', async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'kaist-plans-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const api = await setup(t, directory)
+  const cookie = await api.login('student')
+  const state = plannerState('첫 플랜')
+  state.plans = Array.from({ length: 5 }, (_, index) => ({
+    ...state.plans[0], id: `plan-${index}`, name: `플랜 ${index}`,
+  }))
+  state.activePlanId = state.plans[0].id
+  assert.equal((await api.save(cookie, 'student', state, 0)).status, 200)
+  const invalid = structuredClone(state)
+  invalid.plans[4].semesters = []
+  assert.equal((await api.save(cookie, 'student', invalid, 1)).status, 400)
+  assert.equal((await api.read(cookie, 'student')).data.data.plans.length, 5)
 })

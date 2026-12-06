@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { calculateTarget } from './gpa.js'
+import { calculateGpa, calculateTarget } from './gpa.js'
 
 const course = (courseCode, grade, term = '2026 봄') => ({
   courseCode, grade, term, credit: 3, courseProcess: '학사',
@@ -29,4 +29,11 @@ test('target analysis distinguishes the impossible and minimum-passing cases', (
   const plannedRows = [course('B', '')]
   assert.equal(calculateTarget({ earnedRows, plannedRows, targetGpa: 4.3 }).status, 'impossible')
   assert.equal(calculateTarget({ earnedRows, plannedRows, targetGpa: 2.3 }).status, 'minimum-enough')
+})
+
+test('a twelve-credit average of 3.325 displays as 3.33', () => {
+  const rows = ['B0', 'B0', 'B+', 'A0'].map((grade, index) => ({ courseCode: 'GPA.TEST' + index, grade, credit: 3 }))
+  const result = calculateGpa(rows)
+  assert.equal(result.gpa, 3.325)
+  assert.equal(result.gpa.toFixed(2), '3.33')
 })

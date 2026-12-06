@@ -4,19 +4,26 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Toaster } from '@/components/ui/sonner'
 import {
-  compareTerms, DEMO_PROFILE, DEMO_REQUIREMENTS, getCurrentTerm, initialPlanner, MAX_PLANS,
-  makeTerm, newId, nextRegularTerm, normalizeCode, termLabel, TERM_NAMES,
+  compareTerms, DEMO_PROFILE, getCurrentTerm, initialPlanner, MAX_PLANS,
+  makeTerm, newId, nextRegularTerm, normalizeCode, refreshDemoCourses, termLabel, TERM_NAMES,
 } from './plannerData.js'
 import { calculateGpa, flattenCourses, graduationProgress } from './plannerMath.js'
 import { PlannerBoard } from './PlannerBoard.jsx'
 import { PlannerDialog } from './PlannerDialogs.jsx'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { academicRequirements, DEMO_ACADEMIC_PROFILE, TRACK_LABELS } from './academicRequirements.js'
+import AcademicProfileDialog from './AcademicProfileDialog.jsx'
+import PlannerGpaTab from './PlannerGpaTab.jsx'
+import ManualGradeDialog from './ManualGradeDialog.jsx'
+import { changeManualHistory } from './manualHistory.js'
+import { mergePlannerChanges } from '../../../shared/plannerMerge.js'
 import { PlannerRightPanel, PlannerSidebar } from './PlannerPanels.jsx'
 import RecommendPanel from '../recommend/RecommendPanel.jsx'
 import { insertRecommendation, recommendationsForTerm } from '../recommend/recommendStore.js'
 import QnaPanel from '../qna/QnaPanel.jsx'
 import TimetablePage from '../timetable/TimetablePage.jsx'
 import { applyTimetable, plannedCourses } from '../timetable/plannerStorage.js'
-import sectionsSample from '../timetable/sections.sample.json'
+import useTermOffering from './useTermOffering.js'
 import './planner.css'
 
 function loadPlanner(key, demo) {
@@ -48,35 +55,61 @@ export default function PlannerPage({
   renderGpaTab,
 }) {
   const storageKey = demo ? 'kaist-planner:demo:v1' : 'kaist-planner:main:v1'
-  const [data, setData] = useState(() => startingData ?? loadPlanner(storageKey, demo))
+  const [initialData] = useState(() => {
+    const original = startingData ?? loadPlanner(storageKey, demo)
+    return demo ? refreshDemoCourses(original) : original
+  })
+  const [data, setData] = useState(initialData)
   const latest = useRef(data)
   const lastSaved = useRef(data)
-  const pendingSave = useRef(null)
   const saveJob = useRef(null)
   const active = useRef(false)
   const [checkingSave, setCheckingSave] = useState(false)
   const committing = useRef(false)
   const [coursePanel, setCoursePanel] = useState(null)
   const [timetable, setTimetable] = useState(null)
+  const offering = useTermOffering(timetable, demo)
   const [qnaOpen, setQnaOpen] = useState(false)
+  const [view, setView] = useState('planner')
+  const [editingProfile, setEditingProfile] = useState(false)
 
   useEffect(() => {
     active.current = true
-    return () => { active.current = false }
+    function warnIfUnsaved(event) {
+      if (lastSaved.current === latest.current && !committing.current) return
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warnIfUnsaved)
+    return () => {
+      active.current = false
+      window.removeEventListener('beforeunload', warnIfUnsaved)
+    }
   }, [])
   const boardScroll = useRef(null)
   const [dialog, setDialog] = useState(null)
   const [newSemesterId, setNewSemesterId] = useState(null)
   const profile = account ? { name: account.name || account.email, email: account.email } : DEMO_PROFILE
-  const requirements = DEMO_REQUIREMENTS
+  const academicProfile = data.academicProfile ?? (demo ? DEMO_ACADEMIC_PROFILE : null)
+  const initialSetup = Boolean(account && !academicProfile)
+  const requirements = academicRequirements(academicProfile)
   const currentTerm = getCurrentTerm(demo)
   const plan = data.plans.find((item) => item.id === data.activePlanId)
   const progress = graduationProgress(data.history, plan.semesters, requirements)
+  const gpa = calculateGpa(data.history, plan.semesters, academicProfile?.major)
   const close = () => setDialog(null)
+
+  async function saveAcademicProfile(next) {
+    // First-time setup is also when a legacy browser import would be offered.
+    const status = await commitFeature((snapshot) => ({ status: 'saved', data: { ...snapshot, academicProfile: next } }))
+    if (status === 'saved') setEditingProfile(false)
+    return status
+  }
 
   function persistBrowser() {
     try {
       localStorage.setItem(storageKey, JSON.stringify(latest.current))
+      lastSaved.current = latest.current
       toast.dismiss('planner-save-error')
       return true
     } catch {
@@ -97,29 +130,26 @@ export default function PlannerPage({
 
   async function flushAccountChanges() {
     try {
-      while (active.current && (pendingSave.current || lastSaved.current !== latest.current)) {
-        // Keep a failed snapshot so a retry can also recover a lost success response.
-        const snapshot = pendingSave.current ?? latest.current
-        pendingSave.current = snapshot
-        await saveAccountPlan(snapshot)
-        lastSaved.current = snapshot
-        pendingSave.current = null
+      while (active.current && lastSaved.current !== latest.current) {
+        const snapshot = latest.current
+        const saved = await saveAccountPlan(snapshot, lastSaved.current)
+        lastSaved.current = saved
+        if (!active.current) return false
+        if (latest.current === snapshot) {
+          latest.current = saved
+        } else if (saved !== snapshot) {
+          latest.current = mergePlannerChanges(snapshot, latest.current, saved, 'local').data
+        }
+        setData(latest.current)
       }
       if (active.current) toast.dismiss('planner-save-error')
       return true
     } catch (error) {
       if (!active.current || error.code === 'session_expired' || error.code === 'account_changed') return false
-      const conflict = error.code === 'planner_conflict'
       toast(error.message, {
         id: 'planner-save-error',
         duration: Infinity,
-        action: conflict ? {
-          label: '저장본 불러오기',
-          onClick: (event) => {
-            if (window.confirm('저장되지 않은 변경을 지우고 서버에서 최신 플랜을 불러올까요?')) window.location.reload()
-            else event.preventDefault()
-          },
-        } : {
+        action: {
           label: '다시 시도',
           onClick: (event) => {
             event.preventDefault()
@@ -140,7 +170,7 @@ export default function PlannerPage({
   }
 
   async function signOut() {
-    if (checkingSave || signingOut || committing.current) return
+    if (checkingSave || signingOut || committing.current || !onSignOut) return
     setCheckingSave(true)
     try {
       const saved = await persistAccount()
@@ -153,9 +183,9 @@ export default function PlannerPage({
   }
 
   function importBrowserPlanner() {
-    if (latest.current !== startingData) return
+    if (latest.current.history !== initialData.history || latest.current.plans !== initialData.plans) return
     if (window.confirm(`이 브라우저의 기존 플랜을 ${account.email} 계정으로 복사할까요?`)) {
-      update(() => legacyData)
+      update((previous) => ({ ...(demo ? refreshDemoCourses(legacyData) : legacyData), academicProfile: previous.academicProfile }))
     }
   }
 
@@ -167,20 +197,14 @@ export default function PlannerPage({
       if (!active.current) return 'failed'
       const result = transform(latest.current)
       if (result.status !== 'saved') return result.status
-      if (saveAccountPlan) await saveAccountPlan(result.data)
-      else localStorage.setItem(storageKey, JSON.stringify(result.data))
-      latest.current = result.data
-      lastSaved.current = result.data
-      if (active.current) setData(result.data)
+      const saved = saveAccountPlan ? await saveAccountPlan(result.data, lastSaved.current) : result.data
+      if (!saveAccountPlan) localStorage.setItem(storageKey, JSON.stringify(saved))
+      latest.current = saved
+      lastSaved.current = saved
+      if (active.current) setData(saved)
       return 'saved'
     } catch (error) {
-      if (error.code === 'planner_conflict') {
-        toast('다른 탭이나 기기에서 플랜이 바뀌었습니다. 저장본을 새로 불러와 주세요.', {
-          action: { label: '새로고침', onClick: () => window.location.reload() },
-        })
-        return 'stale'
-      }
-      return 'failed'
+      return error.code === 'planner_conflict' ? 'stale' : 'failed'
     } finally {
       committing.current = false
     }
@@ -228,7 +252,10 @@ export default function PlannerPage({
   }
 
   function confirmDelete(semesterId) {
-    if (semesterId !== currentTerm.id && plan.semesters.length > 1) updateSemesters((semesters) => semesters.filter((semester) => semester.id !== semesterId))
+    if (semesterId !== currentTerm.id) {
+      updateSemesters((semesters) => semesters.length > 1
+        ? semesters.filter((semester) => semester.id !== semesterId) : semesters)
+    }
     close()
   }
 
@@ -255,13 +282,17 @@ export default function PlannerPage({
       const course = semesters.find((semester) => semester.id === fromId)?.courses.find((item) => item.id === courseId)
       if (!course || !semesters.some((semester) => semester.id === toId)) return semesters
       const withoutCourse = updateCourses(semesters, fromId, (courses) => courses.filter((item) => item.id !== courseId))
-      return updateCourses(withoutCourse, toId, (courses) => [...courses, course])
+      const rescheduled = { ...course }
+      delete rescheduled.meetings
+      delete rescheduled.offeringSource
+      delete rescheduled.section
+      return updateCourses(withoutCourse, toId, (courses) => [...courses, rescheduled])
     })
   }
 
   function remove(semesterId, course) {
     const origin = plan.semesters.find((semester) => semester.id === semesterId)
-    const index = origin.courses.findIndex((item) => item.id === course.id)
+    const index = origin?.courses.findIndex((item) => item.id === course.id) ?? -1
     if (index < 0) return
     const planId = plan.id
     updateSemesters((semesters) => updateCourses(semesters, semesterId, (courses) => courses.filter((item) => item.id !== course.id)))
@@ -274,7 +305,8 @@ export default function PlannerPage({
             toast('이 과목이 들어 있던 학기가 삭제됐어요.')
             return
           }
-          if (flattenCourses(owner.semesters).some((item) => normalizeCode(item.code) === normalizeCode(course.code))) {
+          if (flattenCourses(owner.semesters).some((item) => item.id === course.id
+              || (!course.placeholder && !item.placeholder && normalizeCode(item.code) === normalizeCode(course.code)))) {
             toast('이미 이 플랜에 담은 과목이에요.')
             return
           }
@@ -318,10 +350,11 @@ export default function PlannerPage({
 
   async function applySchedule(sections, check) {
     const status = await commitFeature((snapshot) => {
-      if (!demo || timetable.year !== sectionsSample.term.year || TERM_NAMES[timetable.term] !== sectionsSample.term.semester) {
-        return { status: 'invalid' }
-      }
-      return applyTimetable(snapshot, timetable, sections, { ...check, offering: sectionsSample.sections })
+      if (!offering?.sections.length) return { status: 'invalid' }
+      return applyTimetable(snapshot, timetable, sections, {
+        ...check, offering: offering.sections,
+        source: { ...offering.source, kind: offering.kind },
+      })
     })
     if (status === 'saved' && active.current) setTimetable(null)
     return status
@@ -342,28 +375,29 @@ export default function PlannerPage({
       update((previous) => ({ ...previous, english }))
       close()
     },
-    replaceHistory: (history) => {
-      update((previous) => ({ ...previous, history, historySource: 'xlsx' }))
-      close()
-      toast('이수 기록을 교체했어요.')
+    replaceHistory: async (history) => {
+      const status = await commitFeature((previous) => ({ status: 'saved', data: { ...previous, history, historySource: 'xlsx' } }))
+      if (status === 'saved') {
+        close()
+        toast('이수 기록을 저장했어요.')
+      }
+      return status
     },
   }
 
-  const sampleTermKey = Object.keys(TERM_NAMES).find((key) => TERM_NAMES[key] === sectionsSample.term.semester)
-  const canUseSample = demo && timetable?.year === sectionsSample.term.year && timetable?.term === sampleTermKey
   const timetableTerm = timetable && makeTerm(timetable.year, timetable.term)
   const timetableForm = timetableTerm && plan.timetableForms?.[timetableTerm.id]
-  const timetableRecommendationCodes = canUseSample ? recommendationsForTerm(
-    data, plan.id, timetableTerm, requirements, plan.recommendationPreferences,
+  const timetableCodes = offering?.sections.length ? recommendationsForTerm(
+    data, plan.id, timetableTerm, requirements, plan.recommendationPreferences, null, offering, true,
   ).result.recommendedCodes : []
-  const timetableCandidates = timetableRecommendationCodes.filter((code) => sectionsSample.sections.some((section) => section.code === code))
 
   return (
     <div className={timetable ? 'planner-layout timetable-layout' : 'planner-layout'}>
       <PlannerSidebar
         profile={profile} plans={data.plans} activePlanId={plan.id}
         onSignOut={onSignOut ? signOut : undefined} signingOut={checkingSave || signingOut} sessionError={sessionError}
-        onImport={legacyData && data === startingData ? importBrowserPlanner : undefined}
+        onImport={legacyData && data.history === initialData.history && data.plans === initialData.plans ? importBrowserPlanner : undefined}
+        onEditProfile={() => setEditingProfile(true)}
         onSwitch={(id) => {
           update((previous) => ({ ...previous, activePlanId: id }))
           setCoursePanel(null)
@@ -373,16 +407,25 @@ export default function PlannerPage({
         onCreate={() => setDialog({ kind: 'new-plan' })}
         onUpload={() => setDialog({ kind: 'upload' })}
       />
-      {timetable ? (
+      {timetable ? (offering.loading || offering.error ? (
+        <main className="timetable-page">
+          <button type="button" className="timetable-back" onClick={() => setTimetable(null)}>← 플래너로 돌아가기</button>
+          <h1>시간표 추천</h1>
+          {offering.error ? (
+            <div role="alert">
+              <p>개설 자료를 읽지 못했어요.</p>
+              <Button type="button" variant="outline" onClick={offering.retry}>다시 시도</Button>
+            </div>
+          ) : <p role="status">개설 자료 불러오는 중…</p>}
+        </main>
+      ) : (
         <TimetablePage
           key={`${timetable.planId}:${timetableTerm.id}`}
           planName={plan.name} term={{ year: timetable.year, semester: TERM_NAMES[timetable.term] }}
-          sections={canUseSample ? sectionsSample.sections : []}
-          sourceLabel={canUseSample ? '시연용 데이터' : undefined}
-          recommendedCodes={canUseSample ? [...new Set([...timetableCandidates, ...sectionsSample.recommended])] : []}
-          sampleTermLabel={demo ? `${sectionsSample.term.year} ${sectionsSample.term.semester}` : undefined}
-          onOpenSampleTerm={demo && !canUseSample ? () => setTimetable({ ...timetable, year: sectionsSample.term.year, term: sampleTermKey }) : undefined}
-          demoLink={demo ? undefined : '/planner?demo=1'}
+          sections={offering.sections}
+          sourceLabel={offering.label}
+          projected={offering.kind === 'projected'}
+          recommendedCodes={timetableCodes}
           loadPlan={() => plannedCourses(latest.current, timetable)}
           requirements={requirements}
           creditLimit={requirements.termLimit[timetable.term]}
@@ -393,41 +436,57 @@ export default function PlannerPage({
           onBack={() => setTimetable(null)} onApply={applySchedule}
           onOpenQa={() => navigate('qa', timetableTerm)}
         />
-      ) : (
+      )) : (
         <>
           <main className="planner-main">
             <header className="planner-page-header">
               <div>
                 <h1>{plan.name}</h1>
-                {(!account || demo) && <p>{DEMO_PROFILE.admissionYear}학번 요람 기준 · {DEMO_PROFILE.programLabel}</p>}
+                {academicProfile && <p>{academicProfile.admissionYear}학번 · {academicProfile.major}
+                  {' · '}{TRACK_LABELS[academicProfile.track]}{academicProfile.secondaryMajor ? ` ${academicProfile.secondaryMajor}` : ''}</p>}
               </div>
               <div className="planner-quick-actions">
                 <Button size="lg" variant="outline" onClick={() => navigate('recommendation')}>과목 추천 받기</Button>
                 <Button size="lg" onClick={() => navigate('timetable')}>시간표 추천</Button>
               </div>
             </header>
-            <PlannerBoard
-              key={plan.id} scrollRef={boardScroll} plan={plan} history={data.history} historySource={data.historySource}
-              currentTermId={currentTerm.id} requirements={requirements} newSemesterId={newSemesterId}
-              actions={actions}
-            />
+            <Tabs value={view} onValueChange={setView} className="planner-main-tabs">
+              <TabsList variant="line" aria-label="플래너 화면">
+                <TabsTrigger value="planner">플래너</TabsTrigger>
+                <TabsTrigger value="gpa">GPA</TabsTrigger>
+              </TabsList>
+              <TabsContent value="planner">
+                <PlannerBoard
+                  key={plan.id} scrollRef={boardScroll} plan={plan} history={data.history} historySource={data.historySource}
+                  currentTermId={currentTerm.id} requirements={requirements} newSemesterId={newSemesterId}
+                  actions={actions}
+                />
+              </TabsContent>
+              <TabsContent value="gpa">
+                {renderGpaTab ? renderGpaTab({ history: data.history, plan }) : (
+                  <PlannerGpaTab key={plan.id} history={data.history} plan={plan} values={gpa}
+                    onUpload={() => setDialog({ kind: 'upload' })}
+                    onManual={(record) => setDialog({ kind: 'manual-grade', record })}
+                    onTarget={(targetGpa) => updatePlan(plan.id, (item) => ({ ...item, targetGpa }))} />
+                )}
+              </TabsContent>
+            </Tabs>
             <Button type="button" className="planner-qa" onClick={() => navigate('qa')} aria-label="학사 Q&A">
               <MessageCircle className="size-4" aria-hidden="true" /> 학사 Q&A
             </Button>
           </main>
           <PlannerRightPanel
-            plan={plan} history={data.history} progress={progress} requirements={requirements}
+            values={gpa} progress={progress} requirements={requirements}
             english={data.english} onEnglish={() => setDialog({ kind: 'english' })}
             onRequired={(requiredCode) => setDialog({ kind: 'search', requiredCode })}
-            renderGpaTab={renderGpaTab}
-            onTarget={(targetGpa) => updatePlan(plan.id, (item) => ({ ...item, targetGpa }))}
+            onGpa={() => setView('gpa')}
           />
         </>
       )}
       {coursePanel?.planId === plan.id && (
         <RecommendPanel
           key={`${coursePanel.planId}:${coursePanel.year}:${coursePanel.term}:${coursePanel.slot?.id ?? ''}`}
-          snapshot={data} context={coursePanel} demo={demo} requirements={requirements}
+          snapshot={data} context={coursePanel} demo={demo} requirements={requirements} academicProfile={academicProfile}
           onClose={() => setCoursePanel(null)}
           onSavePreferences={(preferences) => updatePlan(plan.id, (item) => ({ ...item, recommendationPreferences: preferences }))}
           onCommit={(input) => commitFeature((snapshot) => (
@@ -437,11 +496,19 @@ export default function PlannerPage({
       )}
       <QnaPanel
         key={plan.id} open={qnaOpen} planName={plan.name} term={termLabel(timetableTerm ?? currentTerm)}
-        progress={progress} gpa={calculateGpa(data.history, plan.semesters)} onClose={() => setQnaOpen(false)}
+        progress={progress} gpa={gpa} onClose={() => setQnaOpen(false)}
       />
-      {dialog && (
+      {(initialSetup || editingProfile) && (
+        <AcademicProfileDialog profile={academicProfile} initialSetup={initialSetup} onClose={() => setEditingProfile(false)}
+          onSave={saveAcademicProfile} onSignOut={onSignOut ? signOut : undefined} />
+      )}
+      {dialog?.kind === 'manual-grade' && (
+        <ManualGradeDialog currentTerm={currentTerm} record={dialog.record} onClose={close}
+          onSave={(entry, previous) => commitFeature((snapshot) => changeManualHistory(snapshot, entry, previous))} />
+      )}
+      {dialog && dialog.kind !== 'manual-grade' && (
         <PlannerDialog
-          key={dialog.kind} dialog={dialog} close={close} plan={plan} rules={requirements}
+          key={dialog.kind} dialog={dialog} close={close} plan={plan}
           english={data.english} actions={actions} defaultName={`플랜 ${String.fromCharCode(65 + data.plans.length)}`}
         />
       )}

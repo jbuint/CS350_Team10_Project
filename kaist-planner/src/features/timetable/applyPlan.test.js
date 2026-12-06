@@ -42,9 +42,9 @@ test('applying keeps the id and expected grade of planned courses', () => {
   const ids = ['n1']
   const courses = applySections(planned, [ds, net], () => ids.shift())
   assert.deepEqual(courses[0], {
-    id: 'p1', code: 'CS.20006', title: '데이타구조', category: '전공필수', credits: 3, section: 'A', grade: 'A0',
+    id: 'p1', code: 'CS.20006', title: '데이타구조', category: '전공필수', credits: 3, section: 'A', grade: 'A0', meetings: ds.times,
   })
   assert.deepEqual(courses[1], {
-    id: 'n1', code: 'CS.30401', title: '전산망 개론', category: '전공선택', credits: 3, section: 'B', grade: '',
+    id: 'n1', code: 'CS.30401', title: '전산망 개론', category: '전공선택', credits: 3, section: 'B', grade: '', meetings: net.times,
   })
 })

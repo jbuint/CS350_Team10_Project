@@ -8,6 +8,7 @@ import ConstraintBar from './ConstraintBar.jsx'
 import CourseList from './CourseList.jsx'
 import TimetableCompare from './TimetableCompare.jsx'
 import WeekGrid from './WeekGrid.jsx'
+import { completedCourses } from '../planner/plannerMath.js'
 import { contribution } from './contribution.js'
 import { recommend, summarize, unschedulable } from './timetable.js'
 import {
@@ -50,20 +51,22 @@ function Contribution({ filled }) {
 }
 
 export default function TimetablePage({
-  planName, term, sections, recommendedCodes = [], sampleTermLabel, onOpenSampleTerm, sourceLabel, demoLink, onOpenQa, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
+  planName, term, sections, recommendedCodes = [], sourceLabel, projected, onOpenQa, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
   const [form, setForm] = useState(() => ({ ...DEFAULT_FORM, ...initialForm }))
-  const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => courseKey(course.code))))
-  const offering = sections.filter((section) => !completed.has(courseKey(section.code)))
+  const completed = new Set(completedCourses(plan.history).map((course) => courseKey(course.code)))
+  const plannedElsewhere = new Set(plan.otherCourses.map((course) => courseKey(course.code)))
+  const offering = sections.filter((section) => !completed.has(courseKey(section.code)) && !plannedElsewhere.has(courseKey(section.code)))
   const offered = candidates(offering)
   const offeredCode = new Map(offered.map((course) => [courseKey(course.code), course.code]))
   const unsure = unschedulable(offering)
   const plannedHere = plan.courses.filter((course) => !course.placeholder)
     .map((course) => offeredCode.get(courseKey(course.code)) ?? course.code)
-  const plannedElsewhere = Object.fromEntries(plan.otherCourses.map((course) => [courseKey(course.code), course.term]))
-  const recommended = recommendedCodes.filter((code) => !plannedElsewhere[courseKey(code)] && !completed.has(courseKey(code)))
+  const recommended = [...new Set(recommendedCodes.map(courseKey))]
+    .filter((key) => offeredCode.has(key))
+    .map((key) => offeredCode.get(key))
   const pool = (next) => candidateCodes(next, [...plannedHere, ...recommended])
   const poolSections = (next) => offering.filter((section) => pool(next).includes(section.code))
   const codes = pool(form)
@@ -74,8 +77,7 @@ export default function TimetablePage({
   const provisional = [...notOffered, ...unsure.filter((item) => codes.includes(item.code))]
   const source = (code) => {
     if (plannedHere.includes(code)) return '이 학기 플랜'
-    if (plannedElsewhere[courseKey(code)]) return `${plannedElsewhere[courseKey(code)]} 플랜`
-    return form.added.includes(code) ? '직접 추가' : '추천'
+    return form.added.includes(code) ? '직접 추가' : '과목 추천 결과'
   }
   const badges = Object.fromEntries(courses.map((course) => [course.code, source(course.code)]))
 
@@ -123,17 +125,9 @@ export default function TimetablePage({
         {header}
         <Alert className="timetable-notice">
           <CircleAlert aria-hidden="true" />
-          <AlertTitle>{termLabel} 확인된 분반 자료 없음</AlertTitle>
-          <AlertDescription>
-            {[sampleTermLabel && `시연용 분반 데이터는 ${sampleTermLabel}만 있음`, '이 학기 플랜은 그대로'].filter(Boolean).join(' · ')}
-          </AlertDescription>
-          {onOpenSampleTerm && (
-            <AlertAction>
-              <Button variant="outline" size="sm" onClick={onOpenSampleTerm}>{sampleTermLabel} 열기</Button>
-            </AlertAction>
-          )}
+          <AlertTitle>{termLabel} 시간표 자료 없음</AlertTitle>
+          <AlertDescription>{sourceLabel} · 해당 학기 분반과 수업 시간이 등록되면 시간표를 만들 수 있어요.</AlertDescription>
         </Alert>
-        {demoLink && <a className="timetable-back self-start underline" href={demoLink}>시연용 플랜에서 보기</a>}
       </main>
     )
   }
@@ -142,6 +136,7 @@ export default function TimetablePage({
     <main className="timetable-page">
       {header}
 
+      {projected && <p className="form-hint">직전년도 같은 학기 자료로 만든 예상 시간표입니다. 이번 개설 확정 후 분반과 시간을 확인해 주세요.</p>}
       <ConstraintBar termLabel={termLabel} form={form} creditLimit={creditLimit} changed={changed} onChange={setForm} onSubmit={() => run()} />
 
       <div className="timetable-workspace">

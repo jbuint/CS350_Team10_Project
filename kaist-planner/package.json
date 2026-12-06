@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "start": "node server/index.js",
-    "test:auth": "node --test server/auth.test.js"
+    "test:auth": "node --test server/auth.test.js",
+    "predev": "npm run data:sync",
+    "prebuild": "npm run data:sync",
+    "data:sync": "node scripts/sync-offerings.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

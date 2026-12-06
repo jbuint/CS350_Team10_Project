@@ -3,16 +3,12 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { DEMO_REQUIREMENTS, termLabel } from '../planner/plannerData.js'
-
-const SECONDARY_DEPARTMENT = String(DEMO_REQUIREMENTS.secondaryMajor?.label ?? '').split('·').at(-1).trim()
+import { termLabel } from '../planner/plannerData.js'
 
 const KINDS = [
   { value: 'basic', label: '기초필수', category: '기초필수' },
   { value: 'major-required', label: '전공필수', category: '전공필수' },
   { value: 'major-elective', label: '전공선택', category: '전공선택' },
-  { value: 'second-required', label: '전공필수 (복수전공)', category: '전공필수', department: SECONDARY_DEPARTMENT },
-  { value: 'second-elective', label: '전공선택 (복수전공)', category: '전공선택', department: SECONDARY_DEPARTMENT },
   { value: 'humanities', label: '인문사회', category: '인문사회' },
   { value: 'free', label: '자유선택', category: '자유선택' },
 ]
@@ -26,7 +22,7 @@ function Row({ label, htmlFor, children, className = '' }) {
   )
 }
 
-export default function DirectAddDialog({ semesters, defaultSemesterId, onSubmit, onClose }) {
+export default function DirectAddDialog({ semesters, defaultSemesterId, academicProfile, onSubmit, onClose }) {
   const [title, setTitle] = useState('')
   const [code, setCode] = useState('')
   const [credits, setCredits] = useState('3')
@@ -35,13 +31,21 @@ export default function DirectAddDialog({ semesters, defaultSemesterId, onSubmit
 
   const amount = Number(credits)
   const ready = title.trim() && code.trim() && semesterId && credits !== '' && Number.isFinite(amount) && amount > 0 && amount <= 30
-  const kindItems = KINDS.map(({ value, label }) => ({ value, label }))
+  const secondary = academicProfile?.secondaryMajor
+  const kinds = [
+    ...KINDS.map((item) => item.value.startsWith('major-') ? { ...item, department: academicProfile?.major } : item),
+    ...(secondary ? [
+      { value: 'second-required', label: `전공필수 (${secondary})`, category: '전공필수', department: secondary },
+      { value: 'second-elective', label: `전공선택 (${secondary})`, category: '전공선택', department: secondary },
+    ] : []),
+  ]
+  const kindItems = kinds.map(({ value, label }) => ({ value, label }))
   const semesterItems = semesters.map((item) => ({ value: item.id, label: termLabel(item) }))
 
   function submit(event) {
     event.preventDefault()
     if (!ready) return
-    const picked = KINDS.find((item) => item.value === kind)
+    const picked = kinds.find((item) => item.value === kind)
     onSubmit({
       semesterId,
       course: {

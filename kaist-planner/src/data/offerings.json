@@ -1,0 +1,8540 @@
+{
+  "terms": [
+    "2016-spring",
+    "2016-fall",
+    "2017-spring",
+    "2017-fall",
+    "2018-spring",
+    "2018-fall",
+    "2019-spring",
+    "2019-fall",
+    "2020-spring",
+    "2020-fall",
+    "2021-spring",
+    "2021-fall",
+    "2022-spring",
+    "2022-fall",
+    "2023-spring",
+    "2023-fall",
+    "2024-spring",
+    "2024-fall",
+    "2025-spring",
+    "2025-fall",
+    "2026-spring",
+    "2026-fall"
+  ],
+  "catalog": [
+    {
+      "code": "CD.40001",
+      "name": "융합캡스톤디자인 I",
+      "previousCode": "CD401",
+      "department": "Capstone Design",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.10041",
+      "name": "일반물리학 I",
+      "previousCode": "PH141",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.10042",
+      "name": "일반물리학 II",
+      "previousCode": "PH142",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.10051",
+      "name": "일반물리학실험I",
+      "previousCode": "PH151",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.10052",
+      "name": "일반물리학실험II",
+      "previousCode": "PH152",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.10061",
+      "name": "고급물리학 I",
+      "previousCode": "PH161",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.20012",
+      "name": "수리물리학 II",
+      "previousCode": "PH212",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20021",
+      "name": "고전역학 I",
+      "previousCode": "PH221",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.20031",
+      "name": "전자기학 I",
+      "previousCode": "PH231",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.20041",
+      "name": "현대물리학",
+      "previousCode": "PH241",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20051",
+      "name": "물리학실험 I",
+      "previousCode": "PH251",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.30001",
+      "name": "양자역학 I",
+      "previousCode": "PH301",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.30011",
+      "name": "열물리학",
+      "previousCode": "PH311",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.30051",
+      "name": "물리학실험 III",
+      "previousCode": "PH351",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.30061",
+      "name": "고체물리학I",
+      "previousCode": "PH361",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40002",
+      "name": "레이저광학",
+      "previousCode": "PH402",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40030",
+      "name": "생물물리학",
+      "previousCode": "PH430",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40050",
+      "name": "핵.소립자물리학",
+      "previousCode": "PH450",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40071",
+      "name": "상대성이론및우주론",
+      "previousCode": "PH471",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.91000",
+      "name": "졸업연구",
+      "previousCode": "PH490",
+      "department": "물리학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "PH.91100",
+      "name": "개별연구",
+      "previousCode": "PH495",
+      "department": "물리학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "PH.93000",
+      "name": "학부생을 위한 물리학 연구개론",
+      "previousCode": "PH491",
+      "department": "물리학과",
+      "category": "세미나"
+    },
+    {
+      "code": "PH.93002",
+      "name": "세미나",
+      "previousCode": "PH496",
+      "department": "물리학과",
+      "category": "세미나"
+    },
+    {
+      "code": "MAS.10001",
+      "name": "미적분학 I",
+      "previousCode": "MAS101",
+      "department": "수리과학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "MAS.10002",
+      "name": "미적분학II",
+      "previousCode": "MAS102",
+      "department": "수리과학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "MAS.10009",
+      "name": "선형대수학개론",
+      "previousCode": "MAS109",
+      "department": "수리과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "MAS.20001",
+      "name": "응용미분방정식",
+      "previousCode": "MAS201",
+      "department": "수리과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "MAS.20010",
+      "name": "정수론 개론",
+      "previousCode": "MAS210",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.20012",
+      "name": "선형대수학",
+      "previousCode": "MAS212",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.20041",
+      "name": "해석학 I",
+      "previousCode": "MAS241",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.20050",
+      "name": "확률및통계",
+      "previousCode": "MAS250",
+      "department": "수리과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "MAS.20075",
+      "name": "이산수학",
+      "previousCode": "MAS275",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30011",
+      "name": "현대대수학 I",
+      "previousCode": "MAS311",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30031",
+      "name": "위상수학",
+      "previousCode": "MAS331",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30041",
+      "name": "복소변수함수론",
+      "previousCode": "MAS341",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30050",
+      "name": "기초확률론",
+      "previousCode": "MAS350",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30065",
+      "name": "수치해석학개론",
+      "previousCode": "MAS365",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40020",
+      "name": "다양체해석학",
+      "previousCode": "MAS420",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40035",
+      "name": "행렬군론",
+      "previousCode": "MAS435",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40040",
+      "name": "편미분방정식개론",
+      "previousCode": "MAS440",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40043",
+      "name": "상미분방정식과 동역학계",
+      "previousCode": "MAS443",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.49900",
+      "name": "수학특강<최적운송, 편미분방정식 및 기계학습>",
+      "previousCode": "MAS480",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.91000",
+      "name": "졸업연구",
+      "previousCode": "MAS490",
+      "department": "수리과학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "MAS.91100",
+      "name": "개별연구",
+      "previousCode": "MAS495",
+      "department": "수리과학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CH.10001",
+      "name": "일반화학 I",
+      "previousCode": "CH101",
+      "department": "화학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "CH.10002",
+      "name": "일반화학실험 I",
+      "previousCode": "CH102",
+      "department": "화학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "CH.20011",
+      "name": "물리화학 I",
+      "previousCode": "CH211",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.20021",
+      "name": "유기화학 I",
+      "previousCode": "CH221",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.20032",
+      "name": "무기화학 II",
+      "previousCode": "CH242",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.20051",
+      "name": "분석화학개론",
+      "previousCode": "CH263",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.30011",
+      "name": "물리화학 III",
+      "previousCode": "CH315",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30021",
+      "name": "생유기화학",
+      "previousCode": "CH325",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30041",
+      "name": "생화학I",
+      "previousCode": "CH381",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30071",
+      "name": "화학전공실험 II",
+      "previousCode": "CH352",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.40023",
+      "name": "유기금속화학개론",
+      "previousCode": "CH439",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40041",
+      "name": "화학생물학개론",
+      "previousCode": "CH484",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40081",
+      "name": "나노 화학 개론",
+      "previousCode": "CH452",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.91000",
+      "name": "졸업연구",
+      "previousCode": "CH490",
+      "department": "화학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CH.91100",
+      "name": "개별연구",
+      "previousCode": "CH495",
+      "department": "화학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CH.93000",
+      "name": "학부 콜로퀴움",
+      "previousCode": "CH492",
+      "department": "화학과",
+      "category": "세미나"
+    },
+    {
+      "code": "ID.20001",
+      "name": "디자인 개론",
+      "previousCode": "ID201",
+      "department": "산업디자인학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "ID.20011",
+      "name": "그래픽 디자인",
+      "previousCode": "ID211",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.20012",
+      "name": "디자인 스튜디오 I :  심미성 탐색 및 조형",
+      "previousCode": "ID212",
+      "department": "산업디자인학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ID.20016",
+      "name": "디자인 공학",
+      "previousCode": "ID216",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.20019",
+      "name": "컴퓨터 응용 디자인",
+      "previousCode": "ID219",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30001",
+      "name": "인터랙티브 제품 디자인",
+      "previousCode": "ID301",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30002",
+      "name": "공간디자인",
+      "previousCode": "ID302",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30003",
+      "name": "디자인 방법",
+      "previousCode": "ID303",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30007",
+      "name": "사용자 인터페이스 디자인",
+      "previousCode": "ID307",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.40003",
+      "name": "인터랙티브 시스템 디자인",
+      "previousCode": "ID403",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.40009",
+      "name": "졸업연구 디자인 스튜디오 I",
+      "previousCode": "ID409",
+      "department": "산업디자인학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ID.49902",
+      "name": "디자인특강V<3D 스케칭과 생성형 AI를 활용한 표현기법>",
+      "previousCode": "ID430",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.91000",
+      "name": "졸업연구",
+      "previousCode": "ID490",
+      "department": "산업디자인학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "ID.91100",
+      "name": "개별연구",
+      "previousCode": "ID495",
+      "department": "산업디자인학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "NQE.20001",
+      "name": "원자핵 및 양자학 개론",
+      "previousCode": "NQE201",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.20002",
+      "name": "핵공학 개론",
+      "previousCode": "NQE202",
+      "department": "원자력및양자공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "NQE.20081",
+      "name": "에너지, 환경 및 물",
+      "previousCode": "NQE281",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30022",
+      "name": "원자력 열수력학 개론",
+      "previousCode": "NQE322",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30031",
+      "name": "원자력 계측제어 및 실험",
+      "previousCode": "NQE331",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30041",
+      "name": "핵화학",
+      "previousCode": "NQE341",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30073",
+      "name": "방사선 바이오물리",
+      "previousCode": "NQE373",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40001",
+      "name": "원자력 시스템 및 실험",
+      "previousCode": "NQE401",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40052",
+      "name": "원자력 및 양자 재료공학 응용",
+      "previousCode": "NQE452",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40071",
+      "name": "양자공학 실험",
+      "previousCode": "NQE471",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40081",
+      "name": "핵융합 공학",
+      "previousCode": "NQE481",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.91000",
+      "name": "졸업연구",
+      "previousCode": "NQE490",
+      "department": "원자력및양자공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "NQE.91100",
+      "name": "개별연구",
+      "previousCode": "NQE495",
+      "department": "원자력및양자공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "NQE.93000",
+      "name": "세미나",
+      "previousCode": "NQE496",
+      "department": "원자력및양자공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "CBE.20002",
+      "name": "생명화학공학 양론",
+      "previousCode": "CBE202",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.20003",
+      "name": "공업유기화학",
+      "previousCode": "CBE203",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.20005",
+      "name": "생화공해석",
+      "previousCode": "CBE205",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.20060",
+      "name": "생명분자공학",
+      "previousCode": "CBE260",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30001",
+      "name": "생명화학공학실험",
+      "previousCode": "CBE301",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.30011",
+      "name": "반응공학",
+      "previousCode": "CBE311",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.30031",
+      "name": "생화공유체역학",
+      "previousCode": "CBE331",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30041",
+      "name": "공정모사와 제어",
+      "previousCode": "CBE341",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30051",
+      "name": "고분자공학개론",
+      "previousCode": "CBE351",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30071",
+      "name": "전기화학공학",
+      "previousCode": "CBE371",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40004",
+      "name": "생화공물리화학 II",
+      "previousCode": "CBE404",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40041",
+      "name": "공정 및 제품 디자인",
+      "previousCode": "CBE441",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.49900",
+      "name": "생명화학공학특강<AI를 이용한 생화공 문제 해결>",
+      "previousCode": "CBE481",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.91000",
+      "name": "졸업연구",
+      "previousCode": "CBE490",
+      "department": "생명화학공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CBE.91100",
+      "name": "개별연구",
+      "previousCode": "CBE495",
+      "department": "생명화학공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CBE.93000",
+      "name": "세미나",
+      "previousCode": "CBE496",
+      "department": "생명화학공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "CE.20001",
+      "name": "재료 및 구조역학",
+      "previousCode": "CE201",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20003",
+      "name": "유체역학 및 수리학",
+      "previousCode": "CE203",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20006",
+      "name": "지속가능공학",
+      "previousCode": "CE206",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20010",
+      "name": "공간 및 구조물의 진화",
+      "previousCode": "CE210",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20030",
+      "name": "지반공학개론",
+      "previousCode": "CE230",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30012",
+      "name": "구조해석",
+      "previousCode": "CE312",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30031",
+      "name": "에너지 지반역학",
+      "previousCode": "CE331",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30050",
+      "name": "모빌리티시스템공학개론",
+      "previousCode": "CE350",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30052",
+      "name": "건설 IT를 위한 신호 및 시스템",
+      "previousCode": "CE352",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30071",
+      "name": "지속가능환경을 위한 화학",
+      "previousCode": "CE371",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30076",
+      "name": "지하수 공학의 기본 원리",
+      "previousCode": "CE376",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40052",
+      "name": "고급교통시스템공학",
+      "previousCode": "CE452",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40071",
+      "name": "수자원공학",
+      "previousCode": "CE471",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.49903",
+      "name": "건설 및 환경공학 특강<철도시스템 계획 및 정책>",
+      "previousCode": "CE481",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.91000",
+      "name": "졸업연구",
+      "previousCode": "CE490",
+      "department": "건설및환경공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CE.91100",
+      "name": "개별연구",
+      "previousCode": "CE495",
+      "department": "건설및환경공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "MS.20011",
+      "name": "신소재과학개론",
+      "previousCode": "MS211",
+      "department": "신소재공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "MS.20012",
+      "name": "소재열역학의 이해",
+      "previousCode": "MS212",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.20016",
+      "name": "소재의 전기 및 자기적 특성",
+      "previousCode": "MS216",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.30011",
+      "name": "상변화와 미세조직",
+      "previousCode": "MS311",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.30021",
+      "name": "신소재실험 I",
+      "previousCode": "MS321",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.30031",
+      "name": "나노소재기술",
+      "previousCode": "MS331",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30071",
+      "name": "금속소재",
+      "previousCode": "MS371",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40015",
+      "name": "반도체소자개론",
+      "previousCode": "MS415",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40021",
+      "name": "세라믹소재",
+      "previousCode": "MS421",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.49900",
+      "name": "신소재특강<성공적 딥테크사업화를 위한 스마트한 전략>",
+      "previousCode": "MS482",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.91000",
+      "name": "졸업연구",
+      "previousCode": "MS490",
+      "department": "신소재공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "MS.91100",
+      "name": "개별연구",
+      "previousCode": "MS495",
+      "department": "신소재공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "BIS.20000",
+      "name": "바이오 공학개론",
+      "previousCode": "BiS200",
+      "department": "바이오및뇌공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BIS.22003",
+      "name": "바이오 공학의 물리적 원리",
+      "previousCode": "BiS223",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.22005",
+      "name": "인체해부생리학",
+      "previousCode": "BiS225",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.30001",
+      "name": "바이오 공학실험 I",
+      "previousCode": "BiS301",
+      "department": "바이오및뇌공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BIS.32001",
+      "name": "시스템 생명공학",
+      "previousCode": "BiS321",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.32008",
+      "name": "뇌과학의 기본원리",
+      "previousCode": "BiS328",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.33002",
+      "name": "바이오정보처리",
+      "previousCode": "BiS332",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.35001",
+      "name": "바이오 신호처리",
+      "previousCode": "BiS351",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.37007",
+      "name": "생체역학",
+      "previousCode": "BiS377",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42007",
+      "name": "계산신경과학",
+      "previousCode": "BiS427",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.45002",
+      "name": "바이오 의료영상",
+      "previousCode": "BiS452",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.47000",
+      "name": "바이오나노공학",
+      "previousCode": "BiS470",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.47001",
+      "name": "Bio-inspired Systems",
+      "previousCode": "BiS471",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.91000",
+      "name": "졸업연구",
+      "previousCode": "BiS490",
+      "department": "바이오및뇌공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "BIS.91100",
+      "name": "개별연구",
+      "previousCode": "BiS495",
+      "department": "바이오및뇌공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "BIS.93000",
+      "name": "세미나",
+      "previousCode": "BiS496",
+      "department": "바이오및뇌공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "IE.10001",
+      "name": "OR개론",
+      "previousCode": "IE101",
+      "department": "산업및시스템공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "IE.20031",
+      "name": "응용해석 및 확률분석",
+      "previousCode": "IE231",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.20041",
+      "name": "공학통계1",
+      "previousCode": "IE241",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.20051",
+      "name": "제조 프로세스 혁신",
+      "previousCode": "IE251",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.20061",
+      "name": "산업 데이터사이언스 개론",
+      "previousCode": "IE261",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.30012",
+      "name": "인간공학",
+      "previousCode": "IE312",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30031",
+      "name": "OR: 최적화",
+      "previousCode": "IE331",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.40021",
+      "name": "경제성 공학 및 프로젝트 관리",
+      "previousCode": "IE421",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40032",
+      "name": "의사결정분석 및 위험관리",
+      "previousCode": "IE432",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40034",
+      "name": "통신서비스 및 시스템개론",
+      "previousCode": "IE434",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40042",
+      "name": "통계자료분석 사례연구",
+      "previousCode": "IE442",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40071",
+      "name": "금융인공지능",
+      "previousCode": "IE471",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40072",
+      "name": "사회-경제 시스템 모델링",
+      "previousCode": "IE472",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.49993",
+      "name": "산업공학의 특수논제 I<공학자를 위한 표현과 소통 개론>",
+      "previousCode": "IE481",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.91000",
+      "name": "졸업연구",
+      "previousCode": "IE490",
+      "department": "산업및시스템공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "IE.91100",
+      "name": "개별연구",
+      "previousCode": "IE495",
+      "department": "산업및시스템공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "IE.93000",
+      "name": "학사세미나",
+      "previousCode": "IE496",
+      "department": "산업및시스템공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "FEP.30011",
+      "name": "금융공학개론",
+      "previousCode": "FEP311",
+      "department": "금융공학부전공프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "FEP.30021",
+      "name": "금융을 위한 해석학 및 확률론",
+      "previousCode": "FEP321",
+      "department": "금융공학부전공프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.20000",
+      "name": "기계기초실습",
+      "previousCode": "ME200",
+      "department": "기계공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.20005",
+      "name": "기계공학실험",
+      "previousCode": "ME205",
+      "department": "기계공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.20011",
+      "name": "열역학",
+      "previousCode": "ME211",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.20031",
+      "name": "고체역학",
+      "previousCode": "ME231",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30001",
+      "name": "수치해석",
+      "previousCode": "ME301",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30007",
+      "name": "응용전자공학",
+      "previousCode": "ME307",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30011",
+      "name": "열전달",
+      "previousCode": "ME311",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30051",
+      "name": "진동공학",
+      "previousCode": "ME351",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30070",
+      "name": "재료와가공의이해",
+      "previousCode": "ME370",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40000",
+      "name": "창의적시스템구현I",
+      "previousCode": "ME400",
+      "department": "기계공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.40003",
+      "name": "조선해양공학개론",
+      "previousCode": "ME403",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40004",
+      "name": "의료시술시뮬레이션개론",
+      "previousCode": "ME404",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40016",
+      "name": "차량동역학",
+      "previousCode": "ME416",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40020",
+      "name": "응용유체역학",
+      "previousCode": "ME420",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40060",
+      "name": "자동제어",
+      "previousCode": "ME460",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40081",
+      "name": "전자기 및 광학개론",
+      "previousCode": "ME481",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40088",
+      "name": "바이오기계개론",
+      "previousCode": "ME488",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.49901",
+      "name": "기계공학특강<Physical AI를 위한 기계공학>",
+      "previousCode": "ME491",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.91100",
+      "name": "개별연구",
+      "previousCode": "ME495",
+      "department": "기계공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "ME.93000",
+      "name": "세미나",
+      "previousCode": "ME496",
+      "department": "기계공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "AE.21000",
+      "name": "항공우주 열역학",
+      "previousCode": "AE210",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.23000",
+      "name": "항공우주 재료역학",
+      "previousCode": "AE230",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.28000",
+      "name": "항공우주 응용S/W",
+      "previousCode": "AE280",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.30000",
+      "name": "비행역학 프로젝트",
+      "previousCode": "AE300",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.30008",
+      "name": "항공우주공학 실험I",
+      "previousCode": "AE308",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.31001",
+      "name": "항공우주 열전달",
+      "previousCode": "AE311",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.32000",
+      "name": "공기역학II",
+      "previousCode": "AE320",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.33000",
+      "name": "항공우주 구조역학I",
+      "previousCode": "AE330",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.40000",
+      "name": "항공우주 시스템 설계I",
+      "previousCode": "AE400",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.40005",
+      "name": "인공위성 시스템",
+      "previousCode": "AE405",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.43005",
+      "name": "진동공학 및 기초공탄성",
+      "previousCode": "AE435",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.45005",
+      "name": "위성항법 시스템",
+      "previousCode": "AE455",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.48000",
+      "name": "항공우주 응용전자공학",
+      "previousCode": "AE480",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.49902",
+      "name": "항공우주공학 특강<우주재료와 실험>",
+      "previousCode": "AE492",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.91000",
+      "name": "졸업연구",
+      "previousCode": "AE490",
+      "department": "항공우주공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "AE.91100",
+      "name": "개별연구",
+      "previousCode": "AE495",
+      "department": "항공우주공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CS.10001",
+      "name": "프로그래밍기초",
+      "previousCode": "CS101",
+      "department": "전산학부",
+      "category": "기초필수"
+    },
+    {
+      "code": "CS.10009",
+      "name": "프로그래밍 실습",
+      "previousCode": "CS109",
+      "department": "전산학부",
+      "category": "기초선택"
+    },
+    {
+      "code": "CS.20002",
+      "name": "문제해결기법",
+      "previousCode": "CS202",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.20004",
+      "name": "이산구조",
+      "previousCode": "CS204",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.20006",
+      "name": "데이타구조",
+      "previousCode": "CS206",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.20101",
+      "name": "디지탈시스템 및 실험",
+      "previousCode": "CS211",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.20200",
+      "name": "프로그래밍의 이해",
+      "previousCode": "CS220",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.20300",
+      "name": "시스템프로그래밍",
+      "previousCode": "CS230",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.20700",
+      "name": "지능 로봇 설계 및 프로그래밍",
+      "previousCode": "CS270",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30000",
+      "name": "알고리즘 개론",
+      "previousCode": "CS300",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.30101",
+      "name": "전산기조직",
+      "previousCode": "CS311",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.30200",
+      "name": "프로그래밍언어",
+      "previousCode": "CS320",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.30300",
+      "name": "운영체제 및 실험",
+      "previousCode": "CS330",
+      "department": "전산학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.30401",
+      "name": "전산망 개론",
+      "previousCode": "CS341",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30500",
+      "name": "소프트웨어 공학 개론",
+      "previousCode": "CS350",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30600",
+      "name": "데이타베이스 개론",
+      "previousCode": "CS360",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30800",
+      "name": "컴퓨터 그래픽스 개론",
+      "previousCode": "CS380",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40002",
+      "name": "전산논리학개론",
+      "previousCode": "CS402",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40008",
+      "name": "전산학 프로젝트",
+      "previousCode": "CS408",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40009",
+      "name": "산학협업 소프트웨어 프로젝트",
+      "previousCode": "CS409",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40402",
+      "name": "모바일 컴퓨팅과 응용",
+      "previousCode": "CS442",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40408",
+      "name": "정보보호개론",
+      "previousCode": "CS448",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40507",
+      "name": "스마트 환경을 위한 요구공학",
+      "previousCode": "CS457",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.49900",
+      "name": "전산학특강<스타트업 설계 및 실습>",
+      "previousCode": "CS492",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.49902",
+      "name": "전산학특강 II<이론 컴퓨터 과학 세미나>",
+      "previousCode": "CS494",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.91000",
+      "name": "졸업연구",
+      "previousCode": "CS490",
+      "department": "전산학부",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CS.91100",
+      "name": "개별연구",
+      "previousCode": "CS495",
+      "department": "전산학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "EE.20001",
+      "name": "회로이론",
+      "previousCode": "EE201",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20002",
+      "name": "신호 및 시스템",
+      "previousCode": "EE202",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20004",
+      "name": "전기자기학 I",
+      "previousCode": "EE204",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20009",
+      "name": "프로그래밍 및 컴퓨터시스템 개론",
+      "previousCode": "EE209",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20010",
+      "name": "확률과 기초 확률과정",
+      "previousCode": "EE210",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20011",
+      "name": "물리전자개론",
+      "previousCode": "EE211",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.20013",
+      "name": "전자공학을 위한 이산 방법론",
+      "previousCode": "EE213",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30003",
+      "name": "디지털시스템",
+      "previousCode": "EE303",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30004",
+      "name": "전자회로",
+      "previousCode": "EE304",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30021",
+      "name": "통신공학",
+      "previousCode": "EE321",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30023",
+      "name": "컴퓨터 네트워크",
+      "previousCode": "EE323",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30026",
+      "name": "정보이론 및 부호화 개론",
+      "previousCode": "EE326",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30041",
+      "name": "전기자기학 II",
+      "previousCode": "EE341",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30062",
+      "name": "반도체소자",
+      "previousCode": "EE362",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30081",
+      "name": "제어시스템공학",
+      "previousCode": "EE381",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30091",
+      "name": "전력전자제어",
+      "previousCode": "EE391",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40003",
+      "name": "아날로그 전자회로",
+      "previousCode": "EE403",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40005",
+      "name": "전자디자인 랩<광학과 머신러닝을 활용한 응용 시스템 설계: 이미징 시스템과 가상·증강현실 디스플레이>",
+      "previousCode": "EE405",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.40015",
+      "name": "전자공학을 위한 운영체제 및 시스템 프로그래밍",
+      "previousCode": "EE415",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40021",
+      "name": "통신시스템",
+      "previousCode": "EE421",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40032",
+      "name": "디지털신호처리",
+      "previousCode": "EE432",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40041",
+      "name": "광통신개론",
+      "previousCode": "EE441",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40063",
+      "name": "반도체 집적회로 기술",
+      "previousCode": "EE463",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40074",
+      "name": "멀티미디어개론",
+      "previousCode": "EE474",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40076",
+      "name": "시청각 인지모델",
+      "previousCode": "EE476",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.91000",
+      "name": "졸업연구",
+      "previousCode": "EE490",
+      "department": "전기및전자공학부",
+      "category": "졸업연구"
+    },
+    {
+      "code": "EE.91100",
+      "name": "개별연구",
+      "previousCode": "EE495",
+      "department": "전기및전자공학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "EE.93001",
+      "name": "세미나<콜로키움>",
+      "previousCode": "EE496",
+      "department": "전기및전자공학부",
+      "category": "세미나"
+    },
+    {
+      "code": "MSB.20000",
+      "name": "경영학개론",
+      "previousCode": "MSB200",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "MSB.20004",
+      "name": "기술경영개론",
+      "previousCode": "MSB204",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "MSB.20015",
+      "name": "미시경제학",
+      "previousCode": "MSB215",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20030",
+      "name": "회계원리",
+      "previousCode": "MSB230",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20035",
+      "name": "재무관리",
+      "previousCode": "MSB235",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20036",
+      "name": "마케팅",
+      "previousCode": "MSB236",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20038",
+      "name": "조직행동론",
+      "previousCode": "MSB238",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30016",
+      "name": "거시경제학",
+      "previousCode": "MSB316",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30036",
+      "name": "기술마케팅",
+      "previousCode": "MSB336",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30037",
+      "name": "정보기술경영",
+      "previousCode": "MSB337",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30038",
+      "name": "소비자행동론",
+      "previousCode": "MSB338",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30043",
+      "name": "경영전략론",
+      "previousCode": "MSB343",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40001",
+      "name": "기술혁신경영",
+      "previousCode": "MSB401",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40013",
+      "name": "산업조직론",
+      "previousCode": "MSB413",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40040",
+      "name": "벤처기업관련법과 사례분석",
+      "previousCode": "MSB440",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40046",
+      "name": "공급망관리",
+      "previousCode": "MSB446",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40050",
+      "name": "기업가정신과 벤처",
+      "previousCode": "MSB450",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40055",
+      "name": "서비스 공학",
+      "previousCode": "MSB455",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40072",
+      "name": "중국 경제발전",
+      "previousCode": "MSB472",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.49900",
+      "name": "기술경영 특수논제 I<기술조직 리더십>",
+      "previousCode": "MSB481",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.91000",
+      "name": "졸업연구",
+      "previousCode": "MSB490",
+      "department": "기술경영학부",
+      "category": "졸업연구"
+    },
+    {
+      "code": "MSB.91100",
+      "name": "개별연구",
+      "previousCode": "MSB495",
+      "department": "기술경영학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "MSB.91101",
+      "name": "S&T Biz 콜로키움",
+      "previousCode": "MSB496",
+      "department": "기술경영학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "ECN.20001",
+      "name": "미시경제학 원론",
+      "previousCode": "ECN201",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "ECN.20002",
+      "name": "거시경제학 원론",
+      "previousCode": "ECN202",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "ECN.30012",
+      "name": "중급 거시경제학",
+      "previousCode": "ECN312",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ECN.40013",
+      "name": "산업조직론",
+      "previousCode": "ECN413",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "BAT.91100",
+      "name": "Independent Study for Undergraduate Project(A)",
+      "previousCode": "BAT495",
+      "department": "기술경영학부(IT경영학)",
+      "category": "연구필수"
+    },
+    {
+      "code": "BAT.91101",
+      "name": "Independent Study for Undergraduate Project (B)",
+      "previousCode": "BAT496",
+      "department": "기술경영학부(IT경영학)",
+      "category": "연구필수"
+    },
+    {
+      "code": "BAT.91102",
+      "name": "Undergraduate Project",
+      "previousCode": "BAT497",
+      "department": "기술경영학부(IT경영학)",
+      "category": "연구필수"
+    },
+    {
+      "code": "BAT.94000",
+      "name": "학사과정 인턴쉽 연구",
+      "previousCode": "BAT498",
+      "department": "기술경영학부(IT경영학)",
+      "category": "연구필수"
+    },
+    {
+      "code": "BS.10020",
+      "name": "일반생물학",
+      "previousCode": "BS120",
+      "department": "생명과학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "BS.20005",
+      "name": "생화학",
+      "previousCode": "BS205",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.20009",
+      "name": "분자생물학",
+      "previousCode": "BS209",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.20023",
+      "name": "생명공학개론",
+      "previousCode": "BS223",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.30011",
+      "name": "동물 다양성",
+      "previousCode": "BS311",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30015",
+      "name": "유전학",
+      "previousCode": "BS315",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30019",
+      "name": "세포생물학실험",
+      "previousCode": "BS319",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.30057",
+      "name": "신경생물학 I",
+      "previousCode": "BS357",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30058",
+      "name": "식물학",
+      "previousCode": "BS358",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40013",
+      "name": "유전학 및 발생학 실험",
+      "previousCode": "BS413",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40035",
+      "name": "바이오이미징",
+      "previousCode": "BS435",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40052",
+      "name": "면역학",
+      "previousCode": "BS452",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40053",
+      "name": "생리학",
+      "previousCode": "BS453",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.49903",
+      "name": "생명과학특강 III<혁신 신약 모달리티 개론>",
+      "previousCode": "BS483",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.49904",
+      "name": "생명과학특강 IV<단백질과 인공지능>",
+      "previousCode": "BS484",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.91000",
+      "name": "졸업연구",
+      "previousCode": "BS490",
+      "department": "생명과학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "BS.91100",
+      "name": "개별연구",
+      "previousCode": "BS495",
+      "department": "생명과학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "BS.93000",
+      "name": "세미나",
+      "previousCode": "BS496",
+      "department": "생명과학과",
+      "category": "세미나"
+    },
+    {
+      "code": "CTP.40003",
+      "name": "과학과 예술의 상호작용",
+      "previousCode": "CTP403",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40041",
+      "name": "게임·사회·문화",
+      "previousCode": "CTP441",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40071",
+      "name": "사회연결망분석",
+      "previousCode": "CTP471",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20013",
+      "name": "실리콘밸리의 역사와 문화",
+      "previousCode": "STP213",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20015",
+      "name": "유토피아와 디스토피아",
+      "previousCode": "STP215",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20030",
+      "name": "과학기술정책",
+      "previousCode": "STP230",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.30014",
+      "name": "삶의 질과 기술정책",
+      "previousCode": "STP314",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.30015",
+      "name": "음식과 권력",
+      "previousCode": "STP315",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.49984",
+      "name": "정책특강<과기외교 - Part2>",
+      "previousCode": "STP484",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.93000",
+      "name": "STP 세미나(학사)",
+      "previousCode": "STP496",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "세미나"
+    },
+    {
+      "code": "HSS.10001",
+      "name": "논리적글쓰기",
+      "previousCode": "HSS001",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10004",
+      "name": "창의적 글쓰기",
+      "previousCode": "HSS004",
+      "department": "인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10006",
+      "name": "한국어1 (학부)",
+      "previousCode": "HSS006",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10008",
+      "name": "글쓰기의 기초",
+      "previousCode": "HSS008",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10010",
+      "name": "Intermediate English Speaking & Listening",
+      "previousCode": "HSS010",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10011",
+      "name": "Intermediate English Reading & Writing",
+      "previousCode": "HSS011",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10022",
+      "name": "English Presentation & Discussion",
+      "previousCode": "HSS022",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10023",
+      "name": "Advanced English Listening",
+      "previousCode": "HSS023",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10024",
+      "name": "Advanced English Writing",
+      "previousCode": "HSS024",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10025",
+      "name": "Advanced English Reading",
+      "previousCode": "HSS025",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10040",
+      "name": "배드민턴",
+      "previousCode": "HSS040",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10041",
+      "name": "수영",
+      "previousCode": "HSS041",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10043",
+      "name": "농구",
+      "previousCode": "HSS043",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10046",
+      "name": "골프",
+      "previousCode": "HSS046",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10047",
+      "name": "축구와 풋살",
+      "previousCode": "HSS047",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10048",
+      "name": "체육동아리<일루젼카이스트>",
+      "previousCode": "HSS048",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10050",
+      "name": "댄스스포츠",
+      "previousCode": "HSS050",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10052",
+      "name": "코어 운동",
+      "previousCode": "HSS052",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10072",
+      "name": "인성/리더십 I<7H Leadership>",
+      "previousCode": "HSS060",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10073",
+      "name": "인성/리더십 II<영리더 목요특강>",
+      "previousCode": "HSS061",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10074",
+      "name": "인성/리더십 III<East Asian Pop Culture in the 21st Century>",
+      "previousCode": "HSS062",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10075",
+      "name": "독일어 회화",
+      "previousCode": "HSS175",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10076",
+      "name": "일본어 회화",
+      "previousCode": "HSS176",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10077",
+      "name": "불어 회화",
+      "previousCode": "HSS177",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10078",
+      "name": "중국어 회화",
+      "previousCode": "HSS178",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10079",
+      "name": "스페인어 회화",
+      "previousCode": "HSS179",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10081",
+      "name": "체력육성",
+      "previousCode": "HSS051",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10082",
+      "name": "테니스",
+      "previousCode": "HSS042",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10089",
+      "name": "새내기 세미나 1<화학과>",
+      "previousCode": "HSS190",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10093",
+      "name": "한국어2 (학부)",
+      "previousCode": "HSS193",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10123",
+      "name": "History of Western Civilization",
+      "previousCode": "HSS123",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.10148",
+      "name": "사회학의 이해",
+      "previousCode": "HSS148",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.10150",
+      "name": "정치학 개론",
+      "previousCode": "HSS150",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.10177",
+      "name": "뮤지컬의 세계",
+      "previousCode": "HSS277",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.10195",
+      "name": "즐거운 대학생활",
+      "previousCode": "HSS090",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.19901",
+      "name": "읽기와 토론 특강<경제의 렌즈로 보는 세상읽기>",
+      "previousCode": "HSS199",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20000",
+      "name": "과학사",
+      "previousCode": "HSS100",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20003",
+      "name": "환경주의: 역사학적 개론",
+      "previousCode": "HSS203",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20011",
+      "name": "영어의 구조와 문법",
+      "previousCode": "HSS211",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20026",
+      "name": "고전 라틴어",
+      "previousCode": "HSS226",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20027",
+      "name": "고전문학과 철학",
+      "previousCode": "HSS227",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20044",
+      "name": "세계화의 이해",
+      "previousCode": "HSS244",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20048",
+      "name": "민족과 문화",
+      "previousCode": "HSS248",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20050",
+      "name": "동아시아 지정학의 이해",
+      "previousCode": "HSS250",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20065",
+      "name": "한국시 다시읽기",
+      "previousCode": "HSS265",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20066",
+      "name": "한국소설다시읽기",
+      "previousCode": "HSS266",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20070",
+      "name": "영미 시",
+      "previousCode": "HSS270",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20071",
+      "name": "영미소설",
+      "previousCode": "HSS271",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20073",
+      "name": "영미 단편소설",
+      "previousCode": "HSS273",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20075",
+      "name": "아시아 미술의 이해",
+      "previousCode": "HSS275",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20076",
+      "name": "만화와 미국영화",
+      "previousCode": "HSS276",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20079",
+      "name": "1945년 이후 미술",
+      "previousCode": "HSS279",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20081",
+      "name": "European Literature and Art",
+      "previousCode": "HSS281",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20091",
+      "name": "체력평가 및 컨디셔닝",
+      "previousCode": "HSS291",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20110",
+      "name": "한국문화사",
+      "previousCode": "HSS110",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20111",
+      "name": "한국근현대사",
+      "previousCode": "HSS111",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20116",
+      "name": "언어학의 이해",
+      "previousCode": "HSS106",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20123",
+      "name": "한국사상사",
+      "previousCode": "HSS112",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20124",
+      "name": "동아시아 역사와 문화",
+      "previousCode": "HSS124",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20126",
+      "name": "영어사와 미국문화",
+      "previousCode": "HSS116",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20130",
+      "name": "과학기술과사회",
+      "previousCode": "HSS130",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20133",
+      "name": "심리학개론",
+      "previousCode": "HSS133",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20138",
+      "name": "외국인을 위한 한국역사와 문화",
+      "previousCode": "HSS138",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20143",
+      "name": "현대 중국의 이해",
+      "previousCode": "HSS143",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20155",
+      "name": "매스 커뮤니케이션의 이해",
+      "previousCode": "HSS155",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20157",
+      "name": "인류학의 이해",
+      "previousCode": "HSS157",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20159",
+      "name": "경제학개론",
+      "previousCode": "HSS159",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20163",
+      "name": "법과 사회생활",
+      "previousCode": "HSS163",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20169",
+      "name": "경제와 법",
+      "previousCode": "HSS169",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20186",
+      "name": "서양음악의 이해",
+      "previousCode": "HSS186",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20228",
+      "name": "동양철학입문",
+      "previousCode": "HSS128",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.30024",
+      "name": "영미 과학영화",
+      "previousCode": "HSS324",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-융합)"
+    },
+    {
+      "code": "HSS.30037",
+      "name": "뉴미디어와 커뮤니케이션",
+      "previousCode": "HSS337",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30074",
+      "name": "건축과 현대사회",
+      "previousCode": "HSS374",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.30076",
+      "name": "음악현상의 이해",
+      "previousCode": "HSS376",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30078",
+      "name": "바이올린 제작과 실험",
+      "previousCode": "HSS378",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30092",
+      "name": "English Science Writing",
+      "previousCode": "HSS392",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.30095",
+      "name": "시사영어",
+      "previousCode": "HSS395",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.39900",
+      "name": "철학 특강<서양근현대철학>",
+      "previousCode": "HSS301",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39901",
+      "name": "언어학 특강<외국어학습의 이해 >",
+      "previousCode": "HSS302",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39902",
+      "name": "한국사 특강<쟁점한국사>",
+      "previousCode": "HSS303",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39903",
+      "name": "역사학 특강<일본역사와 문화>",
+      "previousCode": "HSS304",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39904",
+      "name": "세계언어와 문화특강<일본표상문화론>",
+      "previousCode": "HSS305",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39916",
+      "name": "사회과학특강<행복하기>",
+      "previousCode": "HSS332",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39919",
+      "name": "한국문학특강<문화원형으로서  고전문학>",
+      "previousCode": "HSS360",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.39920",
+      "name": "영문학 특강<문학, 진실, 그리고 자유>",
+      "previousCode": "HSS361",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.39921",
+      "name": "예술학특강<동양음악의 이해>",
+      "previousCode": "HSS362",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.40005",
+      "name": "논리학과 인공지능",
+      "previousCode": "HSS405",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.40072",
+      "name": "Art and Philosophy",
+      "previousCode": "HSS472",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.40091",
+      "name": "한국어3",
+      "previousCode": "HSS491",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40094",
+      "name": "한국어4",
+      "previousCode": "HSS494",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.49910",
+      "name": "정책특강<과기외교 - Part2>",
+      "previousCode": "HSS484",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "IP.30001",
+      "name": "지식재산권 개요",
+      "previousCode": "IP301",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "IP.30002",
+      "name": "기업자산으로서의 지식재산경영",
+      "previousCode": "IP302",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.40007",
+      "name": "기업가를 위한 법",
+      "previousCode": "IP407",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.40013",
+      "name": "계약과 라이센싱",
+      "previousCode": "IP413",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "URP.91000",
+      "name": "URP(학부생연구참여)(B)",
+      "previousCode": "URP490",
+      "department": "URP",
+      "category": "졸업연구"
+    },
+    {
+      "code": "URP.91100",
+      "name": "URP(학부생연구참여)(A)",
+      "previousCode": "URP495",
+      "department": "URP",
+      "category": "개별연구"
+    },
+    {
+      "code": "ENP.30010",
+      "name": "기업가정신과 창업",
+      "previousCode": "ENP310",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "ENP.40020",
+      "name": "글로벌 비지니스 전략",
+      "previousCode": "ENP420",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ENP.40030",
+      "name": "기업가들을 위한 법",
+      "previousCode": "ENP430",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ENP.40040",
+      "name": "기업가리더십과 실패재도전",
+      "previousCode": "ENP440",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CD.40002",
+      "name": "융합캡스톤디자인 II",
+      "previousCode": "CD402",
+      "department": "Capstone Design",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.10062",
+      "name": "고급물리학 II",
+      "previousCode": "PH162",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.20011",
+      "name": "수리물리학 I",
+      "previousCode": "PH211",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20022",
+      "name": "고전역학II",
+      "previousCode": "PH222",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20032",
+      "name": "전자기학II",
+      "previousCode": "PH232",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20052",
+      "name": "물리학실험II",
+      "previousCode": "PH252",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.30002",
+      "name": "양자역학II",
+      "previousCode": "PH302",
+      "department": "물리학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.30012",
+      "name": "통계물리학",
+      "previousCode": "PH312",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.30091",
+      "name": "광학",
+      "previousCode": "PH391",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40001",
+      "name": "원자.분자물리학",
+      "previousCode": "PH401",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40031",
+      "name": "연성물질물리학",
+      "previousCode": "PH431",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40041",
+      "name": "플라즈마물리학개론",
+      "previousCode": "PH441",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40062",
+      "name": "고체물리학 II",
+      "previousCode": "PH462",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.49903",
+      "name": "물리학특강<일반상대성이론>",
+      "previousCode": "PH489",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.10000",
+      "name": "대학수학",
+      "previousCode": "MAS100",
+      "department": "수리과학과",
+      "category": "자유선택"
+    },
+    {
+      "code": "MAS.20002",
+      "name": "응용해석학",
+      "previousCode": "MAS202",
+      "department": "수리과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "MAS.20042",
+      "name": "해석학II",
+      "previousCode": "MAS242",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.20060",
+      "name": "응용수학과모델링",
+      "previousCode": "MAS260",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.20070",
+      "name": "논리 및 집합",
+      "previousCode": "MAS270",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30012",
+      "name": "현대대수학II",
+      "previousCode": "MAS312",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30021",
+      "name": "미분기하학개론",
+      "previousCode": "MAS321",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30055",
+      "name": "수리통계학",
+      "previousCode": "MAS355",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30074",
+      "name": "최적화이론",
+      "previousCode": "MAS374",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40010",
+      "name": "암호론",
+      "previousCode": "MAS410",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40030",
+      "name": "조합적 위상수학",
+      "previousCode": "MAS430",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40041",
+      "name": "르베그적분론",
+      "previousCode": "MAS441",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40042",
+      "name": "푸리에 해석과 응용",
+      "previousCode": "MAS442",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40056",
+      "name": "컴퓨터 통계방법론",
+      "previousCode": "MAS456",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40075",
+      "name": "조합론",
+      "previousCode": "MAS475",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40076",
+      "name": "게임이론",
+      "previousCode": "MAS476",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40077",
+      "name": "그래프이론 개론",
+      "previousCode": "MAS477",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40091",
+      "name": "현대수학의 이해",
+      "previousCode": "MAS491",
+      "department": "수리과학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CH.10003",
+      "name": "일반화학II",
+      "previousCode": "CH103",
+      "department": "화학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "CH.10004",
+      "name": "일반화학실험II",
+      "previousCode": "CH104",
+      "department": "화학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "CH.20012",
+      "name": "물리화학II",
+      "previousCode": "CH213",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.20022",
+      "name": "유기화학II",
+      "previousCode": "CH223",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.20031",
+      "name": "무기화학 I",
+      "previousCode": "CH241",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.20071",
+      "name": "화학전공실험 I",
+      "previousCode": "CH252",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.30022",
+      "name": "물리유기화학",
+      "previousCode": "CH336",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30042",
+      "name": "생화학 II",
+      "previousCode": "CH382",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30072",
+      "name": "화학전공실험 III",
+      "previousCode": "CH353",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.40011",
+      "name": "분자분광학개론",
+      "previousCode": "CH416",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40013",
+      "name": "계산화학",
+      "previousCode": "CH418",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40014",
+      "name": "고체화학개론",
+      "previousCode": "CH419",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40021",
+      "name": "유기분자 구조의 분석과 이해",
+      "previousCode": "CH437",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40022",
+      "name": "유기반응 및 합성화학",
+      "previousCode": "CH438",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40031",
+      "name": "무기반응 및 분석",
+      "previousCode": "CH444",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40061",
+      "name": "고분자화학개론",
+      "previousCode": "CH471",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.91101",
+      "name": "LRP",
+      "previousCode": "CH491",
+      "department": "화학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "COE.20003",
+      "name": "IT융합 디자인 프로젝트",
+      "previousCode": "CoE203",
+      "department": "공과대학",
+      "category": "기초선택"
+    },
+    {
+      "code": "ID.20002",
+      "name": "발상과 표현",
+      "previousCode": "ID202",
+      "department": "산업디자인학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "ID.20013",
+      "name": "디자인 스튜디오 II : 문제  발굴 및 해결",
+      "previousCode": "ID213",
+      "department": "산업디자인학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ID.20017",
+      "name": "표현기법",
+      "previousCode": "ID217",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.20020",
+      "name": "인터랙션 프로토타이핑",
+      "previousCode": "ID220",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.20021",
+      "name": "정보 디자인",
+      "previousCode": "ID221",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30004",
+      "name": "사용자 경험 디자인",
+      "previousCode": "ID304",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.40002",
+      "name": "디자인 창업",
+      "previousCode": "ID402",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.40014",
+      "name": "졸업연구 디자인 스튜디오 II",
+      "previousCode": "ID414",
+      "department": "산업디자인학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ID.93000",
+      "name": "세미나",
+      "previousCode": "ID496",
+      "department": "산업디자인학과",
+      "category": "세미나"
+    },
+    {
+      "code": "NQE.10001",
+      "name": "원자력과 양자의 세계",
+      "previousCode": "NQE101",
+      "department": "원자력및양자공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "NQE.20003",
+      "name": "핵공학 개론 II",
+      "previousCode": "NQE203",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.20004",
+      "name": "방사선 과학 및 응용",
+      "previousCode": "NQE204",
+      "department": "원자력및양자공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "NQE.20011",
+      "name": "원자력공학도를 위한 공학수학",
+      "previousCode": "NQE211",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.20072",
+      "name": "방사선 의학 물리개론",
+      "previousCode": "NQE272",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30001",
+      "name": "원자로 이론",
+      "previousCode": "NQE301",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30003",
+      "name": "방사선 계측 실험",
+      "previousCode": "NQE303",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30011",
+      "name": "수치해법 및 전산 시뮬레이션",
+      "previousCode": "NQE311",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30051",
+      "name": "원자력 및 양자 재료공학 개론",
+      "previousCode": "NQE351",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30063",
+      "name": "중성자 및 엑스선 과학개론",
+      "previousCode": "NQE363",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40002",
+      "name": "핵공학 설계 프로젝트",
+      "previousCode": "NQE402",
+      "department": "원자력및양자공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "NQE.40084",
+      "name": "공학도를 위한 영어 작문법",
+      "previousCode": "NQE484",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.20001",
+      "name": "분자공학실험",
+      "previousCode": "CBE201",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.20006",
+      "name": "생화공 수치계산법",
+      "previousCode": "CBE206",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.20021",
+      "name": "분자열역학과 에너지 시스템",
+      "previousCode": "CBE221",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.20061",
+      "name": "생물화학공학",
+      "previousCode": "CBE261",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30003",
+      "name": "생화공물리화학 I",
+      "previousCode": "CBE303",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30021",
+      "name": "분리공정",
+      "previousCode": "CBE321",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30032",
+      "name": "열과 분자의 이동",
+      "previousCode": "CBE332",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30062",
+      "name": "생물정보학",
+      "previousCode": "CBE362",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40042",
+      "name": "생명화학공학 디자인 프로젝트",
+      "previousCode": "CBE442",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40055",
+      "name": "나노화학기술",
+      "previousCode": "CBE455",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40062",
+      "name": "생물분리공학",
+      "previousCode": "CBE462",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.10001",
+      "name": "지속가능한 인프라 및 지구시스템",
+      "previousCode": "CE101",
+      "department": "건설및환경공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "CE.20002",
+      "name": "구조역학",
+      "previousCode": "CE202",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20031",
+      "name": "토질역학 및 실험II",
+      "previousCode": "CE231",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30014",
+      "name": "구조설계의 원리",
+      "previousCode": "CE314",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30033",
+      "name": "지반 동역학",
+      "previousCode": "CE333",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30051",
+      "name": "건설환경공학데이터분석",
+      "previousCode": "CE351",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30072",
+      "name": "지속가능 물순환 공정",
+      "previousCode": "CE372",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40010",
+      "name": "가상물리 시스템과 스마트 스페이스",
+      "previousCode": "CE410",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40041",
+      "name": "도시 디자인 스튜디오",
+      "previousCode": "CE441",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40073",
+      "name": "환경바이오프로세스",
+      "previousCode": "CE473",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.20013",
+      "name": "결정구조 및 회절",
+      "previousCode": "MS213",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.20014",
+      "name": "소재열역학의 응용",
+      "previousCode": "MS214",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.20015",
+      "name": "소재의 기계적 특성",
+      "previousCode": "MS215",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30010",
+      "name": "소재양자화학",
+      "previousCode": "MS310",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30022",
+      "name": "신소재실험II",
+      "previousCode": "MS322",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30054",
+      "name": "소재전기화학",
+      "previousCode": "MS354",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30081",
+      "name": "고체물리개론",
+      "previousCode": "MS381",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40012",
+      "name": "재료의 설계 및 제작",
+      "previousCode": "MS412",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40024",
+      "name": "회로 및 전자시스템의 이해",
+      "previousCode": "MS424",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40031",
+      "name": "나노바이오 소재",
+      "previousCode": "MS431",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40081",
+      "name": "반도체 공정",
+      "previousCode": "MS481",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.10002",
+      "name": "바이오공학의 이해",
+      "previousCode": "BiS102",
+      "department": "바이오및뇌공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "BIS.20002",
+      "name": "세포 생물학",
+      "previousCode": "BiS202",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.20008",
+      "name": "생화학 II",
+      "previousCode": "BiS208",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.22002",
+      "name": "분자세포 생물학",
+      "previousCode": "BiS222",
+      "department": "바이오및뇌공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BIS.23002",
+      "name": "바이오 데이터 구조",
+      "previousCode": "BiS232",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.25002",
+      "name": "바이오 계측기초",
+      "previousCode": "BiS252",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.33005",
+      "name": "바이오통계 및 기계학습",
+      "previousCode": "BiS335",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.35000",
+      "name": "바이오 공학실험 II",
+      "previousCode": "BiS350",
+      "department": "바이오및뇌공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BIS.35002",
+      "name": "바이오공학의 시스템 모델링",
+      "previousCode": "BiS352",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.37001",
+      "name": "바이오 유체공학",
+      "previousCode": "BiS371",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.41001",
+      "name": "Science Communication & Leadership",
+      "previousCode": "BiS422",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42010",
+      "name": "인지신경과학",
+      "previousCode": "BiS451",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30021",
+      "name": "생산관리 I",
+      "previousCode": "IE321",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.30032",
+      "name": "OR II-추계적 모델",
+      "previousCode": "IE332",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.30041",
+      "name": "공학통계II",
+      "previousCode": "IE341",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.30062",
+      "name": "자료구조와 알고리즘 응용",
+      "previousCode": "IE362",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.40025",
+      "name": "프로젝트관리",
+      "previousCode": "IE425",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40036",
+      "name": "산업 및 시스템공학 사례연구",
+      "previousCode": "IE436",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40041",
+      "name": "품질관리",
+      "previousCode": "IE441",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40061",
+      "name": "비즈니스 프로세스 설계 및 관리",
+      "previousCode": "IE461",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "COM.10071",
+      "name": "콜로키엄",
+      "previousCode": "COM171",
+      "department": "정보통신공학과",
+      "category": "교양필수"
+    },
+    {
+      "code": "ME.10006",
+      "name": "인간과 기계",
+      "previousCode": "ME106",
+      "department": "기계공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "ME.20003",
+      "name": "메카트로닉스 시스템설계",
+      "previousCode": "ME203",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.20021",
+      "name": "유체역학",
+      "previousCode": "ME221",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.20051",
+      "name": "동역학",
+      "previousCode": "ME251",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30012",
+      "name": "환경과에너지",
+      "previousCode": "ME312",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30030",
+      "name": "응력해석기초",
+      "previousCode": "ME330",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30040",
+      "name": "공학설계",
+      "previousCode": "ME340",
+      "department": "기계공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.30041",
+      "name": "기계요소설계",
+      "previousCode": "ME341",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30042",
+      "name": "기구설계학",
+      "previousCode": "ME342",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30060",
+      "name": "시스템모델링및제어",
+      "previousCode": "ME360",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40001",
+      "name": "창의적시스템구현II",
+      "previousCode": "ME401",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40032",
+      "name": "재료의 변형 및 파괴와 강도",
+      "previousCode": "ME432",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40053",
+      "name": "로봇공학개론",
+      "previousCode": "ME453",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40075",
+      "name": "기계공학과 응용수학",
+      "previousCode": "ME475",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40080",
+      "name": "바이오메디컬광학개론",
+      "previousCode": "ME480",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.10000",
+      "name": "창공과 우주",
+      "previousCode": "AE100",
+      "department": "항공우주공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "AE.20000",
+      "name": "기초 우주 프로젝트",
+      "previousCode": "AE200",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.22000",
+      "name": "공기역학I",
+      "previousCode": "AE220",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.25000",
+      "name": "항공우주 동역학",
+      "previousCode": "AE250",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.30009",
+      "name": "항공우주공학 실험II",
+      "previousCode": "AE309",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AE.31000",
+      "name": "추진기관",
+      "previousCode": "AE310",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.32001",
+      "name": "압축성 공기역학",
+      "previousCode": "AE321",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.33001",
+      "name": "항공우주 구조역학II",
+      "previousCode": "AE331",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.35000",
+      "name": "항공우주 제어공학",
+      "previousCode": "AE350",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.40001",
+      "name": "우주시스템 설계",
+      "previousCode": "AE401",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.42000",
+      "name": "점성공기역학",
+      "previousCode": "AE420",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.45000",
+      "name": "비행동역학 및 제어",
+      "previousCode": "AE450",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30100",
+      "name": "내장형 컴퓨터 시스템",
+      "previousCode": "CS310",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30202",
+      "name": "형식언어및오토마타",
+      "previousCode": "CS322",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40200",
+      "name": "컴파일러설계",
+      "previousCode": "CS420",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40403",
+      "name": "분산 알고리즘 및 시스템",
+      "previousCode": "CS443",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40502",
+      "name": "비즈니스 프로세스 설계 및 관리",
+      "previousCode": "CS452",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40503",
+      "name": "소프트웨어 테스팅 자동화 기법",
+      "previousCode": "CS453",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40509",
+      "name": "서비스 컴퓨팅 개론",
+      "previousCode": "CS459",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40702",
+      "name": "인간-컴퓨터 상호작용",
+      "previousCode": "CS472",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40802",
+      "name": "대화형 컴퓨터그래픽스",
+      "previousCode": "CS482",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40809",
+      "name": "컴퓨터윤리와사회문제",
+      "previousCode": "CS489",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.10005",
+      "name": "세상을 바꾸는 전자공학",
+      "previousCode": "EE105",
+      "department": "전기및전자공학부",
+      "category": "기초선택"
+    },
+    {
+      "code": "EE.20005",
+      "name": "전자공학을 위한 자료구조 및 알고리듬",
+      "previousCode": "EE205",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.20012",
+      "name": "전자 설계 실습",
+      "previousCode": "EE212",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30005",
+      "name": "전자설계 및 실험",
+      "previousCode": "EE305",
+      "department": "전기및전자공학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "EE.30012",
+      "name": "컴퓨터구조개론",
+      "previousCode": "EE312",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30024",
+      "name": "네트워크 프로그래밍",
+      "previousCode": "EE324",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30042",
+      "name": "무선공학",
+      "previousCode": "EE342",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30072",
+      "name": "디지털 전자회로",
+      "previousCode": "EE372",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40012",
+      "name": "빅데이터 분석 개론",
+      "previousCode": "EE412",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40014",
+      "name": "임베디드시스템",
+      "previousCode": "EE414",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40024",
+      "name": "최적화개론",
+      "previousCode": "EE424",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40052",
+      "name": "광공학 개론",
+      "previousCode": "EE452",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.49904",
+      "name": "전기 전자공학특강<녹색 성장과 지속 가능성을 위한 스마트 디지털 솔루션 개발>",
+      "previousCode": "EE488",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20037",
+      "name": "경영정보개론",
+      "previousCode": "MSB237",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30001",
+      "name": "계량경제학",
+      "previousCode": "MSB301",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30041",
+      "name": "경영과학론",
+      "previousCode": "MSB341",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30051",
+      "name": "기술창업론",
+      "previousCode": "MSB351",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "MSB.30054",
+      "name": "생산관리론",
+      "previousCode": "MSB354",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30060",
+      "name": "R&D프로젝트관리론",
+      "previousCode": "MSB360",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40002",
+      "name": "국제경제학",
+      "previousCode": "MSB402",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40011",
+      "name": "투자론",
+      "previousCode": "MSB411",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40015",
+      "name": "게임이론",
+      "previousCode": "MSB415",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40031",
+      "name": "관리회계",
+      "previousCode": "MSB431",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40036",
+      "name": "마케팅조사론",
+      "previousCode": "MSB436",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40056",
+      "name": "지식 비즈니스",
+      "previousCode": "MSB456",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.93001",
+      "name": "CEO 세미나",
+      "previousCode": "MSB491",
+      "department": "기술경영학부",
+      "category": "세미나"
+    },
+    {
+      "code": "MSB.94300",
+      "name": "프랙티컴 프로젝트",
+      "previousCode": "MSB493",
+      "department": "기술경영학부",
+      "category": "현장실습및연구"
+    },
+    {
+      "code": "ECN.30001",
+      "name": "계량경제학",
+      "previousCode": "ECN301",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ECN.30011",
+      "name": "중급 미시경제학",
+      "previousCode": "ECN311",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ECN.40002",
+      "name": "국제경제학",
+      "previousCode": "ECN402",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ECN.40015",
+      "name": "게임이론",
+      "previousCode": "ECN415",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.20000",
+      "name": "생화학실험",
+      "previousCode": "BS200",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.20002",
+      "name": "세포생물학",
+      "previousCode": "BS202",
+      "department": "생명과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BS.20008",
+      "name": "대사의 이해를 통한 신약개발",
+      "previousCode": "BS208",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.20032",
+      "name": "미생물학",
+      "previousCode": "BS232",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30010",
+      "name": "유전체분자생물학",
+      "previousCode": "BS310",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30018",
+      "name": "발생생물학",
+      "previousCode": "BS318",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30022",
+      "name": "세포 및 생명공학기술",
+      "previousCode": "BS322",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30026",
+      "name": "생명공학실험",
+      "previousCode": "BS326",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30046",
+      "name": "동물행동학",
+      "previousCode": "BS346",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40050",
+      "name": "신경생물학II",
+      "previousCode": "BS450",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40054",
+      "name": "구조생물학 개론",
+      "previousCode": "BS454",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40058",
+      "name": "합성 생물학",
+      "previousCode": "BS458",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.20001",
+      "name": "문화기술학 개론",
+      "previousCode": "CTP201",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "CTP.30003",
+      "name": "과학으로 알아보는 문화",
+      "previousCode": "CTP303",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.30021",
+      "name": "컴퓨터게임 기술 개론",
+      "previousCode": "CTP321",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40031",
+      "name": "컴퓨터 음악의 기초",
+      "previousCode": "CTP431",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.30016",
+      "name": "공공정책의 윤리학",
+      "previousCode": "STP316",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.40013",
+      "name": "위험사회와 재난연구<COVID-19>",
+      "previousCode": "STP413",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.91100",
+      "name": "개별연구(학사)",
+      "previousCode": "STP495",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "개별연구"
+    },
+    {
+      "code": "HSS.10090",
+      "name": "새내기 세미나 2<AI대학>",
+      "previousCode": "HSS189",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.10099",
+      "name": "신나는 대학생활",
+      "previousCode": "HSS091",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10138",
+      "name": "과학기술, 민주주의, 시장",
+      "previousCode": "HSS338",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.10187",
+      "name": "미술사의 이해",
+      "previousCode": "HSS187",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20007",
+      "name": "철학개론",
+      "previousCode": "HSS107",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20015",
+      "name": "근현대 미국사",
+      "previousCode": "HSS215",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20017",
+      "name": "헐리우드와 중국의 판타지 영화",
+      "previousCode": "HSS217",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20041",
+      "name": "정치와 정부 재정",
+      "previousCode": "HSS241",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20055",
+      "name": "젠더와 사회",
+      "previousCode": "HSS255",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20056",
+      "name": "중국의 사회와 문화",
+      "previousCode": "HSS256",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20058",
+      "name": "국제개발의 지리",
+      "previousCode": "HSS258",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20112",
+      "name": "과학기술과 철학",
+      "previousCode": "HSS101",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20114",
+      "name": "한글, 문자, 문명",
+      "previousCode": "HSS114",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20120",
+      "name": "한국영화의 이해",
+      "previousCode": "HSS120",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20127",
+      "name": "윤리학",
+      "previousCode": "HSS127",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20145",
+      "name": "중세이후의 서양문명",
+      "previousCode": "HSS145",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20146",
+      "name": "인간관계와 커뮤니케이션",
+      "previousCode": "HSS146",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20167",
+      "name": "한국문학의 이해",
+      "previousCode": "HSS167",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.20171",
+      "name": "영미문학의 이해",
+      "previousCode": "HSS171",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.30021",
+      "name": "한문으로 읽는 동양고전",
+      "previousCode": "HSS321",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.30022",
+      "name": "음악과 뇌",
+      "previousCode": "HSS322",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-융합)"
+    },
+    {
+      "code": "HSS.30028",
+      "name": "수학철학",
+      "previousCode": "HSS328",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.30045",
+      "name": "복지국가와 사회보장",
+      "previousCode": "HSS345",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30053",
+      "name": "창조적 활동과 법",
+      "previousCode": "HSS353",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30075",
+      "name": "한국현대미술의 이해",
+      "previousCode": "HSS375",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.40030",
+      "name": "운동학의 이해",
+      "previousCode": "HSS430",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.40036",
+      "name": "심리철학",
+      "previousCode": "HSS436",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "IP.40006",
+      "name": "지식재산의 이해",
+      "previousCode": "IP406",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "IP.40009",
+      "name": "지적재산권 실무",
+      "previousCode": "IP409",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.40010",
+      "name": "법, 기술, 혁신",
+      "previousCode": "IP410",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.40014",
+      "name": "세계무역질서 - WTO와 FTA",
+      "previousCode": "IP414",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.40015",
+      "name": "M&A와 기업구조 조정",
+      "previousCode": "IP415",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "ED.20000",
+      "name": "빛, 생명, 그리고 색채",
+      "previousCode": "ED200",
+      "department": "Freshman Design",
+      "category": "기초선택"
+    },
+    {
+      "code": "ENP.30020",
+      "name": "기술동향과 사업기회",
+      "previousCode": "ENP320",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "ENP.40050",
+      "name": "비지니스 모델링과 사업화",
+      "previousCode": "ENP450",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40021",
+      "name": "비선형 동역학",
+      "previousCode": "PH421",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40071",
+      "name": "금융수학과 확률모형",
+      "previousCode": "MAS471",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40078",
+      "name": "이산기하",
+      "previousCode": "MAS478",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40073",
+      "name": "미세전자공정",
+      "previousCode": "CBE473",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20040",
+      "name": "도시건축학개론",
+      "previousCode": "CE240",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30015",
+      "name": "지속가능 건설재료",
+      "previousCode": "CE315",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40025",
+      "name": "바이오소재개론",
+      "previousCode": "MS425",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.49900",
+      "name": "바이오및뇌공학 특론<인공지능 뇌 모델>",
+      "previousCode": "BiS400",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30042",
+      "name": "실험설계와 분석",
+      "previousCode": "IE342",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30061",
+      "name": "인간컴퓨터 상호작용설계",
+      "previousCode": "IE361",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30063",
+      "name": "모델링 및 시뮬레이션 개론",
+      "previousCode": "IE363",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.30071",
+      "name": "서비스시스템 엔지니어링",
+      "previousCode": "IE371",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40013",
+      "name": "엔진공학",
+      "previousCode": "ME413",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40087",
+      "name": "세포역학개론",
+      "previousCode": "ME487",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.37000",
+      "name": "수치해석",
+      "previousCode": "AE370",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.41000",
+      "name": "연소공학",
+      "previousCode": "AE410",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.49903",
+      "name": "항공우주공학 특강II<헬리콥터 시뮬레이터를 통한 회전익  조종과 비행의 이해 >",
+      "previousCode": "AE493",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30704",
+      "name": "인간-컴퓨터 상호작용 개론",
+      "previousCode": "CS374",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40025",
+      "name": "무선 통신망",
+      "previousCode": "EE425",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.49901",
+      "name": "전자공학특강 I<EE안의 내 삶과 진로 II>",
+      "previousCode": "EE485",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40016",
+      "name": "미래하이테크 제품개발론",
+      "previousCode": "MSB416",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40021",
+      "name": "첨단기술 인적자원관리",
+      "previousCode": "MSB421",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40051",
+      "name": "벤처창업기획과 실제",
+      "previousCode": "MSB451",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40053",
+      "name": "사회문제 해결을 위한 디지털 제작",
+      "previousCode": "MSB453",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30067",
+      "name": "생체분자 화학",
+      "previousCode": "BS367",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.49906",
+      "name": "생명과학특강 VI<RNA 기초와 응용>",
+      "previousCode": "BS486",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40004",
+      "name": "창의적 과제",
+      "previousCode": "CTP404",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40042",
+      "name": "시각정보 처리 응용",
+      "previousCode": "CTP442",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20019",
+      "name": "지식과 권력",
+      "previousCode": "STP219",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.30010",
+      "name": "정책설계 실습",
+      "previousCode": "STP310",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "STP.49983",
+      "name": "과학기술정책 사례연구<기후위기 대응을 위한 스마트 에너지/환경 기술, 정책 그리고 금융>",
+      "previousCode": "STP483",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10126",
+      "name": "현대 영문학",
+      "previousCode": "HSS326",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20006",
+      "name": "분석철학",
+      "previousCode": "HSS206",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20052",
+      "name": "도시·지역 개발의 이해",
+      "previousCode": "HSS252",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20069",
+      "name": "동아시아 애니메이션",
+      "previousCode": "HSS269",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20144",
+      "name": "서양문명의 기원",
+      "previousCode": "HSS144",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30020",
+      "name": "건축사",
+      "previousCode": "HSS320",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "ENP.40070",
+      "name": "벤처금융 실제",
+      "previousCode": "ENP470",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30064",
+      "name": "행렬계산과 응용",
+      "previousCode": "MAS364",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40011",
+      "name": "대수기하학개론",
+      "previousCode": "MAS411",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40064",
+      "name": "수리역학",
+      "previousCode": "MAS464",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30011",
+      "name": "소프트웨어 프로토타이핑",
+      "previousCode": "ID311",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.49900",
+      "name": "디자인 특강<Next Generation Wearables>",
+      "previousCode": "ID410",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.49901",
+      "name": "디자인특강 II<Current and Future Practices in Design and Design Research >",
+      "previousCode": "ID420",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.49901",
+      "name": "원자력 및 양자공학특강II<플라즈마 물리개론>",
+      "previousCode": "NQE489",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40074",
+      "name": "생화공기기분석",
+      "previousCode": "CBE474",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20008",
+      "name": "건설 IT 개론",
+      "previousCode": "CE208",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20091",
+      "name": "지리공간 분석 개론",
+      "previousCode": "CE291",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30032",
+      "name": "기초공학",
+      "previousCode": "CE332",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30073",
+      "name": "수리수문학",
+      "previousCode": "CE373",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40021",
+      "name": "에너지 지반공학 및 지질학",
+      "previousCode": "CE421",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30040",
+      "name": "고분자소재",
+      "previousCode": "MS340",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40014",
+      "name": "소재분석",
+      "previousCode": "MS414",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.37002",
+      "name": "Dynamic Motion and Response",
+      "previousCode": "BiS372",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.43008",
+      "name": "바이오정보학",
+      "previousCode": "BiS438",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.45006",
+      "name": "Methods for Neuroimaging",
+      "previousCode": "BiS456",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40014",
+      "name": "인지과학과 시스템",
+      "previousCode": "IE414",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40014",
+      "name": "초전도와열공학",
+      "previousCode": "ME414",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40040",
+      "name": "FEM응용설계",
+      "previousCode": "ME440",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40061",
+      "name": "연료전지의 이해",
+      "previousCode": "ME461",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.20008",
+      "name": "항공우주공학 실험I",
+      "previousCode": "AE208",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.40202",
+      "name": "계산이론",
+      "previousCode": "CS422",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40504",
+      "name": "인공 지능 기반 소프트웨어 공학",
+      "previousCode": "CS454",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40700",
+      "name": "인공지능개론",
+      "previousCode": "CS470",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40704",
+      "name": "텍스트마이닝",
+      "previousCode": "CS474",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40706",
+      "name": "바이오의료응용 집단지성",
+      "previousCode": "CS476",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.20001",
+      "name": "통계분석론",
+      "previousCode": "MSB201",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30016",
+      "name": "후성유전학 개론",
+      "previousCode": "BS316",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30042",
+      "name": "효소학",
+      "previousCode": "BS342",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40033",
+      "name": "분자생물학특론",
+      "previousCode": "BS433",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40069",
+      "name": "과학적 의사소통",
+      "previousCode": "BS469",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.49905",
+      "name": "생명과학특강 V<생물학자를 위한 유기화학>",
+      "previousCode": "BS485",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.30072",
+      "name": "미디어와 문화예술",
+      "previousCode": "CTP372",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40072",
+      "name": "소셜미디어와 문화",
+      "previousCode": "CTP472",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10005",
+      "name": "논리학",
+      "previousCode": "HSS105",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20032",
+      "name": "과학기술사회학",
+      "previousCode": "HSS232",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20072",
+      "name": "영미 드라마와 영화",
+      "previousCode": "HSS272",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20147",
+      "name": "사회언어학의 이해",
+      "previousCode": "HSS147",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "ENP.40000",
+      "name": "기업가정신I",
+      "previousCode": "ENP400",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공필수"
+    },
+    {
+      "code": "CH.30031",
+      "name": "무기화학I",
+      "previousCode": "CH344",
+      "department": "화학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ID.40016",
+      "name": "포트폴리오 및 전시디자인",
+      "previousCode": "ID416",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.40034",
+      "name": "원자력 발전시스템 제어",
+      "previousCode": "NQE434",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40035",
+      "name": "지반공학설계 I",
+      "previousCode": "CE435",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.20060",
+      "name": "데이터 구조 및 분석",
+      "previousCode": "IE260",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.30043",
+      "name": "통계적 기계학습",
+      "previousCode": "IE343",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40035",
+      "name": "통신서비스 및 정책",
+      "previousCode": "IE435",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30020",
+      "name": "응용유체역학",
+      "previousCode": "ME320",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40021",
+      "name": "마이크로유체역학",
+      "previousCode": "ME421",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.30025",
+      "name": "세포공학",
+      "previousCode": "BS325",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40031",
+      "name": "바이러스학",
+      "previousCode": "BS431",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10053",
+      "name": "발레핏",
+      "previousCode": "HSS053",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10054",
+      "name": "고급수영",
+      "previousCode": "HSS054",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.20096",
+      "name": "운동과 다이어트",
+      "previousCode": "HSS296",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20115",
+      "name": "한국 근대의 재발견",
+      "previousCode": "HSS115",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20134",
+      "name": "인지과학입문",
+      "previousCode": "HSS134",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.29900",
+      "name": "ICL 특강",
+      "previousCode": "HSS200",
+      "department": "인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.30039",
+      "name": "인터넷 커뮤니케이션",
+      "previousCode": "HSS339",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.30040",
+      "name": "한국정치의 이해",
+      "previousCode": "HSS340",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.91100",
+      "name": "개별연구",
+      "previousCode": "HSS495",
+      "department": "디지털인문사회과학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "IP.40011",
+      "name": "IP관련 법률분쟁과 그 해결",
+      "previousCode": "IP411",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40013",
+      "name": "전산물리학개론",
+      "previousCode": "PH413",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.30070",
+      "name": "정보수학",
+      "previousCode": "MAS370",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.30032",
+      "name": "무기화학II",
+      "previousCode": "CH345",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.49980",
+      "name": "현대화학특강I<화학자를 위한 기초 선형대수>",
+      "previousCode": "CH485",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "COE.20002",
+      "name": "인공지능 입문<통계적 의사 결정 방법론 및 응용>",
+      "previousCode": "CoE202",
+      "department": "공과대학",
+      "category": "기초선택"
+    },
+    {
+      "code": "COE.20007",
+      "name": "창업입문",
+      "previousCode": "CoE207",
+      "department": "공과대학",
+      "category": "기초선택"
+    },
+    {
+      "code": "ID.30014",
+      "name": "영상 디자인",
+      "previousCode": "ID314",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30082",
+      "name": "원자력공학도를 위한 공학물리",
+      "previousCode": "NQE382",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30003",
+      "name": "기계공학실험",
+      "previousCode": "ME303",
+      "department": "기계공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.40011",
+      "name": "에너지 시스템 최적설계",
+      "previousCode": "ME411",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40030",
+      "name": "기계공학에서의 신뢰성공학",
+      "previousCode": "ME430",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.49903",
+      "name": "기계공학특강I<My ME II(기계공학 진로설계)>",
+      "previousCode": "ME493",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.30007",
+      "name": "항공우주공학 실험II",
+      "previousCode": "AE307",
+      "department": "항공우주공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CS.30706",
+      "name": "기계학습",
+      "previousCode": "CS376",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40703",
+      "name": "소셜 컴퓨팅을 위한  멀티 에이전트 공학",
+      "previousCode": "CS473",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40804",
+      "name": "컴퓨터 비전 개론",
+      "previousCode": "CS484",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30070",
+      "name": "기술사업성 분석",
+      "previousCode": "MSB370",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40003",
+      "name": "혁신사례",
+      "previousCode": "MSB403",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40041",
+      "name": "특허법과 경영",
+      "previousCode": "MSB441",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40043",
+      "name": "문화기술을 위한 인간과 컴퓨터 상호작용",
+      "previousCode": "CTP443",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20043",
+      "name": "인간, 기계, 사회",
+      "previousCode": "STP243",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10137",
+      "name": "북한의 이해",
+      "previousCode": "HSS437",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20008",
+      "name": "한국사회경제사",
+      "previousCode": "HSS208",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20095",
+      "name": "현대 사회 이론",
+      "previousCode": "HSS295",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.20139",
+      "name": "종교학의 이해",
+      "previousCode": "HSS139",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.30071",
+      "name": "20세기 아시아 건축",
+      "previousCode": "HSS371",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.39906",
+      "name": "법학특강<수리법학입문>",
+      "previousCode": "HSS311",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39907",
+      "name": "사회학특강<인구사회학>",
+      "previousCode": "HSS312",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39917",
+      "name": "심리학 특강<인공지능 시대의 심리학>",
+      "previousCode": "HSS333",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "ENP.49900",
+      "name": "기업가정신 특수논제<기업실패 사례와 실패원인 분석>",
+      "previousCode": "ENP480",
+      "department": "기업가정신 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.10071",
+      "name": "실험 중심의 체감형 일반물리학 1",
+      "previousCode": "PH171",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "CH.40071",
+      "name": "화학 원어논문 작성 및 발표",
+      "previousCode": "CH450",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.49902",
+      "name": "생명화학공학특강 III<My CBE>",
+      "previousCode": "CBE492",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30060",
+      "name": "소재의 기계적 물성 및 역학",
+      "previousCode": "MS360",
+      "department": "신소재공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "ME.20007",
+      "name": "응용전자공학",
+      "previousCode": "ME207",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40022",
+      "name": "환경과 유체",
+      "previousCode": "ME422",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.49902",
+      "name": "기계공학실습특강<기계공학 문제 해결을 위한 프로그래밍>",
+      "previousCode": "ME492",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.49905",
+      "name": "기계공학실습특강 I<신호 및 영상처리를 위한 프로그래밍>",
+      "previousCode": "ME489",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.49904",
+      "name": "항공우주공학 특강III<MY AEI>",
+      "previousCode": "AE494",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40203",
+      "name": "확률적 프로그래밍",
+      "previousCode": "CS423",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30031",
+      "name": "기계학습개론",
+      "previousCode": "EE331",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30052",
+      "name": "광공학개론",
+      "previousCode": "EE352",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40015",
+      "name": "유전체학",
+      "previousCode": "BS415",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40017",
+      "name": "환경진화생물학",
+      "previousCode": "BS417",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.30011",
+      "name": "인간의 시각 인지",
+      "previousCode": "CTP311",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40045",
+      "name": "증강현실",
+      "previousCode": "CTP445",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10038",
+      "name": "체육자격증",
+      "previousCode": "HSS038",
+      "department": "인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.39905",
+      "name": "경제학특강<경기변동과 경제성장>",
+      "previousCode": "HSS310",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39908",
+      "name": "정치학특강<한국정치>",
+      "previousCode": "HSS313",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39909",
+      "name": "언론정보학특강<커뮤니케이션 연구의 이해>",
+      "previousCode": "HSS314",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.39910",
+      "name": "인류학특강<현대사회와 인권>",
+      "previousCode": "HSS315",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "TS.20001",
+      "name": "커리어케어 설계",
+      "previousCode": "TS201",
+      "department": "융합기초학부 설립추진단",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.20030",
+      "name": "미식화학",
+      "previousCode": "TS230",
+      "department": "융합기초학부 설립추진단",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.30040",
+      "name": "인체해부·생리학 기초",
+      "previousCode": "TS340",
+      "department": "융합기초학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.30070",
+      "name": "경영전략과 기술혁신",
+      "previousCode": "TS370",
+      "department": "융합기초학부 설립추진단",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.10072",
+      "name": "실험 중심의 체감형 일반물리학 2",
+      "previousCode": "PH172",
+      "department": "물리학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "PH.40081",
+      "name": "천체물리학",
+      "previousCode": "PH481",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30012",
+      "name": "디자인 인간요소",
+      "previousCode": "ID312",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30042",
+      "name": "핵연료주기",
+      "previousCode": "NQE342",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40013",
+      "name": "프리스트레스트 콘크리트",
+      "previousCode": "CE413",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.20021",
+      "name": "생산관리I",
+      "previousCode": "IE221",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.20032",
+      "name": "OR: 추계적 모델",
+      "previousCode": "IE232",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.20042",
+      "name": "공학통계 II",
+      "previousCode": "IE242",
+      "department": "산업및시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "IE.40016",
+      "name": "인간공학기법과 방법론",
+      "previousCode": "IE416",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40026",
+      "name": "공급체인관리",
+      "previousCode": "IE426",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40031",
+      "name": "최적화모형",
+      "previousCode": "IE431",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30061",
+      "name": "시스템 모델링 및 제어",
+      "previousCode": "ME361",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.10001",
+      "name": "모든 것의 경영",
+      "previousCode": "MSB101",
+      "department": "기술경영학부",
+      "category": "기초선택"
+    },
+    {
+      "code": "MSB.40008",
+      "name": "기술경제학",
+      "previousCode": "MSB408",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40042",
+      "name": "줄기세포학",
+      "previousCode": "BS442",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.49905",
+      "name": "디지털헤리티지 특강<디지털 재현을 위한 수치 해법>",
+      "previousCode": "CTP405",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.40011",
+      "name": "과학기술정책 연구방법론 < Public Management>",
+      "previousCode": "STP411",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10051",
+      "name": "한국어3(학부)",
+      "previousCode": "HSS151",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10152",
+      "name": "한국어4(학부)",
+      "previousCode": "HSS152",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20049",
+      "name": "음식 인류학",
+      "previousCode": "HSS249",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20117",
+      "name": "스타트업 101",
+      "previousCode": "HSS117",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.20119",
+      "name": "독일어권 문화 이해",
+      "previousCode": "HSS119",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.39912",
+      "name": "세계문학 특강<프랑스 문학과의 색다른 만남>",
+      "previousCode": "HSS317",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.49900",
+      "name": "체육학 특강<생활과 운동처방>",
+      "previousCode": "HSS401",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "TS.30043",
+      "name": "생체신호와 라이프로그 기반 헬스케어 창의 프로젝트",
+      "previousCode": "TS343",
+      "department": "융합기초학부 설립추진단",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40037",
+      "name": "데이터 기반 의사결정 및 제어 방법론",
+      "previousCode": "IE437",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.20001",
+      "name": "기초항공프로젝트",
+      "previousCode": "AE201",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30702",
+      "name": "파이썬을 통한 자연언어처리",
+      "previousCode": "CS372",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.91101",
+      "name": "개별연구",
+      "previousCode": "EE497",
+      "department": "전기및전자공학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "BS.10022",
+      "name": "생명의 다양성",
+      "previousCode": "BS122",
+      "department": "생명과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "BS.30007",
+      "name": "생물리화학",
+      "previousCode": "BS307",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.20074",
+      "name": "영미 과학소설",
+      "previousCode": "HSS274",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "TS.20051",
+      "name": "데이터과학입문",
+      "previousCode": "TS251",
+      "department": "융합인재학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.20090",
+      "name": "예술적 감성학습",
+      "previousCode": "TS290",
+      "department": "융합기초학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.40070",
+      "name": "기업경영에 필요한 법적 사고",
+      "previousCode": "TS470",
+      "department": "융합기초학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.91100",
+      "name": "개별연구",
+      "previousCode": "TS495",
+      "department": "융합인재학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "CH.40015",
+      "name": "인공지능 화학",
+      "previousCode": "CH453",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40051",
+      "name": "전기화학분석",
+      "previousCode": "CH464",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.20018",
+      "name": "사진기법",
+      "previousCode": "ID218",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40063",
+      "name": "생물시스템의 공학적 원리",
+      "previousCode": "CBE463",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40035",
+      "name": "신소재공학을 위한 응용 수학",
+      "previousCode": "MS435",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.30045",
+      "name": "혁신경영을 위한 창의성의 이해",
+      "previousCode": "MSB345",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.39911",
+      "name": "과학기술정책 특강<조직과 정책>",
+      "previousCode": "STP311",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10172",
+      "name": "시각, 뇌, 예술",
+      "previousCode": "HSS370",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "HSS.20156",
+      "name": "법학개론",
+      "previousCode": "HSS156",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39913",
+      "name": "환경학특강<기후변화정책>",
+      "previousCode": "HSS318",
+      "department": "인문사회과학부",
+      "category": "인문사회선택"
+    },
+    {
+      "code": "KEI.20020",
+      "name": "시제품 제작 입문",
+      "previousCode": "KEI220",
+      "department": "K-School",
+      "category": "전공선택"
+    },
+    {
+      "code": "KEI.30030",
+      "name": "비즈니스 개론",
+      "previousCode": "KEI330",
+      "department": "K-School",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40075",
+      "name": "양자 정보 I",
+      "previousCode": "PH475",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.49901",
+      "name": "최신물리학 연구주제 특강 I<My Physics>",
+      "previousCode": "PH487",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40012",
+      "name": "가환대수학 입문",
+      "previousCode": "MAS412",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42009",
+      "name": "뇌기반 기계지능",
+      "previousCode": "BiS429",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.40038",
+      "name": "공학자를 위한 응용해석과 확률",
+      "previousCode": "IE438",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40033",
+      "name": "박막 역학의 이해와 응용",
+      "previousCode": "ME433",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40059",
+      "name": "시각 지능 개론",
+      "previousCode": "ME459",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.40009",
+      "name": "항공우주응용수학",
+      "previousCode": "AE409",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40705",
+      "name": "자연언어처리를 위한 기계학습",
+      "previousCode": "CS475",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40077",
+      "name": "데이터베이스 및 빅데이터 시스템",
+      "previousCode": "EE477",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40079",
+      "name": "과학계산 및 데이터",
+      "previousCode": "EE479",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40080",
+      "name": "양자 정보 및 컴퓨팅 기초",
+      "previousCode": "EE480",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSB.40052",
+      "name": "비즈니스모델",
+      "previousCode": "MSB452",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSE.91100",
+      "name": "개별연구",
+      "previousCode": "MSE495",
+      "department": "의과학대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "STP.40012",
+      "name": "과학기술과 미래사회",
+      "previousCode": "STP412",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10039",
+      "name": "건강한 캠퍼스 생활",
+      "previousCode": "HSS039",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.10042",
+      "name": "문명과 사상",
+      "previousCode": "HSS142",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.40083",
+      "name": "과학기술정책 사례연구",
+      "previousCode": "HSS483",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "TS.20011",
+      "name": "지성과 문명 강독:인간",
+      "previousCode": "TS211",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.20021",
+      "name": "기술을 통한 사회적 혁신실험 (I) <디자인>",
+      "previousCode": "TS221",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "PH.40076",
+      "name": "양자 정보 II",
+      "previousCode": "PH476",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40067",
+      "name": "수리생물학개론",
+      "previousCode": "MAS467",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40072",
+      "name": "계산적 금융수학",
+      "previousCode": "MAS472",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.40073",
+      "name": "수학과 인공지능 개론",
+      "previousCode": "MAS473",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "COE.49901",
+      "name": "스마트 융합특강<인간-기계 협업을 위한 스마트 팩토리>",
+      "previousCode": "CoE491",
+      "department": "공과대학",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30063",
+      "name": "대사공학 및 합성생물학 입문",
+      "previousCode": "CBE363",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40075",
+      "name": "자원순환사회를 위한 폐기물관리",
+      "previousCode": "CE475",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42005",
+      "name": "생명공학실험",
+      "previousCode": "BiS425",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30013",
+      "name": "응용열역학",
+      "previousCode": "ME313",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40301",
+      "name": "동시성 프로그래밍",
+      "previousCode": "CS431",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.30009",
+      "name": "전기공학을 위한 고급 프로그래밍 기술",
+      "previousCode": "EE309",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40064",
+      "name": "그린에너지 전자공학",
+      "previousCode": "EE464",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40078",
+      "name": "융합적 로봇공학 개론",
+      "previousCode": "EE478",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.30099",
+      "name": "Creative English Writing",
+      "previousCode": "HSS399",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.39914",
+      "name": "인문학 특강<한국 대중문화와 한류>",
+      "previousCode": "HSS319",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "KEI.40030",
+      "name": "니즈탐색 실제",
+      "previousCode": "KEI430",
+      "department": "K-School",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.20012",
+      "name": "지성과 문명 강독:사회",
+      "previousCode": "TS212",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.20022",
+      "name": "기술을 통한 사회적 혁신 실험 (II) <시제품개발>",
+      "previousCode": "TS222",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.30050",
+      "name": "인공지능 응용 문제정의",
+      "previousCode": "TS350",
+      "department": "융합인재학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.40050",
+      "name": "인간 감성 분석",
+      "previousCode": "TS450",
+      "department": "융합인재학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "MAS.10010",
+      "name": "데이터과학을 위한 선형대수학",
+      "previousCode": "MAS110",
+      "department": "수리과학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "CBE.20007",
+      "name": "생명화학공학안의 진로설계",
+      "previousCode": "CBE207",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20012",
+      "name": "환경과 지속가능성 개론",
+      "previousCode": "CE212",
+      "department": "건설및환경공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CE.20052",
+      "name": "건설환경공학 데이터사이언스 개론",
+      "previousCode": "CE252",
+      "department": "건설및환경공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CE.30045",
+      "name": "도시 및 광역계획론",
+      "previousCode": "CE345",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.45003",
+      "name": "생체 계측기기 설계",
+      "previousCode": "BiS453",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.49991",
+      "name": "산업공학특강 I<You&IE>",
+      "previousCode": "IE482",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40054",
+      "name": "동역학시스템 프로그래밍",
+      "previousCode": "ME454",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40058",
+      "name": "신호 및 영상처리를 위한 프로그래밍",
+      "previousCode": "ME458",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.91000",
+      "name": "졸업연구",
+      "previousCode": "ME490",
+      "department": "기계공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CS.30408",
+      "name": "정보보호개론",
+      "previousCode": "CS348",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40065",
+      "name": "이종집적 반도체소자",
+      "previousCode": "EE465",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40067",
+      "name": "센서전자공학",
+      "previousCode": "EE467",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40014",
+      "name": "생태학",
+      "previousCode": "BS414",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSE.10001",
+      "name": "인체와 질병",
+      "previousCode": "MSE101",
+      "department": "의과학대학원",
+      "category": "기초선택"
+    },
+    {
+      "code": "STP.10010",
+      "name": "엔지니어의 삶",
+      "previousCode": "STP110",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "기초선택"
+    },
+    {
+      "code": "GT.91100",
+      "name": "개별연구",
+      "previousCode": "GT495",
+      "department": "조천식모빌리티대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "HSS.19900",
+      "name": "영어특강<전문적인 의사소통>",
+      "previousCode": "HSS195",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.20010",
+      "name": "언어,마음,뇌",
+      "previousCode": "HSS210",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20013",
+      "name": "언어와 문화",
+      "previousCode": "HSS213",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20018",
+      "name": "서양 고전의 이해",
+      "previousCode": "HSS218",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20038",
+      "name": "커뮤니케이션 연구의 이해",
+      "previousCode": "HSS238",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.30029",
+      "name": "기후변화대응",
+      "previousCode": "HSS329",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.30094",
+      "name": "미디어영어",
+      "previousCode": "HSS394",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "TS.30023",
+      "name": "기술을 통한 사회적 혁신실험 (III) <디자인>",
+      "previousCode": "TS323",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.30025",
+      "name": "지성과 문명 강독:우주",
+      "previousCode": "TS325",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.40001",
+      "name": "통계적 데이터 사이언스 응용",
+      "previousCode": "TS401",
+      "department": "융합인재학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.20042",
+      "name": "체감형 현대물리",
+      "previousCode": "PH242",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "PH.40065",
+      "name": "물리학에서의 대칭성과 위상학",
+      "previousCode": "PH465",
+      "department": "물리학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30016",
+      "name": "인터랙티브 소프트웨어 디자인",
+      "previousCode": "ID316",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20050",
+      "name": "스마트시티와 디지털 인프라스트럭쳐 개론",
+      "previousCode": "CE250",
+      "department": "건설및환경공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CE.20053",
+      "name": "사회기반시설물을 위한 센싱기술 개론",
+      "previousCode": "CE253",
+      "department": "건설및환경공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CE.20054",
+      "name": "환경과학 및 공학개론",
+      "previousCode": "CE254",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30003",
+      "name": "구조동역학 및 지진공학 개론",
+      "previousCode": "CE303",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30040",
+      "name": "건설 IT 및 로보틱스",
+      "previousCode": "CE340",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40037",
+      "name": "지반개량공법",
+      "previousCode": "CE437",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.49904",
+      "name": "건설환경 단기강좌 I<건설환경인의 커리어 설계 세미나>",
+      "previousCode": "CE482",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42006",
+      "name": "신경공학원리",
+      "previousCode": "BiS426",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40055",
+      "name": "자율모바일시스템 프로그래밍",
+      "previousCode": "ME455",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40508",
+      "name": "소프트웨어 소스 코드 기반 동적 분석",
+      "previousCode": "CS458",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40053",
+      "name": "광전자소자의 이해",
+      "previousCode": "EE453",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "ECN.40003",
+      "name": "금융시장론",
+      "previousCode": "ECN403",
+      "department": "경제학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.49906",
+      "name": "예술론 특강<창의적 AI: 창작과 실습>",
+      "previousCode": "CTP406",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.91100",
+      "name": "개별연구",
+      "previousCode": "CTP495",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "개별연구"
+    },
+    {
+      "code": "HSS.20024",
+      "name": "아동언어습득",
+      "previousCode": "HSS224",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20029",
+      "name": "인간과 환경-지속가능한 사회생태 시스템",
+      "previousCode": "HSS229",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.40007",
+      "name": "계산사회과학의 이해",
+      "previousCode": "HSS407",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-융합)"
+    },
+    {
+      "code": "HSS.40035",
+      "name": "시각, 뇌, 예술",
+      "previousCode": "HSS435",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-융합)"
+    },
+    {
+      "code": "MO.91100",
+      "name": "개별연구",
+      "previousCode": "MO495",
+      "department": "조천식모빌리티대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "SS.20001",
+      "name": "반도체 시스템 개론",
+      "previousCode": "SS201",
+      "department": "반도체시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "SS.49900",
+      "name": "반도체공학특강<MySemi 내 삶과 진로>",
+      "previousCode": "SS485",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "SS.91100",
+      "name": "개별연구",
+      "previousCode": "SS495",
+      "department": "반도체시스템공학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "TS.30024",
+      "name": "기술을 통한 사회적 혁신실험 (IV)  <시제품개발>",
+      "previousCode": "TS324",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.30026",
+      "name": "지성과 문명 강독: 생명",
+      "previousCode": "TS326",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "MS.40036",
+      "name": "신소재응용을 위한 전자기학",
+      "previousCode": "MS436",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40061",
+      "name": "고급 재료 양자역학 및 인공지능",
+      "previousCode": "MS461",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.43007",
+      "name": "바이오데이터 공학",
+      "previousCode": "BiS437",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40005",
+      "name": "디자인 사고력과 기업가 정신",
+      "previousCode": "ME405",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30601",
+      "name": "데이터 사이언스 개론",
+      "previousCode": "CS361",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40407",
+      "name": "웹 보안 공격 실습",
+      "previousCode": "CS447",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40701",
+      "name": "그래프 기계학습 및 마이닝",
+      "previousCode": "CS471",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40801",
+      "name": "데이터 시각화",
+      "previousCode": "CS481",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.49901",
+      "name": "전산학특강 I< 모두를 위한 전산학>",
+      "previousCode": "CS493",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.20014",
+      "name": "기계학습 기초와 실습",
+      "previousCode": "EE214",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40026",
+      "name": "인공지능 반도체 시스템",
+      "previousCode": "EE426",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40069",
+      "name": "뇌, 기계, 사회",
+      "previousCode": "EE469",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20000",
+      "name": "경영학개론",
+      "previousCode": "BTM200",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "BTM.20010",
+      "name": "미시경제학",
+      "previousCode": "BTM210",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20011",
+      "name": "거시경제학",
+      "previousCode": "BTM211",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20030",
+      "name": "회계원리",
+      "previousCode": "BTM230",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20035",
+      "name": "재무관리",
+      "previousCode": "BTM235",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20036",
+      "name": "마케팅원론",
+      "previousCode": "BTM236",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20038",
+      "name": "조직행동론",
+      "previousCode": "BTM238",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.30036",
+      "name": "기술마케팅",
+      "previousCode": "BTM336",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.30038",
+      "name": "소비자행동론",
+      "previousCode": "BTM338",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40008",
+      "name": "기술과 혁신의 경제학",
+      "previousCode": "BTM408",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40015",
+      "name": "게임이론",
+      "previousCode": "BTM415",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40016",
+      "name": "미래하이테크 제품개발론",
+      "previousCode": "BTM416",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40017",
+      "name": "금융시장론",
+      "previousCode": "BTM417",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40021",
+      "name": "첨단기술 인적자원관리",
+      "previousCode": "BTM421",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40050",
+      "name": "기업가정신과 벤처",
+      "previousCode": "BTM450",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40051",
+      "name": "벤처창업기획과 실제",
+      "previousCode": "BTM451",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40053",
+      "name": "사회문제 해결을 위한 디지털 제작",
+      "previousCode": "BTM453",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40055",
+      "name": "서비스 공학",
+      "previousCode": "BTM455",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.49900",
+      "name": "기술경영 특수논제 I<기후에너지기술의 경영경제>",
+      "previousCode": "BTM481",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.91000",
+      "name": "졸업연구",
+      "previousCode": "BTM490",
+      "department": "기술경영학부",
+      "category": "졸업연구"
+    },
+    {
+      "code": "BTM.91100",
+      "name": "개별연구",
+      "previousCode": "BTM495",
+      "department": "기술경영학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "BTM.93000",
+      "name": "S&T Biz 콜로키움",
+      "previousCode": "BTM496",
+      "department": "기술경영학부",
+      "category": "세미나"
+    },
+    {
+      "code": "BTM.94300",
+      "name": "프랙티컴 프로젝트",
+      "previousCode": "BTM493",
+      "department": "기술경영학부",
+      "category": "현장실습및연구"
+    },
+    {
+      "code": "CTP.40002",
+      "name": "음성언어와 컴퓨터",
+      "previousCode": "CTP402",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "KEI.49900",
+      "name": "창업학부특수논제<기업 실패 사례와 실패 요인 분석>",
+      "previousCode": "KEI481",
+      "department": "K-School",
+      "category": "전공선택"
+    },
+    {
+      "code": "AI.91100",
+      "name": "개별연구",
+      "previousCode": "AI495",
+      "department": "김재철AI대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "BCS.20001",
+      "name": "신경세포생물학",
+      "previousCode": "BCS201",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30002",
+      "name": "행동유전학",
+      "previousCode": "BCS302",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.91000",
+      "name": "졸업연구",
+      "previousCode": "BCS490",
+      "department": "뇌인지과학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "BCS.91100",
+      "name": "개별연구",
+      "previousCode": "BCS495",
+      "department": "뇌인지과학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "BCS.93000",
+      "name": "세미나(학사): 학과 콜로퀴움",
+      "previousCode": "BCS496",
+      "department": "뇌인지과학과",
+      "category": "세미나"
+    },
+    {
+      "code": "HSS.20122",
+      "name": "한국과학기술사",
+      "previousCode": "HSS102",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.30027",
+      "name": "환경거버넌스",
+      "previousCode": "HSS327",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.39911",
+      "name": "외국인을 위한 한국학 특강<한국 사회와 젠더>",
+      "previousCode": "HSS316",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.40002",
+      "name": "음성언어와 컴퓨터",
+      "previousCode": "HSS402",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-융합)"
+    },
+    {
+      "code": "HSS.40010",
+      "name": "건강한 캠퍼스 생활",
+      "previousCode": "HSS410",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40011",
+      "name": "골프",
+      "previousCode": "HSS411",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40013",
+      "name": "농구",
+      "previousCode": "HSS413",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40016",
+      "name": "발레핏",
+      "previousCode": "HSS416",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40017",
+      "name": "배드민턴",
+      "previousCode": "HSS417",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40018",
+      "name": "수영",
+      "previousCode": "HSS418",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40019",
+      "name": "고급수영",
+      "previousCode": "HSS419",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40021",
+      "name": "체력육성",
+      "previousCode": "HSS421",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40022",
+      "name": "축구와 풋살",
+      "previousCode": "HSS422",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40024",
+      "name": "코어운동",
+      "previousCode": "HSS424",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40025",
+      "name": "테니스",
+      "previousCode": "HSS425",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.49902",
+      "name": "스포츠특강<피클볼>",
+      "previousCode": "HSS420",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "SS.30001",
+      "name": "반도체 전기 기초 실험",
+      "previousCode": "SS301",
+      "department": "반도체시스템공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "SS.40022",
+      "name": "인공지능 반도체 시스템",
+      "previousCode": "SS422",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "SS.93000",
+      "name": "반도체 콜로키움",
+      "previousCode": "SS496",
+      "department": "반도체시스템공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "TS.40021",
+      "name": "기술을 통한 사회적 혁신 실험(V) <디자인>",
+      "previousCode": "TS421",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.40024",
+      "name": "지성과 문명 강독: 예술",
+      "previousCode": "TS424",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.91000",
+      "name": "졸업연구",
+      "previousCode": "TS490",
+      "department": "융합인재학부",
+      "category": "졸업연구"
+    },
+    {
+      "code": "TS.91101",
+      "name": "융합연구프로그램",
+      "previousCode": "TS494",
+      "department": "융합인재학부",
+      "category": "개별연구"
+    },
+    {
+      "code": "EB.91100",
+      "name": "개별연구(학사)",
+      "previousCode": "EB495",
+      "department": "공학생물학대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "ID.40012",
+      "name": "인터랙티브 스페이스",
+      "previousCode": "ID412",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40064",
+      "name": "생명공학을 위한 빅데이터 분석 및 기계학습",
+      "previousCode": "CBE464",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.30033",
+      "name": "무기 소재화학",
+      "previousCode": "MS333",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40062",
+      "name": "고급 재료 양자역학  응용",
+      "previousCode": "MS462",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.42008",
+      "name": "임상신경과학개론",
+      "previousCode": "BiS428",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40050",
+      "name": "파동에너지의 기초와 응용",
+      "previousCode": "ME450",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30701",
+      "name": "딥러닝 개론",
+      "previousCode": "CS371",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40101",
+      "name": "인공지능을 위한 시스템",
+      "previousCode": "CS411",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40709",
+      "name": "3차원 데이터를 위한 기계 학습",
+      "previousCode": "CS479",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40805",
+      "name": "컴퓨터비전을 위한 기계학습",
+      "previousCode": "CS485",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.93000",
+      "name": "세미나<생성 AI>",
+      "previousCode": "CS496",
+      "department": "전산학부",
+      "category": "세미나"
+    },
+    {
+      "code": "EE.40068",
+      "name": "박막 트랜지스터",
+      "previousCode": "EE468",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.10001",
+      "name": "모든 것의 경영",
+      "previousCode": "BTM101",
+      "department": "기술경영학부",
+      "category": "기초선택"
+    },
+    {
+      "code": "BTM.20004",
+      "name": "기술경영개론",
+      "previousCode": "BTM204",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "BTM.30001",
+      "name": "계량경제학",
+      "previousCode": "BTM301",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.30043",
+      "name": "경영전략론",
+      "previousCode": "BTM343",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.30051",
+      "name": "기술창업론",
+      "previousCode": "BTM351",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "BTM.30054",
+      "name": "생산관리론",
+      "previousCode": "BTM354",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40003",
+      "name": "혁신사례",
+      "previousCode": "BTM403",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40011",
+      "name": "투자론",
+      "previousCode": "BTM411",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40031",
+      "name": "관리회계",
+      "previousCode": "BTM431",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40036",
+      "name": "마케팅조사론",
+      "previousCode": "BTM436",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40041",
+      "name": "특허법과 경영",
+      "previousCode": "BTM441",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.93001",
+      "name": "CEO 세미나",
+      "previousCode": "BTM491",
+      "department": "기술경영학부",
+      "category": "세미나"
+    },
+    {
+      "code": "CTP.49900",
+      "name": "문화기술학 특강<컴퓨터 비전>",
+      "previousCode": "CTP400",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.20000",
+      "name": "동물 신경해부학 및 신경생리학 실험",
+      "previousCode": "BCS200",
+      "department": "뇌인지과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BCS.20002",
+      "name": "시스템 신경과학",
+      "previousCode": "BCS202",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.20021",
+      "name": "인지신경과학",
+      "previousCode": "BCS221",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.20022",
+      "name": "심리행동과학",
+      "previousCode": "BCS222",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30004",
+      "name": "이론신경과학",
+      "previousCode": "BCS304",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30041",
+      "name": "뇌인지과학 방법론",
+      "previousCode": "BCS341",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.20025",
+      "name": "단어의 세계",
+      "previousCode": "HSS225",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.30023",
+      "name": "인류의 진화",
+      "previousCode": "HSS323",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.39918",
+      "name": "예술실기특강<사진과 영상>",
+      "previousCode": "HSS346",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40015",
+      "name": "라이프 아카데미 I",
+      "previousCode": "HSS415",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.49901",
+      "name": "인문융합특강<과학과 철학의 관점에서 본 인간성>",
+      "previousCode": "HSS426",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-융합)"
+    },
+    {
+      "code": "SS.40032",
+      "name": "메모리 소자",
+      "previousCode": "SS432",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "TS.40022",
+      "name": "기술을 통한 사회적 혁신실험(VI) <시제품개발>",
+      "previousCode": "TS422",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "TS.40023",
+      "name": "지성과 문명 강독: 기술",
+      "previousCode": "TS423",
+      "department": "융합인재학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "MAS.40055",
+      "name": "선형모형",
+      "previousCode": "MAS455",
+      "department": "수리과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.10005",
+      "name": "고급화학",
+      "previousCode": "CH105",
+      "department": "화학과",
+      "category": "기초필수"
+    },
+    {
+      "code": "CBE.40072",
+      "name": "신재생에너지공학의 이해",
+      "previousCode": "CBE472",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.20002",
+      "name": "You&IE",
+      "previousCode": "IE202",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40707",
+      "name": "지능로봇공학개론",
+      "previousCode": "CS477",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40806",
+      "name": "웨어러블 사용자 인터페이스",
+      "previousCode": "CS486",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40073",
+      "name": "반도체 나노구조",
+      "previousCode": "EE473",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.30012",
+      "name": "중급 거시경제학",
+      "previousCode": "BTM312",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.20011",
+      "name": "신기술 거버넌스",
+      "previousCode": "STP211",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.49900",
+      "name": "기술과 법 특강<지식재산에서 기술안보까지>",
+      "previousCode": "IP491",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30061",
+      "name": "신경학 및 정신의학",
+      "previousCode": "BCS361",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.40021",
+      "name": "뇌인지과학의 철학적 문제들",
+      "previousCode": "BCS421",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.40041",
+      "name": "인공지능과 뇌의 정보처리과정",
+      "previousCode": "BCS441",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20011",
+      "name": "디지털 역사학 입문",
+      "previousCode": "DHS211",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.40007",
+      "name": "계산사회과학의 이해",
+      "previousCode": "DHS407",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "FSM.40001",
+      "name": "인구와 미래전략",
+      "previousCode": "FSM401",
+      "department": "미래전략부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.20700",
+      "name": "디지털 역사학 입문",
+      "previousCode": "HSS207",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.29982",
+      "name": "예술활동특강<대중음악 앙상블>",
+      "previousCode": "HSS282",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "HSS.40029",
+      "name": "라이프 아카데미II",
+      "previousCode": "HSS429",
+      "department": "디지털인문사회과학부",
+      "category": "자유선택"
+    },
+    {
+      "code": "SS.40011",
+      "name": "집적회로 설계 실습",
+      "previousCode": "SS411",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "SS.91000",
+      "name": "졸업연구",
+      "previousCode": "SS490",
+      "department": "반도체시스템공학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "CH.40044",
+      "name": "생체분자분석개론",
+      "previousCode": "CH481",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.40018",
+      "name": "데이터 기반 AI 서비스 디자인",
+      "previousCode": "ID418",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.10000",
+      "name": "공학 속 화학과 생물",
+      "previousCode": "CBE100",
+      "department": "생명화학공학과",
+      "category": "기초선택"
+    },
+    {
+      "code": "CE.40046",
+      "name": "공간과 사회",
+      "previousCode": "CE446",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MS.40042",
+      "name": "센서 소재 및 응용",
+      "previousCode": "MS442",
+      "department": "신소재공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30081",
+      "name": "전자기 및 광학개론",
+      "previousCode": "ME381",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40204",
+      "name": "프로그램 논증",
+      "previousCode": "CS424",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20037",
+      "name": "경영정보개론",
+      "previousCode": "BTM237",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30020",
+      "name": "인간 신경해부학 및 신경생리학 실험",
+      "previousCode": "BCS320",
+      "department": "뇌인지과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BCS.40001",
+      "name": "뇌과학의 역사",
+      "previousCode": "BCS401",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.40042",
+      "name": "뇌공학의 원리",
+      "previousCode": "BCS442",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20060",
+      "name": "언어학의 이해",
+      "previousCode": "DHS260",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20084",
+      "name": "인문사회과학 연구를 위한 통계 입문",
+      "previousCode": "DHS284",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.30047",
+      "name": "실험 심리학 입문",
+      "previousCode": "DHS347",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.40039",
+      "name": "고급논리",
+      "previousCode": "DHS439",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.40041",
+      "name": "커뮤니케이션 연구:이해와 적용",
+      "previousCode": "DHS441",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.10175",
+      "name": "인성/리더십 IV<Meditation>",
+      "previousCode": "HSS063",
+      "department": "디지털인문사회과학부",
+      "category": "교양필수"
+    },
+    {
+      "code": "HSS.20060",
+      "name": "언어학의 이해",
+      "previousCode": "HSS260",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20084",
+      "name": "인문사회과학 연구를 위한 통계 입문",
+      "previousCode": "HSS284",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.30047",
+      "name": "실험 심리학 입문",
+      "previousCode": "HSS347",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.39943",
+      "name": "사회 핵심 특강<정신건강 문제의 이해와 디지털 솔루션 설계>",
+      "previousCode": "HSS343",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.39944",
+      "name": "문예 핵심 특강 <미술과 건축재료 탐구>",
+      "previousCode": "HSS344",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.40039",
+      "name": "고급논리",
+      "previousCode": "HSS439",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.40041",
+      "name": "커뮤니케이션 연구: 이해와 적용",
+      "previousCode": "HSS441",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.49903",
+      "name": "사회융합특강<의학과 사회>",
+      "previousCode": "HSS427",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-융합)"
+    },
+    {
+      "code": "CBE.40044",
+      "name": "분자 모델링과 시뮬레이션의 기초",
+      "previousCode": "CBE444",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.30002",
+      "name": "건설환경공학 수치해석",
+      "previousCode": "CE302",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.40044",
+      "name": "건축 디자인 스튜디오",
+      "previousCode": "CE444",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40062",
+      "name": "자동제어",
+      "previousCode": "ME462",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40076",
+      "name": "탄소중립 에너지동력공학",
+      "previousCode": "ME476",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30707",
+      "name": "강화학습 개론",
+      "previousCode": "CS377",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.20015",
+      "name": "EE 커리어 설계 I",
+      "previousCode": "EE215",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.20017",
+      "name": "최신 소프트웨어 개발 연습",
+      "previousCode": "EE217",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.20001",
+      "name": "통계분석론",
+      "previousCode": "BTM201",
+      "department": "기술경영학부",
+      "category": "전공필수"
+    },
+    {
+      "code": "BTM.40047",
+      "name": "경영을 위한 인공지능 기초",
+      "previousCode": "BTM447",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40052",
+      "name": "비즈니스모델",
+      "previousCode": "BTM452",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30001",
+      "name": "발달신경과학",
+      "previousCode": "BCS301",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.40010",
+      "name": "생체 데이터분석 및 모델링 실험",
+      "previousCode": "BCS410",
+      "department": "뇌인지과학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "BCS.49900",
+      "name": "뇌인지과학 특강<신경회로 생물학>",
+      "previousCode": "BCS481",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20083",
+      "name": "디지털 인문학의 이해",
+      "previousCode": "DHS283",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20095",
+      "name": "현대 사회 이론",
+      "previousCode": "DHS295",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.32201",
+      "name": "심리학적 데이터 기반 계산인지모델링",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "FSM.49900",
+      "name": "미래변화 특강<토지이용과 기후변화 완화>",
+      "previousCode": "FSM490",
+      "department": "미래전략부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.20051",
+      "name": "인문학으로서의 소설 읽기",
+      "previousCode": "HSS251",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.20083",
+      "name": "디지털 인문학의 이해",
+      "previousCode": "HSS283",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.20153",
+      "name": "한국미술의 이해",
+      "previousCode": "HSS153",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-일반)"
+    },
+    {
+      "code": "HSS.32201",
+      "name": "심리학적 데이터 기반 계산인지모델링",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.39942",
+      "name": "인문핵심특강<근현대 한국의 과학과 과학자 >",
+      "previousCode": "HSS342",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "CBE.20008",
+      "name": "생화공 물리화학 I",
+      "previousCode": "CBE208",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.30022",
+      "name": "생화공열역학",
+      "previousCode": "CBE322",
+      "department": "생명화학공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "CBE.40052",
+      "name": "생명화학공학 고분자 합성",
+      "previousCode": "CBE452",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CE.20013",
+      "name": "건설환경인의 커리어 설계",
+      "department": "건설및환경공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "IE.49994",
+      "name": "산업공학 실습 특강I<산업공학을 위한 로보틱스 개론>",
+      "department": "산업및시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30071",
+      "name": "첨단기계 재료와 응용",
+      "previousCode": "ME371",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.93000",
+      "name": "세미나",
+      "previousCode": "AE496",
+      "department": "항공우주공학과",
+      "category": "세미나"
+    },
+    {
+      "code": "EE.20016",
+      "name": "EE 커리어 설계 II",
+      "previousCode": "EE216",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40034",
+      "name": "시각적 이해를 위한 심층학습",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40042",
+      "name": "집적광학개론",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40066",
+      "name": "바이오 및 의용 전자 공학 개론",
+      "previousCode": "EE466",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BTM.40012",
+      "name": "국제 금융",
+      "department": "기술경영학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.49988",
+      "name": "공공정책 특강<한국 기술 발전 정책 분석>",
+      "previousCode": "STP488",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "BCS.30003",
+      "name": "뇌인지과학을 위한 통계학",
+      "previousCode": "BCS303",
+      "department": "뇌인지과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.30048",
+      "name": "인문학 텍스트 분석",
+      "previousCode": "DHS348",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.30048",
+      "name": "인문학 텍스트 분석",
+      "previousCode": "HSS348",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.39915",
+      "name": "과학기술학특강<인류세 인문학: 과학, 예술, 정책의 융합>",
+      "previousCode": "HSS330",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "HSS.40038",
+      "name": "세계만들기, 폭력, 소설",
+      "previousCode": "HSS438",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "SS.20002",
+      "name": "반도체 시스템 입문 실습(A)",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CH.40012",
+      "name": "화학반응동력학",
+      "previousCode": "CH417",
+      "department": "화학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "NQE.30005",
+      "name": "핵융합 기초",
+      "department": "원자력및양자공학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "NQE.30084",
+      "name": "플라즈마 이론",
+      "department": "원자력및양자공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "BIS.35004",
+      "name": "바이오 전자회로",
+      "previousCode": "BiS354",
+      "department": "바이오및뇌공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AE.40002",
+      "name": "항공시스템 설계",
+      "department": "항공우주공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "FX.20005",
+      "name": "AI 규제의 전략과 제도",
+      "department": "AI미래학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.10003",
+      "name": "인공지능 기초",
+      "department": "전산학부",
+      "category": "기초필수"
+    },
+    {
+      "code": "CS.40711",
+      "name": "경영을 위한 인공지능 기초",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40070",
+      "name": "디스플레이공학",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40065",
+      "name": "나노바이오학",
+      "previousCode": "BS465",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "MSE.91101",
+      "name": "의과학기술 실습",
+      "department": "의과학대학원",
+      "category": "개별연구"
+    },
+    {
+      "code": "STP.40014",
+      "name": "디지털 전환과 지속가능발전",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "IP.30003",
+      "name": "AI 규제의 전략과 제도",
+      "department": "지식재산 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20029",
+      "name": "인간과 환경-지속가능한 사회생태  시스템",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.20028",
+      "name": "고대 그리스인들의 세계",
+      "previousCode": "HSS228",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-일반)"
+    },
+    {
+      "code": "HSS.20059",
+      "name": "글로컬라이제이션과 한국문학",
+      "previousCode": "HSS259",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "HSS.30049",
+      "name": "외국어학습의 이해",
+      "previousCode": "HSS349",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(인문-핵심)"
+    },
+    {
+      "code": "HSS.34200",
+      "name": "의학과 사회",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-융합)"
+    },
+    {
+      "code": "HSS.35300",
+      "name": "SF영화: 외계세계탐험",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(문학예술-핵심)"
+    },
+    {
+      "code": "SS.20003",
+      "name": "반도체 시스템 입문 실습(B)",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ID.30018",
+      "name": "제품 디자인 심화",
+      "department": "산업디자인학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CBE.40003",
+      "name": "공업유기화학 2",
+      "department": "생명화학공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.20100",
+      "name": "기계공학 문제해결을 위한 프로그래밍",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.30100",
+      "name": "기계공학도를 위한 마이크로/나노기전시스템",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "ME.40031",
+      "name": "연속체역학개론",
+      "previousCode": "ME431",
+      "department": "기계공학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "COA.93000",
+      "name": "세미나(학사)",
+      "department": "AI대학",
+      "category": "세미나"
+    },
+    {
+      "code": "AIC.20000",
+      "name": "AI 컴퓨팅 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AIC.20100",
+      "name": "기계학습",
+      "department": "AI컴퓨팅학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AIC.20101",
+      "name": "딥러닝 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AIC.20500",
+      "name": "인간-컴퓨터  상호작용 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.20600",
+      "name": "시스템프로그래밍",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.30102",
+      "name": "강화학습 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.30103",
+      "name": "생성모델 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.30300",
+      "name": "대형언어모델 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.30400",
+      "name": "컴퓨터 비전 개론",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.40300",
+      "name": "자연언어처리를 위한 기계학습",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.40501",
+      "name": "소셜 컴퓨팅을 위한 멀티 에이전트 공학",
+      "department": "AI컴퓨팅학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIC.91000",
+      "name": "졸업연구",
+      "department": "AI컴퓨팅학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "AIC.91100",
+      "name": "개별연구",
+      "department": "AI컴퓨팅학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "AIS.40005",
+      "name": "온디바이스 AI 개론",
+      "department": "AI시스템학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIS.40006",
+      "name": "AI 융합 캡스톤 설계",
+      "department": "AI시스템학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AIS.91000",
+      "name": "졸업연구",
+      "department": "AI시스템학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "AIS.91100",
+      "name": "개별연구",
+      "department": "AI시스템학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "AX.20002",
+      "name": "AI모델 및 알고리즘의 이해",
+      "department": "AX학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "AX.40041",
+      "name": "생명과학을 위한 데이터기반 인공지능",
+      "department": "AX학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AX.40042",
+      "name": "인공지능 화학",
+      "department": "AX학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "AX.91000",
+      "name": "졸업연구",
+      "department": "AX학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "AX.91100",
+      "name": "개별연구",
+      "department": "AX학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "FX.20001",
+      "name": "AI 철학: 윤리와 법",
+      "department": "AI미래학과",
+      "category": "전공필수"
+    },
+    {
+      "code": "FX.30003",
+      "name": "기업자산으로서의 지식재산경영",
+      "department": "AI미래학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "FX.40002",
+      "name": "지식재산의 이해",
+      "department": "AI미래학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "FX.40003",
+      "name": "지적재산권 실무",
+      "department": "AI미래학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "FX.49900",
+      "name": "미래변화 특강<토지이용과 기후변화 완화>",
+      "department": "AI미래학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "FX.91000",
+      "name": "졸업연구",
+      "department": "AI미래학과",
+      "category": "졸업연구"
+    },
+    {
+      "code": "FX.91100",
+      "name": "개별연구(학사)",
+      "department": "AI미래학과",
+      "category": "개별연구"
+    },
+    {
+      "code": "CS.30703",
+      "name": "인공지능개론",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30705",
+      "name": "컴퓨터 비전 개론",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.30708",
+      "name": "생성모델 개론",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "CS.40710",
+      "name": "돌봄 및 사회적 약자를 위한  AI 및 컴퓨팅",
+      "department": "전산학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40016",
+      "name": "온디바이스 AI 개론",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "EE.40035",
+      "name": "AI 융합 캡스톤 설계",
+      "department": "전기및전자공학부",
+      "category": "전공선택"
+    },
+    {
+      "code": "BS.40019",
+      "name": "뉴로인바이오 실험",
+      "department": "생명과학과",
+      "category": "전공선택"
+    },
+    {
+      "code": "CTP.40046",
+      "name": "인간중심 건축 공간 디자인 연구",
+      "department": "문화기술학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "STP.40015",
+      "name": "인류세 인문학: 과학, 예술, 정책의 융합",
+      "department": "과학기술정책학 부전공 프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.20091",
+      "name": "지리공간 분석 개론",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "DHS.49910",
+      "name": "디지털인문사회과학특강<생성언어학과 대규모 언어모델>",
+      "department": "디지털인문사회과학부전공프로그램",
+      "category": "전공선택"
+    },
+    {
+      "code": "HSS.33800",
+      "name": "디지털 미디어와 민주주의",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.33801",
+      "name": "인공지능 시대의 심리학",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-핵심)"
+    },
+    {
+      "code": "HSS.40045",
+      "name": "인류세 인문학: 과학, 예술, 정책의 융합",
+      "department": "디지털인문사회과학부",
+      "category": "인문사회선택(사회-일반)"
+    },
+    {
+      "code": "SS.49901",
+      "name": "반도체시스템공학특강<반도체 제품 개발의 모든 것>",
+      "previousCode": "SS488",
+      "department": "반도체시스템공학과",
+      "category": "전공선택"
+    }
+  ]
+}

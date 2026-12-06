@@ -1,22 +1,14 @@
-const DAY_NAMES = ['월', '화', '수', '목', '금']
-const CATEGORY_ORDER = ['전필', '전선', '기필', '기선', '인선', '자선']
+import { DAYS, isMeeting, overlaps } from '../../../shared/meetingTimes.js'
+export { overlaps } from '../../../shared/meetingTimes.js'
+
+const CATEGORY_ORDER = ['전필', '전선', '기필', '기선', '인선', '자선', '교양필수']
 const BACK_TO_BACK = 30
 
 export const componentOf = (section) => section.component ?? '강의'
-const sectionKey = (section) => `${section.code}|${componentOf(section)}|${section.section}`
-
-function datesOverlap(a, b) {
-  if (!a.dates || !b.dates) return true
-  return a.dates.start <= b.dates.end && b.dates.start <= a.dates.end
-}
-
-export function overlaps(a, b, gap = 0) {
-  if (a.day !== b.day || !datesOverlap(a, b)) return false
-  return a.start < b.end + gap && b.start < a.end + gap
-}
+const sectionKey = (section) => section.sectionId ?? `${section.code}|${componentOf(section)}|${section.section}`
 
 function sectionsConflict(first, second, gap = 0) {
-  return first.times.some((a) => second.times.some((b) => overlaps(a, b, gap)))
+  return (first.times ?? []).some((a) => (second.times ?? []).some((b) => overlaps(a, b, gap)))
 }
 
 function hitsBlockedTime(section, blocked) {
@@ -26,7 +18,7 @@ function hitsBlockedTime(section, blocked) {
 const sum = (list) => list.reduce((total, section) => total + section.credits, 0)
 
 function provisionalReason(section) {
-  if (!section.times) return '수업 시간 정보 없음'
+  if (!Array.isArray(section.times) || !section.times.length || !section.times.every(isMeeting)) return '수업 시간 정보 없음'
   if (section.eligibility === 'unverified') return '수강 자격 확인 안 됨'
   return ''
 }
@@ -155,7 +147,12 @@ export function recommend(sections, {
     }
 
     const known = parts.map((part) => part.filter((section) => !provisionalReason(section)))
-    const { choices, blockedPart } = courseChoices(known, locked[code], blocked, gap)
+    const fixedSection = locked[code]
+    if (fixedSection && !known.some((part) => part.some((section) => section.section === fixedSection))) {
+      reasons.push(`${name}: 고정한 분반의 수업 시간이 없거나 개설 정보가 바뀜`)
+      continue
+    }
+    const { choices, blockedPart } = courseChoices(known, fixedSection, blocked, gap)
     if (choices.length === 0) {
       if (isMandatory) reasons.push(`${name}: ${blockedPart ? '불가능 시간에 모든 분반이 걸림' : '강의와 실습 시간이 항상 겹침'}`)
       continue
@@ -225,11 +222,17 @@ export function validate(sections, offering, {
   mandatory = [], excluded = [], locked = {}, blocked = [], minCredits = 0, maxCredits = 21, gap = 0,
 } = {}) {
   const problems = []
+  if (!sections.length) return ['선택한 분반이 없음']
   const offered = new Map(offering.map((section) => [sectionKey(section), section]))
+  const parts = new Set()
   for (const section of sections) {
+    const componentKey = `${section.code}|${componentOf(section)}`
+    if (parts.has(componentKey)) problems.push(`${section.code}: 같은 과목의 분반을 두 번 선택함`)
+    parts.add(componentKey)
     const current = offered.get(sectionKey(section))
     if (!current || provisionalReason(current)) problems.push(`${section.name} ${section.section}분반: 개설 정보가 바뀜`)
-    else if (JSON.stringify(current.times) !== JSON.stringify(section.times)) problems.push(`${section.name} ${section.section}분반: 수업 시간이 바뀜`)
+    else if (current.code !== section.code || current.credits !== section.credits
+        || JSON.stringify(current.times) !== JSON.stringify(section.times)) problems.push(`${section.name} ${section.section}분반: 수업 시간이 바뀜`)
   }
 
   for (let i = 0; i < sections.length; i++) {
@@ -246,7 +249,7 @@ export function validate(sections, offering, {
   for (const [code, section] of Object.entries(locked)) {
     if (codes.has(code) && !sections.some((item) => item.code === code && item.section === section)) problems.push(`${code}: 고정한 분반이 아님`)
   }
-  for (const section of sections) if (hitsBlockedTime(section, blocked)) problems.push(`${section.name}: 불가능 시간에 걸림`)
+  for (const section of sections) if (section.times && hitsBlockedTime(section, blocked)) problems.push(`${section.name}: 불가능 시간에 걸림`)
 
   for (const code of codes) {
     const needed = new Set(offering.filter((section) => section.code === code).map(componentOf))
@@ -272,12 +275,12 @@ export function summarize(sections) {
 
   const times = sections.flatMap((section) => section.times)
   const busy = new Set(times.map((time) => time.day))
-  const freeDays = DAY_NAMES.filter((_, day) => !busy.has(day))
+  const freeDays = DAYS.slice(0, 5).filter((_, day) => !busy.has(day))
   const first = Math.min(...times.map((time) => time.start))
   const last = Math.max(...times.map((time) => time.end))
 
   let backToBack = 0
-  for (let day = 0; day < DAY_NAMES.length; day++) {
+  for (let day = 0; day < DAYS.length; day++) {
     const today = times.filter((time) => time.day === day).sort((a, b) => a.start - b.start)
     for (let i = 1; i < today.length; i++) if (today[i].start - today[i - 1].end < BACK_TO_BACK) backToBack++
   }

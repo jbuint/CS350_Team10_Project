@@ -106,13 +106,15 @@
 .calendar-contribution span { margin-right: 8px; color: var(--muted-foreground); font-weight: 600; }
 .calendar-actions { display: flex; flex: none; gap: 8px; }
 
-.week-head { display: flex; }
+.week-grid-scroll { max-height: 620px; overflow: auto; }
+.week-grid { min-width: 560px; }
+.week-head { position: sticky; z-index: 2; top: 0; display: flex; background: white; }
 .week-head > span { display: flex; flex: 1; align-items: center; justify-content: center; height: 36px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); font-weight: 600; }
 .week-head > span:first-child { flex: none; width: 44px; border: 0; }
 .week-head > span[data-blocked="true"] { color: var(--muted-foreground); }
 .week-body { position: relative; }
 .week-hour { position: absolute; right: 0; left: 0; height: 1px; background: var(--muted); }
-.week-hour span { position: absolute; top: 4px; left: 12px; color: var(--muted-foreground); font-size: 12px; }
+.week-hour span { position: absolute; top: 4px; left: 4px; color: var(--muted-foreground); font-size: 12px; }
 .week-column { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }
 .week-cell { position: absolute; cursor: pointer; }
 .week-cell:hover { background: rgba(140, 153, 173, 0.08); }
