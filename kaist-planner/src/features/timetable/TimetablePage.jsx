@@ -53,7 +53,7 @@ export default function TimetablePage({
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
-  const [form, setForm] = useState(() => initialForm ?? DEFAULT_FORM)
+  const [form, setForm] = useState(() => ({ ...DEFAULT_FORM, ...initialForm }))
   const completed = new Set(plan.history.flatMap((semester) => semester.courses.map((course) => courseKey(course.code))))
   const offering = sections.filter((section) => !completed.has(courseKey(section.code)))
   const offered = candidates(offering)
