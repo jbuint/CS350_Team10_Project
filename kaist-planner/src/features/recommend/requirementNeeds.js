@@ -1,5 +1,5 @@
 import { catalog } from '../planner/plannerData.js'
-import { evaluate, fromAcademicProfile } from '../requirements/requirements.js'
+import { changesBetween, evaluate, fromAcademicProfile } from '../requirements/requirements.js'
 import ruleData from '../requirements/rules.json' with { type: 'json' }
 
 const POOL = '__candidates__'
@@ -57,7 +57,6 @@ export function requirementNeeds({ academicProfile, history, semesters, target, 
 }
 
 // What adding one course to the target term changes in the bulletin requirements, e.g. "전산학부 전공필수 18/19".
-// Totals are left out when a narrower rule of the same track already moved.
 export function afterAddingCourse({ academicProfile, history, semesters, target, course, usage }) {
   const graduation = fromAcademicProfile(academicProfile, ruleData.tracks)
   if (!graduation) return null
@@ -66,20 +65,9 @@ export function afterAddingCourse({ academicProfile, history, semesters, target,
   const withCourse = semesters.some((semester) => semester.id === target.id)
     ? semesters.map((semester) => (semester.id === target.id ? { ...semester, courses: [...semester.courses, added] } : semester))
     : [...semesters, { ...target, courses: [...(target.courses ?? []), added] }]
-  const before = evaluate(graduation, history, semesters, ruleData, catalog, usage)
-  const after = evaluate(graduation, history, withCourse, ruleData, catalog, usage)
-  const changes = []
-  after.forEach((category, i) => {
-    if (category.title === '공통') return
-    const track = category.title.match(/^(.+?) \((.+)\)$/)
-    const moved = category.rules.filter((rule, j) => {
-      const previous = before[i].rules[j]
-      return rule.done + rule.planned > previous.done + previous.planned
-    })
-    const narrow = moved.filter((rule) => !rule.title.endsWith('합계'))
-    for (const rule of narrow.length ? narrow : moved) {
-      changes.push(`${track ? `${track[2]} ` : ''}${rule.title} ${Math.min(rule.required, rule.done + rule.planned)}/${rule.required}`)
-    }
-  })
+  const changes = changesBetween(
+    evaluate(graduation, history, semesters, ruleData, catalog, usage),
+    evaluate(graduation, history, withCourse, ruleData, catalog, usage),
+  ).map((change) => `${change.name} ${change.reached}/${change.required}`)
   return changes.length ? `담으면 ${changes.join(' · ')}` : null
 }

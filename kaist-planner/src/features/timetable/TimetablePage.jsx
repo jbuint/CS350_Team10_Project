@@ -51,7 +51,7 @@ function Contribution({ filled }) {
 }
 
 export default function TimetablePage({
-  planName, term, sections, recommendedCodes = [], sourceLabel, projected, onOpenQa, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
+  planName, term, sections, recommendedCodes = [], sourceLabel, projected, onOpenQa, loadPlan, requirements, graduation, usage, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
@@ -89,7 +89,7 @@ export default function TimetablePage({
   const [previewing, setPreviewing] = useState(false)
   const current = result.timetables[pick]
   const changed = JSON.stringify(form) !== JSON.stringify(appliedForm)
-  const filledBy = (timetable) => contribution(timetable.sections, { history: plan.history, semesters: plan.otherSemesters, requirements })
+  const filledBy = (timetable) => contribution(timetable.sections, { history: plan.history, semesters: plan.otherSemesters, requirements, graduation, usage })
 
   function run(next = form) {
     setForm(next)

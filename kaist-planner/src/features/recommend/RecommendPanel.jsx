@@ -270,7 +270,7 @@ export default function RecommendPanel({ snapshot, context, requirements, academ
                       {item.reasons.map((reason) => (
                         <span key={reason} className="rounded-md bg-muted px-2 py-0.5 text-[12px] font-medium">{reason}</span>
                       ))}
-                      {isRequiredMissing(ctx.progress, item) && (
+                      {isRequiredMissing(ctx, item) && (
                         <span className="rounded-md bg-muted px-2 py-0.5 text-[12px] font-medium">계획에 없는 필수 과목</span>
                       )}
                     </div>

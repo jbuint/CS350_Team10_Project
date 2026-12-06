@@ -5,6 +5,8 @@ import {
 import { flattenCourses, graduationProgress } from '../planner/plannerMath.js'
 import { recommend } from './recommend.js'
 import { afterAddingCourse, requirementNeeds } from './requirementNeeds.js'
+import { evaluate, fromAcademicProfile, requiredMissing } from '../requirements/requirements.js'
+import ruleData from '../requirements/rules.json' with { type: 'json' }
 import { offeredCourses } from '../planner/termOfferings.js'
 
 export const CREDIT_OPTIONS = [
@@ -62,7 +64,12 @@ export function buildContext(data, planId, targetId, departments, requirements =
 }
 
 export function recommendationsForTerm(snapshot, planId, target, requirements, preferences = {}, slot, offering, forTimetable = false, academicProfile) {
-  const context = buildContext(snapshot, planId, target.id, RECOMMEND_DEPARTMENTS, requirements, slot)
+  const built = buildContext(snapshot, planId, target.id, RECOMMEND_DEPARTMENTS, requirements, slot)
+  // Required courses come from the bulletin rules when the profile has them, as in the requirements panel.
+  const graduation = academicProfile && fromAcademicProfile(academicProfile, ruleData.tracks)
+  const context = graduation
+    ? { ...built, requiredMissing: requiredMissing(evaluate(graduation, snapshot.history, built.plan.semesters, ruleData, catalog, built.plan.usage)) }
+    : { ...built, requiredMissing: built.progress.requiredMissing }
   const range = CREDIT_OPTIONS.find((option) => option.value === (preferences.credits ?? '9-15')) ?? {}
   const rows = offeredCourses(offering)
   const fromRules = academicProfile && offering.kind !== 'missing'
@@ -78,7 +85,7 @@ export function recommendationsForTerm(snapshot, planId, target, requirements, p
   }
   const result = recommend({
     offeringRows: rows, offeringLabel: offering.label, projected: offering.kind === 'projected', completed: context.completed, planned: context.planned, needs,
-    include: preferences.include, exclude: preferences.exclude, requiredCodes: context.progress.requiredMissing,
+    include: preferences.include, exclude: preferences.exclude, requiredCodes: context.requiredMissing,
     max: forTimetable ? 12 : undefined, credits: forTimetable ? undefined : { min: range.min, max: range.max },
     plannedCredits,
     limits: forTimetable ? undefined : REQUIRED_LIMITS,
@@ -104,8 +111,8 @@ export function afterAddingText(progress, course) {
   return `담으면 ${category.name} ${total} / ${category.required}`
 }
 
-export function isRequiredMissing(progress, course) {
-  return progress.requiredMissing.some((code) => normalizeCode(code) === normalizeCode(course.code))
+export function isRequiredMissing(context, course) {
+  return context.requiredMissing.some((code) => normalizeCode(code) === normalizeCode(course.code))
 }
 
 export function insertRecommendation(data, { planId, semesterId, course, slotId, placeholder }) {

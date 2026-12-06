@@ -270,6 +270,26 @@ function entriesForPlan(semesters, prefixes, completedCodes) {
   return [...unique.values()]
 }
 
+// Course codes a scope names one by one, such as the single lab a check asks for.
+function namedCodes(scope = []) {
+  const fromQuery = (query) => list(query?.subjectCode ?? [])
+    .map((item) => (typeof item === 'string' ? item : item?.subjectCode)).filter(Boolean)
+  const fromSlot = (slot) => (slot.children
+    ? slot.children.filter(Boolean).flatMap(fromSlot)
+    : fromQuery(slot.eligible?.query))
+  return [...new Set(scope.flatMap((item) => (item.kind === 'slot' ? fromSlot(item.slot) : fromQuery(item.eligible?.query))))]
+}
+
+// A count requirement that names exactly as many courses as it needs: the ones not yet taken or planned
+// are required courses in the sense of FR-4.6 (uniquely determined).
+function missingCourses(measure, max, scope, counted, codeOf) {
+  if (measure !== 'count') return []
+  const names = namedCodes(scope)
+  if (!names.length || names.length > max) return []
+  const covered = new Set(counted.map((key) => identity(codeOf.get(key) ?? '')))
+  return names.filter((code) => !covered.has(identity(code)))
+}
+
 // Slot-by-slot breakdown, so the panel can show what each part of a rule took and its cap.
 function slotProgress(before = [], after = []) {
   return after.map((part, i) => ({
@@ -314,6 +334,7 @@ export function evaluate(profile, history, semesters, data, catalog = [], usage 
   const doneCodes = new Set(done.map(({ facts }) => identity(facts.code)))
   const planned = entriesForPlan(semesters, prefixes, doneCodes)
   const all = [...done, ...planned]
+  const codeOf = new Map(all.map(({ key, facts }) => [key, facts.code]))
   return requirementsFor(profile, data).map((category) => {
     const used = new Set()
     const free = (courses) => courses.filter(({ key }) => !used.has(key))
@@ -330,15 +351,21 @@ export function evaluate(profile, history, semesters, data, catalog = [], usage 
         const ok = allowed(rule)
         const [ruleDone, ruleAll] = (isTotal(rule) ? [done, all] : [free(done), free(all)])
           .map((courses) => courses.filter(ok))
+        const measured = progress(rule.measure, rule.max, rule.scope, ruleDone, ruleAll)
         const result = {
           title: rule.title,
           note: rule.note,
-          ...progress(rule.measure, rule.max, rule.scope, ruleDone, ruleAll),
-          checks: rule.checks.map((check) => ({
-            label: check.label,
-            note: check.note,
-            ...progress(check.measure, check.max, check.scope, ruleDone, ruleAll),
-          })),
+          ...measured,
+          missingCourses: missingCourses(rule.measure, rule.max, rule.scope, measured.courses, codeOf),
+          checks: rule.checks.map((check) => {
+            const checked = progress(check.measure, check.max, check.scope, ruleDone, ruleAll)
+            return {
+              label: check.label,
+              note: check.note,
+              ...checked,
+              missingCourses: missingCourses(check.measure, check.max, check.scope, checked.courses, codeOf),
+            }
+          }),
         }
         if (!isTotal(rule)) result.courses.forEach((key) => used.add(key))
         return result
@@ -419,4 +446,31 @@ export function toAcademicProfile(graduation, tracks) {
     tracks: graduation.tracks,
     ...(graduation.special && { special: true }),
   }
+}
+
+// Required courses (named one by one in the bulletin) that are neither completed nor planned.
+export function requiredMissing(categories) {
+  return [...new Set(categories.flatMap((category) => category.rules.flatMap((rule) => [
+    ...rule.missingCourses, ...rule.checks.flatMap((check) => check.missingCourses),
+  ])))]
+}
+
+// What the planned changes add, rule by rule, comparing two evaluations of the same profile.
+// Totals are left out when a narrower rule of the same category already moved; 공통 only shows its total.
+export function changesBetween(before, after) {
+  return after.flatMap((category, i) => {
+    const moved = category.rules.map((rule, j) => ({ rule, previous: before[i].rules[j] }))
+      .filter(({ rule, previous }) => rule.done + rule.planned > previous.done + previous.planned)
+    if (category.title === '공통') return []
+    const narrow = moved.filter(({ rule }) => !rule.title.endsWith('합계'))
+    const track = category.title.match(/^(.+?) \((.+)\)$/)
+    return (narrow.length ? narrow : moved).map(({ rule, previous }) => ({
+      name: `${track ? `${track[2]} ` : ''}${rule.title}`,
+      unit: { credits: '학점', count: '과목', activityUnits: 'AU' }[rule.measure],
+      filled: Math.min(rule.required, rule.done + rule.planned) - Math.min(rule.required, previous.done + previous.planned),
+      reached: Math.min(rule.required, rule.done + rule.planned),
+      required: rule.required,
+      left: Math.max(0, rule.required - rule.done - rule.planned),
+    })).filter((change) => change.filled > 0)
+  })
 }

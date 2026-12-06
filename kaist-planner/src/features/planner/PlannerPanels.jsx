@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { RequirementGroups } from '../requirements/RequirementGroups.jsx'
+import { requiredMissing } from '../requirements/requirements.js'
 import { MAX_PLANS } from './plannerData.js'
 import { findCatalogCourse } from '../../lib/courseCodes.js'
 import { formatGpa } from './plannerMath.js'
@@ -128,7 +129,20 @@ function Requirements({ progress, rules, evaluation, courses, english, onEnglish
           </div>
         </>
       )}
-      {groups.length > 0 && (
+      {evaluation && requiredMissing(evaluation).length > 0 && (
+        <details className="academic-groups" open>
+          <summary>계획에 없는 필수 과목</summary>
+          <ul>
+            {requiredMissing(evaluation).map((code) => (
+              <li key={code}>
+                <div><strong>{findCatalogCourse(code)?.title ?? code}</strong><span>{code}</span></div>
+                <button type="button" className="planner-text-button" onClick={() => onRequired(code)}>과목 담기</button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {!evaluation && groups.length > 0 && (
         <details className="academic-groups" open={groups.some((item) => item.missing > 0) || undefined}>
           <summary>지정 교과목 요건</summary>
           <ul>

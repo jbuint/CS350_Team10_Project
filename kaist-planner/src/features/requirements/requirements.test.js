@@ -201,3 +201,12 @@ test('a course kept for one track stays out of the other, and an unused course o
   assert.equal(rule(unused, '주전공', '전공필수').done, 0)
   assert.equal(rule(unused, '공통', '졸업 이수 학점').done, 6)
 })
+
+test('a required lab named by the bulletin is listed until it is taken or planned', async () => {
+  const { requiredMissing } = await import('./requirements.js')
+  const history = [term('2023-spring', [course('CH.10001', 3, '기초필수')])]
+  const graduation = profile(2023, 'primary-major.id')
+  assert.ok(requiredMissing(evaluate(graduation, history, [], data)).includes('CH.10002'))
+  const planned = [term('2027-spring', [course('CH.10002', 1, '기초필수', { grade: '' })])]
+  assert.ok(!requiredMissing(evaluate(graduation, history, planned, data)).includes('CH.10002'))
+})

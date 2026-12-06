@@ -139,6 +139,9 @@ export default function PlannerPage({
     [graduation],
   )
   const recognized = useMemo(() => evaluation && recognitions(evaluation), [evaluation])
+  // The assistant's "remaining credits" answer follows the bulletin total when the profile has one.
+  const bulletinTotal = evaluation?.flatMap((category) => category.rules).find((rule) => rule.title === '졸업 이수 학점')
+  const qnaProgress = bulletinTotal ? { ...progress, unearned: Math.max(0, bulletinTotal.required - bulletinTotal.done) } : progress
   const courses = useMemo(() => coursesByKey(data.history, plan.semesters), [data.history, plan.semesters])
   const gpa = calculateGpa(data.history, plan.semesters, academicProfile?.major)
   const close = () => setDialog(null)
@@ -472,7 +475,7 @@ export default function PlannerPage({
           projected={offering.kind === 'projected'}
           recommendedCodes={timetableCodes}
           loadPlan={() => plannedCourses(latest.current, timetable)}
-          requirements={requirements}
+          requirements={requirements} graduation={graduation} usage={plan.usage}
           creditLimit={requirements.termLimit[timetable.term]}
           initialForm={timetableForm}
           onSaveForm={(form) => updatePlan(timetable.planId, (item) => ({
@@ -537,7 +540,7 @@ export default function PlannerPage({
       )}
       <QnaPanel
         key={plan.id} open={qnaOpen} planName={plan.name} term={termLabel(timetableTerm ?? currentTerm)}
-        progress={progress} gpa={gpa} onClose={() => setQnaOpen(false)}
+        progress={qnaProgress} gpa={gpa} onClose={() => setQnaOpen(false)}
       />
       {(initialSetup || editingProfile) && (
         <AcademicProfileDialog profile={academicProfile} history={data.history} initialSetup={initialSetup} onClose={() => setEditingProfile(false)}
