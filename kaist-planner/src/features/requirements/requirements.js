@@ -272,9 +272,14 @@ export function recognitions(categories) {
   for (const category of categories) {
     const track = category.title.match(/^(.+?) \((.+)\)$/)
     if (!track) continue
+    // Totals repeat what the narrower rules already say, so they get a label only when nothing else did.
+    const narrow = category.rules.filter((rule) => !rule.title.endsWith('합계'))
+    const counted = new Set(narrow.flatMap((rule) => rule.courses))
     for (const rule of category.rules) {
-      const name = rule.title === '전공과목 합계' ? '전공' : rule.title
+      const total = rule.title.endsWith('합계')
+      const name = total ? '전공' : rule.title
       for (const key of rule.courses) {
+        if (total && counted.has(key)) continue
         const list = labels.get(key) ?? []
         list.push(`${track[2]} ${track[1].replace('주전공 + ', '')} ${name}`)
         labels.set(key, list)

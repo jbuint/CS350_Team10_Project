@@ -96,7 +96,7 @@ test('rules list the courses they counted, and cards get track labels', () => {
   const categories = evaluate(profile(2023, 'primary-major.me', 'double-major.cs'), history, [], data)
   assert.deepEqual(rule(categories, '복수전공', '전공필수').courses, ['2023-spring:CS.20004'])
   const labels = recognitions(categories)
-  assert.ok(labels.get('2023-spring:CS.20004').includes('전산학부 복수전공 전공필수'))
+  assert.deepEqual(labels.get('2023-spring:CS.20004'), ['전산학부 복수전공 전공필수'])
   assert.ok(!labels.has('2023-spring:ME.20004') || labels.get('2023-spring:ME.20004').every((text) => text.startsWith('기계공학과')))
 })
 
