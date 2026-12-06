@@ -436,7 +436,7 @@ export default function PlannerPage({
   const timetableTerm = timetable && makeTerm(timetable.year, timetable.term)
   const timetableForm = timetableTerm && plan.timetableForms?.[timetableTerm.id]
   const timetableCodes = offering?.sections.length ? recommendationsForTerm(
-    data, plan.id, timetableTerm, requirements, plan.recommendationPreferences, null, offering, true,
+    data, plan.id, timetableTerm, requirements, plan.recommendationPreferences, null, offering, true, academicProfile,
   ).result.recommendedCodes : []
 
   return (
