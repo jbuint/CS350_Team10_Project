@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertCircle, ArrowDownToLine, FileSpreadsheet, Plus, Trash2, Upload } from 'lucide-react'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
-import { calculateGpa, calculateTarget, normalizeCourseCode, normalizeGrade, summarizeGrades } from '../lib/gpa'
+import { calculateGpa, calculateTarget, normalizeCourseCode, normalizeGrade, suggestGradeCombinations, summarizeGrades } from '../lib/gpa'
 
 const GRADE_OPTIONS = ['', ...Object.keys({ 'A+': 1, 'A0': 1, 'A-': 1, 'B+': 1, 'B0': 1, 'B-': 1, 'C+': 1, 'C0': 1, 'C-': 1, 'D+': 1, 'D0': 1, 'D-': 1, 'F': 1 }), 'S', 'U', 'P', 'I']
 function isOfferedInSupportedYear(course, term) {
@@ -183,6 +183,7 @@ export default function GpaCalculator({ student }) {
   const [gradeInput, setGradeInput] = useState('')
   const [plannedError, setPlannedError] = useState('')
   const [target, setTarget] = useState('3.50')
+  const [selectedComboId, setSelectedComboId] = useState('least-a-plus')
   const [error, setError] = useState('')
   const [rowErrors, setRowErrors] = useState([])
   const [activeTab, setActiveTab] = useState('gpa')
@@ -236,6 +237,15 @@ export default function GpaCalculator({ student }) {
       return { status: 'invalid', message: cause.message }
     }
   }, [gradesForStudent, planned, target])
+  const comboResult = useMemo(() => {
+    try {
+      return suggestGradeCombinations({ earnedRows: gradesForStudent, plannedRows: planned, targetGpa: target })
+    } catch (cause) {
+      return { status: 'invalid', message: cause.message, scenarios: [] }
+    }
+  }, [gradesForStudent, planned, target])
+  const selectedCombo = comboResult.scenarios.find((scenario) => scenario.id === selectedComboId)
+    ?? comboResult.scenarios[0]
   const message = resultMessage(targetResult)
 
   const resultJson = useMemo(() => ({
@@ -246,7 +256,8 @@ export default function GpaCalculator({ student }) {
       '과목 과정·현재/이전 과목번호는 2014년 이후 교과목을 정리한 data.json에서 연결합니다.',
       '동일 과목은 한 번만 계산합니다. 학사는 재수강 성적을 반영하고, 대학원은 기존·재수강 성적 중 높은 성적을 반영합니다.',
       '재수강 성적은 A-를 상한으로 적용합니다. 재수강으로 표시된 P 행은 유효한 재수강 성적으로 반영하지 않습니다.',
-      'W는 수강취소, I는 성적 미입력 표기입니다. 둘 다 GPA에서 제외하며 이전 이수 성적을 대체하지 않습니다. NR은 성적표에 기록되지 않습니다.',
+      '미입력 예정 과목의 추천 성적 조합은 과목별 학점을 가중해 목표 GPA 달성 여부를 계산하며, 제안 확인만으로 예정 과목의 성적은 변경하지 않습니다.',
+      'W는 수강취소, I는 성적 미입력 표기이며 GPA에서 제외하고 이전 성적을 대체하지 않습니다. NR은 GPA에서 제외합니다. 학부 재수강 후 이전 시도에 표시되는 R도 대체된 성적으로 보고 계산에서 제외하며, 실제 재수강 성적을 반영합니다.',
       '성적표에 기록된 시도만 비교하며, 재수강 가능 여부와 시도 횟수 제한은 별도로 판정하지 않습니다.',
       'data.json에서 과정을 찾지 못한 반복 과목은 최신 성적을 임시 반영하고 결과 JSON에 미확인으로 표시합니다.',
       '전공 GPA는 전달받은 학생 전공이 과목의 data.json 소속 학과와 일치하고, 과목 구분이 전공필수/전공선택인 경우에 계산합니다.',
@@ -259,6 +270,7 @@ export default function GpaCalculator({ student }) {
       currentMajorGpa: currentMajor.gpa,
       projectedMajorGpa: projectedMajor.gpa,
       target: targetResult,
+      gradeCombinations: comboResult.scenarios,
       earnedGpaCredits: current.countedCredits,
       plannedGpaCredits: planned.reduce((sum, row) => sum + (Number(row.credit) || 0), 0),
       excludedEarnedCredits: current.excludedCredits,
@@ -266,7 +278,7 @@ export default function GpaCalculator({ student }) {
       catalogUnmatchedCourses: gradesForStudent.filter((row) => !row.catalogMatched).map(({ courseCode, legacyCourseCode, courseName, term }) => ({ courseCode, legacyCourseCode, courseName, term })),
       retakeDecisions: current.retakeDecisions,
     },
-  }), [fileName, gradesForStudent, studentName, studentMajor, admissionYear, planned, target, current, projected, currentMajor, projectedMajor, targetResult])
+  }), [fileName, gradesForStudent, studentName, studentMajor, admissionYear, planned, target, current, projected, currentMajor, projectedMajor, targetResult, comboResult])
 
   async function handleFile(file) {
     if (!file) return
@@ -417,7 +429,37 @@ export default function GpaCalculator({ student }) {
               <div className="metric-grid"><Metric label="현재 누적 평점" value={current.gpa}/><Metric label="예상 누적 평점" value={projected.gpa}/></div>
               <div className="major-metric"><span>전공 평점 (지금 → 예상)</span><b>{formatGpa(currentMajor.gpa)} → {formatGpa(projectedMajor.gpa)}</b></div>
               <div className={`target-result ${message.tone}`} aria-live="polite"><small>목표 GPA 결과</small><b>{message.title}</b><p>{message.detail}</p>{targetResult.status === 'impossible' && <span>가능 최고 {formatGpa(targetResult.maxPossible)} / 4.3</span>}</div>
-              <p className="gpa-footnote">S/U/P/W 과목과 미입력 I는 평점 계산에서 제외돼요.</p>
+              {targetResult.remainingCredits > 0 && <section className="gpa-grade-combos" aria-label="목표 GPA 성적 조합" aria-live="polite">
+                <div className="gpa-grade-combos-heading">
+                  <strong>{selectedCombo ? `이렇게 받으면 ${formatGpa(selectedCombo.projectedGpa)}` : '성적 조합 예시'}</strong>
+                  {selectedCombo && <span>{selectedCombo.preset === 'least-a-plus' ? 'A+ 적게' : '고르게'}</span>}
+                </div>
+                {comboResult.status === 'impossible' ? <p className="gpa-combo-empty">목표를 달성할 수 있는 문자 성적 조합이 없어요.</p>
+                  : comboResult.status === 'retake-pending' ? <p className="gpa-combo-empty">재수강 결과를 입력한 뒤 성적 조합을 확인할 수 있어요.</p>
+                    : comboResult.scenarios.length > 0 ? <div className="gpa-combo-options" role="group" aria-label="추천 성적 조합">
+                      {comboResult.scenarios.map((scenario) => {
+                        const distribution = scenario.distribution.map(({ grade, count }) => `${grade} ${count}과목`).join(' · ')
+                        const featured = scenario.assignments.find(({ grade }) => grade === scenario.distribution[0]?.grade)
+                        const detail = featured?.courseName
+                          ? `${featured.courseName} = ${featured.grade} · ${scenario.countedCredits}학점 기준`
+                          : `${scenario.assignments.length}과목, ${scenario.countedCredits}학점 기준`
+                        const isSelected = selectedCombo?.id === scenario.id
+                        return <div className="gpa-combo-choice" key={scenario.id}>
+                          <button type="button" className="gpa-combo-option"
+                            data-selected={isSelected} aria-pressed={isSelected}
+                            onClick={() => setSelectedComboId(scenario.id)}>
+                            <strong>{distribution}</strong><small>{detail}</small>
+                          </button>
+                          {isSelected && <ul className="gpa-combo-assignments">
+                            {scenario.assignments.map((assignment) => <li key={assignment.id}>
+                              <span>{assignment.courseName} · {assignment.credit}학점</span><b>{assignment.grade}</b>
+                            </li>)}
+                          </ul>}
+                        </div>
+                      })}
+                    </div> : <p className="gpa-combo-empty">성적을 입력하지 않은 평점 반영 과목을 추가해 주세요.</p>}
+              </section>}
+              <p className="gpa-footnote">S/U/P/W, 미입력 I, NR, 학부 재수강으로 대체된 이전 성적 R은 평점 계산에서 제외돼요.</p>
               <p className="gpa-footnote">재수강: 학사는 최신 성적, 대학원은 더 높은 성적을 반영하고 재수강 성적은 A-가 상한이에요.</p>
               {!grades.length && <p className="empty-note">엑셀을 올리면 현재 평점이 표시됩니다.</p>}
             </div> : <div className="requirements-placeholder" role="tabpanel"><b>졸업요건</b><p>졸업요건 계산은 별도 연결 예정</p></div>}

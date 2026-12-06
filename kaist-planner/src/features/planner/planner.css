@@ -311,6 +311,21 @@ button.grade-chip { cursor: pointer; }
 .gpa-values dt, .gpa-values small { color: var(--planner-muted); font-size: 12px; }
 .gpa-values dd { font-size: 28px; font-weight: 700; }
 .major-gpa { display: flex; justify-content: space-between; gap: 6px; padding: 10px 12px; border-radius: 6px; background: var(--planner-neutral); }
+.planner-gpa .gpa-grade-combos { display: grid; gap: 8px; margin-top: -4px; padding: 12px; border: 1px solid #e3e8ef; border-radius: 6px; background: white; }
+.planner-gpa .gpa-grade-combos-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.planner-gpa .gpa-grade-combos-heading strong { color: #1a2230; font-size: 13px; }
+.planner-gpa .gpa-grade-combos-heading span { flex: 0 0 auto; padding: 3px 8px; border-radius: 4px; background: #eef3f9; color: #01438f; font-size: 11px; font-weight: 600; }
+.planner-gpa .gpa-combo-options { display: grid; width: 100%; }
+.planner-gpa .gpa-combo-choice { border-top: 1px solid #edf0f4; }
+.planner-gpa .gpa-combo-option { display: grid; width: 100%; gap: 3px; padding: 8px 0 6px; border: 0; background: transparent; color: #1a2230; text-align: left; cursor: pointer; }
+.planner-gpa .gpa-combo-option strong { font-size: 12px; font-weight: 600; line-height: 1.45; }
+.planner-gpa .gpa-combo-option small { color: #6b7689; font-size: 10px; line-height: 1.45; }
+.planner-gpa .gpa-combo-option[data-selected="true"] strong { color: #01438f; }
+.planner-gpa .gpa-combo-option:focus-visible { outline: 2px solid #01438f; outline-offset: 2px; }
+.planner-gpa .gpa-combo-assignments { display: grid; gap: 0; margin: 0 0 4px; padding: 0; list-style: none; }
+.planner-gpa .gpa-combo-assignments li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid #f2f4f7; color: #6b7689; font-size: 10px; }
+.planner-gpa .gpa-combo-assignments li b { flex: 0 0 auto; color: #344054; font-weight: 600; }
+.planner-gpa .gpa-combo-empty { color: #6b7689; font-size: 11px; line-height: 1.5; }
 
 .planner-menu[data-slot="dropdown-menu-content"] { width: max-content; min-width: 180px; max-width: min(320px, 90vw); }
 .planner-menu [data-slot="dropdown-menu-item"] { padding-inline: 8px; cursor: pointer; }

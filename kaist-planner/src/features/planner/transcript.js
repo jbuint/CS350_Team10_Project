@@ -8,7 +8,7 @@ const headers = {
   oldCode: ['과목번호', '구과목번호', '이전과목번호'],
   department: ['학과', '개설학과', 'department'],
   retake: ['재수강', 'retake'],
-  title: ['과목명', '교과목명', '교과목', 'title'],
+  title: ['과목명', '교과목명', 'title'],
   credits: ['학점', '학점au', '학점수', 'credit', 'credits'],
   au: ['au', '활동단위'],
   grade: ['성적', '등급', '최종성적', '평가등급', 'grade'],
@@ -22,7 +22,8 @@ const knownTerms = {
   '2': 'fall', '2학기': 'fall', 가을: 'fall', 가을학기: 'fall', fall: 'fall',
   겨울: 'winter', 겨울학기: 'winter', 겨울계절학기: 'winter', winter: 'winter',
 }
-const otherGrades = new Set(['S', 'U', 'P', 'NP', 'W', 'I'])
+const otherGrades = new Set(['S', 'U', 'P', 'NP', 'W', 'I', 'NR', 'R'])
+const recognizedCreditTerms = new Set(['기이수인정학점', '기이수인정'])
 
 export function parseTranscriptRows(rows) {
   const required = ['code', 'title', 'credits', 'grade']
@@ -60,13 +61,18 @@ export function parseTranscriptRows(rows) {
       if (title && grade) throw new Error(`${rowIndex + 1}행의 과목번호를 확인해 주세요.`)
       continue
     }
-    if (rawYear) currentYear = Number(rawYear)
-    if (rawTerm) currentTerm = knownTerms[rawTerm]
+    const recognizedCredits = recognizedCreditTerms.has(normalized(combined))
+    if (!recognizedCredits) {
+      if (rawYear) currentYear = Number(rawYear)
+      if (rawTerm) currentTerm = knownTerms[rawTerm]
+    }
+    const termYear = recognizedCredits ? null : currentYear
+    const term = recognizedCredits ? 'recognized' : currentTerm
     const creditText = String(get('credits') ?? '').trim()
     const embeddedAu = creditText.match(/^(\d+(?:\.\d+)?)\s*AU$/i)
     const credits = embeddedAu ? 0 : Number(creditText.replace(/\s*학점$/, ''))
     const au = Number(get('au') ?? (embeddedAu ? embeddedAu[1] : 0))
-    if (!Number.isInteger(currentYear) || currentYear < 1900 || currentYear > 2200 || !currentTerm
+    if ((!recognizedCredits && (!Number.isInteger(termYear) || termYear < 1900 || termYear > 2200 || !term))
         || !title || !creditText || !Number.isFinite(credits) || credits < 0 || !Number.isFinite(au) || au < 0
         || (!Object.hasOwn(GRADE_POINTS, grade) && !otherGrades.has(grade))) {
       throw new Error(`${rowIndex + 1}행의 연도, 학기, 과목명, 학점 또는 성적을 확인해 주세요.`)
@@ -78,7 +84,7 @@ export function parseTranscriptRows(rows) {
     const matches = primary.length ? primary : aliases
     const match = matches.length === 1 ? matches[0] : undefined
     const category = String(get('category') ?? '').trim() || match?.category || ''
-    const semester = makeTerm(currentYear, currentTerm)
+    const semester = makeTerm(termYear, term)
     if (!terms.has(semester.id)) terms.set(semester.id, semester)
     const records = terms.get(semester.id).courses
     const canonicalCode = match?.code ?? code

@@ -82,8 +82,8 @@ export const catalog = Object.entries(rawCatalog).flatMap(([department, courses]
 )
 
 export const termId = ({ year, term }) => `${year}-${term}`
-export const termLabel = ({ year, term }) => `${year} ${TERM_NAMES[term]}`
-export const termIndex = ({ year, term }) => year * 4 + TERM_ORDER.indexOf(term)
+export const termLabel = ({ year, term }) => term === 'recognized' ? '기이수 인정 학점' : `${year} ${TERM_NAMES[term]}`
+export const termIndex = ({ year, term }) => term === 'recognized' ? Number.NEGATIVE_INFINITY : year * 4 + TERM_ORDER.indexOf(term)
 export const compareTerms = (left, right) => termIndex(left) - termIndex(right)
 
 export function makeTerm(year, term, courses = []) {

@@ -1,4 +1,4 @@
-import { calculateGpa as summarizeRows, calculateTarget } from '@/lib/gpa.js'
+import { calculateGpa as summarizeRows, calculateTarget, suggestGradeCombinations } from '@/lib/gpa.js'
 import { GRADE_POINTS, categoryName, compareTerms, normalizeCode, termLabel, TERM_NAMES } from './plannerData.js'
 
 export const totalCredits = (courses) => courses.reduce((sum, course) => sum + course.credits, 0)
@@ -28,7 +28,7 @@ function average({ points, credits }) {
 export const gpa = (courses) => average(gpaTotals(courses))
 export const formatGpa = (value) => value === null ? '—' : value.toFixed(2)
 
-const passed = (course) => !['F', 'U', 'NP', 'W', 'I'].includes(course.grade)
+const passed = (course) => !['F', 'U', 'NP', 'W', 'I', 'NR', 'R'].includes(course.grade)
 const isMajor = (course) => ['전공필수', '전공선택'].includes(categoryName(course.category))
 
 function latestAttempts(courses) {
@@ -69,6 +69,10 @@ export function calculateGpa(history, semesters) {
 
 export function calculatePlannerTarget(history, semesters, targetGpa) {
   return calculateTarget({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
+}
+
+export function suggestPlannerGradeCombinations(history, semesters, targetGpa) {
+  return suggestGradeCombinations({ earnedRows: toGradeRows(history), plannedRows: toGradeRows(semesters), targetGpa })
 }
 
 export function graduationProgress(history, semesters, requirements) {

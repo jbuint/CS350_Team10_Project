@@ -16,8 +16,15 @@ function validSemester(semester) {
     && Array.isArray(semester.courses) && semester.courses.every(validCourse)
 }
 
+function validHistorySemester(semester) {
+  const recognizedCredits = semester?.term === 'recognized' && semester.year === null
+    && semester.id === 'null-recognized'
+  return (recognizedCredits || validSemester(semester))
+    && Array.isArray(semester.courses) && semester.courses.every(validCourse)
+}
+
 export function isPlannerState(data) {
-  return data?.version === 1 && Array.isArray(data.history) && data.history.every(validSemester)
+  return data?.version === 1 && Array.isArray(data.history) && data.history.every(validHistorySemester)
     && ['example', 'xlsx', 'empty'].includes(data.historySource)
     && (data.english === null || (nonempty(data.english?.test) && amount(data.english.score)))
     && Array.isArray(data.plans) && data.plans.length > 0 && data.plans.length <= 5
