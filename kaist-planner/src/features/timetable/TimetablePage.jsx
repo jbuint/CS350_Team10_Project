@@ -50,7 +50,7 @@ function Contribution({ filled }) {
 }
 
 export default function TimetablePage({
-  planName, term, sections, recommendedCodes = [], loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
+  planName, term, sections, recommendedCodes = [], sampleTermLabel, onOpenSampleTerm, loadPlan, requirements, creditLimit, initialForm, onSaveForm, onBack, onApply,
 }) {
   const termLabel = `${term.year} ${term.semester}`
   const [plan, setPlan] = useState(loadPlan)
@@ -108,13 +108,37 @@ export default function TimetablePage({
     setPreviewing(true)
   }
 
+  const header = (
+    <header className="timetable-header">
+      <button type="button" className="timetable-back" onClick={onBack}>← 플래너로 돌아가기</button>
+      <h1>시간표 추천</h1>
+      <p>{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
+    </header>
+  )
+
+  if (!sections.length) {
+    return (
+      <main className="timetable-page">
+        {header}
+        <Alert className="timetable-notice">
+          <CircleAlert aria-hidden="true" />
+          <AlertTitle>{termLabel} 개설 정보 없음</AlertTitle>
+          <AlertDescription>
+            {[sampleTermLabel && `시연용 분반 데이터는 ${sampleTermLabel}만 있음`, '이 학기 플랜은 그대로'].filter(Boolean).join(' · ')}
+          </AlertDescription>
+          {onOpenSampleTerm && (
+            <AlertAction>
+              <Button variant="outline" size="sm" onClick={onOpenSampleTerm}>{sampleTermLabel} 열기</Button>
+            </AlertAction>
+          )}
+        </Alert>
+      </main>
+    )
+  }
+
   return (
     <main className="timetable-page">
-      <header className="timetable-header">
-        <button type="button" className="timetable-back" onClick={onBack}>← 플래너로 돌아가기</button>
-        <h1>시간표 추천</h1>
-        <p>{[planName, termLabel, '시연용 데이터'].filter(Boolean).join(' · ')}</p>
-      </header>
+      {header}
 
       <ConstraintBar termLabel={termLabel} form={form} creditLimit={creditLimit} changed={changed} onChange={setForm} onSubmit={() => run()} />
 

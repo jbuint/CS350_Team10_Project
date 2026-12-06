@@ -15,6 +15,8 @@ export default function App() {
   if (timetable) {
     const planner = readPlanner(demo)
     const backToPlanner = () => setTimetable(null)
+    const sampleTermKey = Object.keys(TERM_NAMES).find((key) => TERM_NAMES[key] === sample.term.semester)
+    const sampleTerm = timetable.year === sample.term.year && timetable.term === sampleTermKey
     return (
       <div className="planner-layout timetable-layout">
         <PlannerSidebar
@@ -29,8 +31,10 @@ export default function App() {
           key={`${timetable.planId}-${timetable.year}-${timetable.term}`}
           planName={plannedCourses(planner, timetable).planName}
           term={{ year: timetable.year, semester: TERM_NAMES[timetable.term] }}
-          sections={sample.sections}
-          recommendedCodes={sample.recommended}
+          sections={sampleTerm ? sample.sections : []}
+          recommendedCodes={sampleTerm ? sample.recommended : []}
+          sampleTermLabel={`${sample.term.year} ${sample.term.semester}`}
+          onOpenSampleTerm={() => setTimetable({ ...timetable, year: sample.term.year, term: sampleTermKey })}
           loadPlan={() => plannedCourses(readPlanner(demo), timetable)}
           requirements={DEMO_REQUIREMENTS}
           creditLimit={DEMO_REQUIREMENTS.termLimit?.[timetable.term]}
