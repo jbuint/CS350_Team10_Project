@@ -175,6 +175,7 @@ export function recommend(sections, {
   const deadline = Date.now() + timeLimitMs
   let steps = 0
   let hitLimit = false
+  let limitBy = null
   let bestCredits = 0
 
   function clashesWithPicked(choice) {
@@ -185,6 +186,7 @@ export function recommend(sections, {
     if (found.length >= pool) return
     if (++steps > maxSteps || Date.now() > deadline) {
       hitLimit = true
+      limitBy = steps > maxSteps ? 'steps' : 'time'
       return
     }
     if (credits > maxCredits) return
@@ -211,7 +213,7 @@ export function recommend(sections, {
 
   const timetables = pickDistinct(found, limit)
   if (timetables.length > 0) return { status: 'ok', timetables, provisional, reasons, complete: !hitLimit }
-  if (hitLimit) return { status: 'limit', timetables, provisional, reasons, complete: false }
+  if (hitLimit) return { status: 'limit', limitBy, timetables, provisional, reasons, complete: false }
 
   return {
     status: 'none', timetables, provisional, complete: true,

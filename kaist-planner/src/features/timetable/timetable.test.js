@@ -127,6 +127,7 @@ test('mandatory courses over the credit maximum are reported', () => {
 test('running out of steps gives limit, not none', () => {
   const r = recommend(ALL, { minCredits: 9, maxSteps: 3 })
   assert.equal(r.status, 'limit')
+  assert.equal(r.limitBy, 'steps')
 })
 
 test('an unknown mandatory course has no sections', () => {
@@ -209,6 +210,7 @@ test('200 random cases: none is always true and ok results are valid', () => {
 test('running out of time gives limit, not none', () => {
   const r = recommend(ALL, { minCredits: 9, timeLimitMs: -1 })
   assert.equal(r.status, 'limit')
+  assert.equal(r.limitBy, 'time')
 })
 
 test('reports the most credits that fit when clashes leave too few', () => {

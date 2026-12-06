@@ -17,8 +17,9 @@ import './timetable.css'
 
 const STATUS_TEXT = {
   none: { title: '조건에 맞는 시간표 못 찾음', hint: '아래 조건 중 하나를 풀고 다시 찾기' },
-  limit: { title: '10초 안에 시간표를 다 확인하지 못함', hint: '가능한 시간표가 없다는 뜻은 아님 · 조건을 좁히거나 다시 찾기' },
+  limit: { title: '탐색 범위 안에서 시간표를 다 확인하지 못함', hint: '가능한 시간표가 없다는 뜻은 아님 · 조건을 좁히거나 다시 찾기' },
 }
+const LIMIT_TITLE = { time: '10초 안에 시간표를 다 확인하지 못함' }
 
 const optionName = (index) => `시간표 ${String.fromCharCode(65 + index)}`
 
@@ -132,7 +133,7 @@ export default function TimetablePage({
           {result.status !== 'ok' && (
             <Alert variant="destructive" className="timetable-notice">
               <CircleAlert aria-hidden="true" />
-              <AlertTitle>{STATUS_TEXT[result.status].title}</AlertTitle>
+              <AlertTitle>{LIMIT_TITLE[result.limitBy] ?? STATUS_TEXT[result.status].title}</AlertTitle>
               <AlertDescription>{STATUS_TEXT[result.status].hint}</AlertDescription>
               <AlertAction>
                 <Button variant="ghost" size="sm" onClick={() => run()}>다시 찾기</Button>
