@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "test:auth": "node --test server/auth.test.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -17,6 +19,8 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.3.4",
     "lucide-react": "^1.82.0",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
