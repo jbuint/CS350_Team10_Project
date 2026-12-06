@@ -245,6 +245,10 @@ function measureRule(measure, scope, courses) {
 
 export const courseKey = (semester, course) => `${semester.id}:${course.id ?? course.code}`
 
+// 개별연구, 졸업연구, 세미나 (course numbers from 90000) can be taken for credit more than once.
+const isRepeatable = (course) => /연구|세미나/.test(String(course.category ?? ''))
+  || Number(String(course.code ?? '').split('.')[1]) >= 90000
+
 function entriesForPlan(semesters, prefixes, completedCodes) {
   const unique = new Map()
   for (const semester of [...semesters].sort(compareTerms)) {
@@ -277,9 +281,13 @@ const isTotal = (rule) => !rule.scope.length || rule.title.endsWith('합계')
 // Within a category a course counts toward one rule only (기초필수 or 기초선택, 전공필수 or 전공선택).
 export function evaluate(profile, history, semesters, data, catalog = []) {
   const prefixes = prefixDepartments(catalog)
-  const done = completedAttempts(history).map(({ semester, course }) => ({
-    key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester),
-  }))
+  // Research and seminar courses earn credit each term, so every passing attempt counts, not only the latest.
+  const repeated = history.flatMap((semester) => semester.courses
+    .filter((course) => !course.placeholder && earnsCredit(course.grade) && isRepeatable(course))
+    .map((course) => ({ key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester) })))
+  const done = completedAttempts(history).filter(({ course }) => !isRepeatable(course))
+    .map(({ semester, course }) => ({ key: courseKey(semester, course), facts: courseFacts(course, prefixes, semester) }))
+    .concat(repeated)
   const doneCodes = new Set(done.map(({ facts }) => identity(facts.code)))
   const planned = entriesForPlan(semesters, prefixes, doneCodes)
   const all = [...done, ...planned]
